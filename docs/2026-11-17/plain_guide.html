@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plain-Language Guide</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});document.body.setAttribute('data-ready','1');"></script>
+<style>
+  @page { size: Letter; margin: 0.75in 0.8in; }
+  body { font-family: "Charter", "Georgia", serif; font-size: 11pt; line-height: 1.45; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 21pt; margin: 0 0 4pt; }
+  h2 { font-size: 14.5pt; margin: 20pt 0 6pt; border-bottom: 1.5px solid #2b5d8a; padding-bottom: 3pt; color: #1d3f5e; page-break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14pt 0 4pt; color: #1d3f5e; page-break-after: avoid; }
+  .sub { color: #555; margin-bottom: 14pt; }
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt; font-size: 9.8pt; page-break-inside: avoid; }
+  th, td { border-bottom: 1px solid #ccc; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #eef3f8; border-bottom: 1.5px solid #2b5d8a; }
+  td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .box { border: 1px solid #b9cde0; background: #f4f8fc; padding: 8pt 11pt; margin: 8pt 0 10pt; border-radius: 4px; page-break-inside: avoid; }
+  .key { border-left: 4px solid #2b5d8a; background: #f4f8fc; padding: 7pt 11pt; margin: 8pt 0 10pt; page-break-inside: avoid; }
+  .warn { border-left: 4px solid #b5651d; background: #fbf4ec; padding: 7pt 11pt; margin: 8pt 0 10pt; page-break-inside: avoid; }
+  .eq { page-break-inside: avoid; }
+  dl.sym { display: grid; grid-template-columns: 130px 1fr; gap: 3pt 10pt; margin: 4pt 0 10pt; font-size: 10.2pt; page-break-inside: avoid; }
+  dl.sym dt { font-weight: normal; }
+  dl.sym dd { margin: 0; }
+  .yes { color: #1f6f3a; font-weight: bold; }
+  .no { color: #a0331f; font-weight: bold; }
+  .small { font-size: 9.3pt; color: #444; }
+  .pb { page-break-before: always; }
+  ul { margin: 4pt 0 8pt; padding-left: 18pt; }
+  li { margin: 2pt 0; }
+</style>
+</head>
+<body>
+
+<h1>AI and Renewables: A Plain-Language Guide</h1>
+<div class="sub">ECON 499R, Emory University &middot; Shunji Lewandowski and Alexander Hendricks &middot; Advisor: Prof. Fohlin &middot; November 17, 2026<br>
+What we did, the equations we estimated, what every symbol means, and how to read every number.</div>
+
+<div class="key">
+<b>The short answer.</b> Across the 50 U.S. states from 2015 to 2025, states where data-center jobs grew did <b>not</b> clearly use more electricity, become less efficient, or end up with a lower renewable share once we check the timing. A few results look significant at first, but next year's data-center jobs predict them just as well, which means they reflect <i>where</i> data centers chose to locate, not something data centers did. Neither the "blessing" nor the "peril" story holds up in this data. Everything here is an <i>association</i>, not proof of cause and effect.
+</div>
+
+<h2>1. The question</h2>
+<p>Does growth in AI-related activity go along with more or less electricity use, better or worse energy efficiency, and more or less renewable energy? We test two published papers on U.S. states:</p>
+<ul>
+<li><b>Zhang et al. (2026), "Blessing or Peril?"</b> They studied Chinese cities and argue that AI changes energy use directly, through tech jobs and economic density, and spills over to neighboring areas. We test their three hypotheses, H1 (direct link), H2 (channels) and H3 (spillovers).</li>
+<li><b>Fang, Lee and Li (2025).</b> They found that U.S. states with more AI job postings use more renewable energy. We try to reproduce their number and then see whether it survives a stricter design.</li>
+</ul>
+
+<h2>2. The data</h2>
+<p><b>One row = one state in one year.</b> 50 states &times; 11 years (2015&ndash;2025) = 550 rows used in the main models. All data are public: EIA (energy), BLS (jobs), BEA (GDP and population) and Census (land area).</p>
+
+<h3>How we measure "AI"</h3>
+<div class="box">
+$$AI_{st} \;=\; \frac{\text{private data-center jobs in state } s \text{, year } t}{\text{all jobs in state } s \text{, year } t} \times 1{,}000$$
+<p style="margin:0">"Data-center jobs" are BLS industry code NAICS 518210 (data processing and hosting). The average state has about <b>2.2</b> such jobs per 1,000 workers (lowest 0.2, highest 7.5; Washington, Colorado and Georgia lead in 2024). This is a <b>proxy</b>: it counts all hosting and cloud jobs, not just AI, and jobs are not megawatts of power.</p>
+</div>
+
+<h3>The variables</h3>
+<table>
+<tr><th style="width:17%">Name in our files</th><th style="width:40%">What it is, in plain words</th><th style="width:13%">Unit</th><th style="width:30%">Typical value (50 states)</th></tr>
+<tr><td colspan="4"><b>The AI measure</b></td></tr>
+<tr><td>ai_dc_per1000</td><td>Private data-center jobs per 1,000 workers (formula above). We use <i>last year's</i> value.</td><td>jobs per 1,000</td><td>Average 2.16; within a state it moves by about 0.52 per year-to-year swing (the "within-state SD")</td></tr>
+<tr><td colspan="4"><b>Outcomes (the things we try to explain)</b></td></tr>
+<tr><td>ln_ec</td><td><b>Electricity consumption</b>: log of electricity sold per person.</td><td>log of MWh per person</td><td>About 12.9 MWh per person per year</td></tr>
+<tr><td>ln_ee</td><td><b>Energy efficiency</b>: log of real GDP produced per MWh of electricity sold. Higher = more output per unit of power.</td><td>log of 2017 $ per MWh</td><td>About $5,350 of GDP per MWh</td></tr>
+<tr><td>renew_share</td><td><b>Renewable share</b>: renewable generation &divide; all generation in the state (wind, solar, hydro, geothermal, biomass; utility-scale only).</td><td>share from 0 to 1</td><td>Average 0.24 (24%); rose from 19% in 2015 to 27% in 2024</td></tr>
+<tr><td>new_renew_mw</td><td><b>New renewable capacity</b>: change in renewable power-plant capacity from last year.</td><td>megawatts (MW)</td><td>Median 149 MW per year; very large in big states like Texas</td></tr>
+<tr><td colspan="4"><b>Controls (other things that affect energy, held fixed)</b></td></tr>
+<tr><td>ln_gdp_pc</td><td>Log of real GDP per person (how rich the state is)</td><td>log of 2017 $</td><td>&mdash;</td></tr>
+<tr><td>manuf_share</td><td>Manufacturing share of GDP (heavy industry uses lots of power)</td><td>share</td><td>About 0.10 (10%)</td></tr>
+<tr><td>price_c_kwh</td><td>Average retail electricity price</td><td>cents per kWh</td><td>About 12 cents</td></tr>
+<tr><td>pop_growth</td><td>Population growth from last year</td><td>share</td><td>About 0.006 (0.6% per year)</td></tr>
+<tr><td colspan="4"><b>Channels tested in H2 (mediators)</b></td></tr>
+<tr><td>tech_share</td><td>Computer-systems-design jobs &divide; all jobs (NAICS 5415)</td><td>share</td><td>About 0.013 (1.3%)</td></tr>
+<tr><td>ln_ea</td><td>Economic density: log of nonfarm GDP per square mile</td><td>log</td><td>&mdash;</td></tr>
+</table>
+
+<h2>3. Key ideas you need to read the results</h2>
+<table>
+<tr><th style="width:22%">Term</th><th>What it means here</th></tr>
+<tr><td><b>Coefficient</b></td><td>How much the outcome changes, on average, when AI goes up by <b>one data-center job per 1,000 workers</b>, holding the controls fixed. Its sign tells the direction.</td></tr>
+<tr><td><b>p-value</b></td><td>How likely a coefficient this far from zero would show up by chance if there were truly no link. <b>Below 0.05</b> is the usual bar for "statistically significant." Large p (like 0.7) means the data cannot tell the coefficient apart from zero.</td></tr>
+<tr><td><b>Logs (ln)</b></td><td>When the outcome is in logs, a coefficient of 0.01 means about a <b>1% change</b>. When both sides are in logs (Fang test), the coefficient is an <b>elasticity</b>: 1% more AI goes with \(\beta\)% more of the outcome.</td></tr>
+<tr><td><b>Fixed effects</b></td><td><b>State effects</b> compare each state only with itself over time, so permanent differences (Washington's hydro dams, Texas's size) drop out. <b>Year effects</b> remove things that hit every state in the same year (falling solar costs, COVID, federal tax credits).</td></tr>
+<tr><td><b>Clustered standard errors</b></td><td>We let a state's errors be related across years. This makes p-values honest (usually larger).</td></tr>
+<tr><td><b>95% confidence interval (CI)</b></td><td>The range of values that the data cannot rule out. If it includes zero, the result is not significant.</td></tr>
+</table>
+<p class="small">We also "winsorize" at the 1st and 99th percentiles: the most extreme 1% of values on each end are pulled in to the cutoff, so a single odd state-year cannot drive the result.</p>
+
+<h2>4. H1: Is AI linked directly to energy outcomes?</h2>
+<p>This is the main model (two-way fixed effects). We run it four times, once for each outcome.</p>
+<div class="eq">
+$$Y_{st} \;=\; \alpha_1\, AI_{s,t-1} \;+\; \beta_1\,\ln GDPpc_{st} + \beta_2\, Manuf_{st} + \beta_3\, Price_{st} + \beta_4\, PopGrowth_{st} \;+\; \mu_s \;+\; \lambda_t \;+\; \varepsilon_{st}$$
+</div>
+<dl class="sym">
+<dt>\(Y_{st}\)</dt><dd>The outcome for state \(s\) in year \(t\): ln_ec, ln_ee, renew_share or new_renew_mw.</dd>
+<dt>\(AI_{s,t-1}\)</dt><dd>Data-center jobs per 1,000 workers <b>last year</b>. Using last year means the AI measure comes before the outcome.</dd>
+<dt>\(\alpha_1\)</dt><dd><b>The number we care about.</b> The change in \(Y\) linked to one more data-center job per 1,000 workers.</dd>
+<dt>\(\beta_1 \ldots \beta_4\)</dt><dd>Effects of the four controls (GDP per person, manufacturing share, price, population growth). We don't interpret these.</dd>
+<dt>\(\mu_s\)</dt><dd>State fixed effect: one constant per state.</dd>
+<dt>\(\lambda_t\)</dt><dd>Year fixed effect: one constant per year.</dd>
+<dt>\(\varepsilon_{st}\)</dt><dd>Everything else the model doesn't capture (the error).</dd>
+</dl>
+
+<h3>H1 results</h3>
+<table>
+<tr><th>Outcome</th><th>\(\alpha_1\)</th><th>p-value</th><th>What the number means</th><th>Holds up?</th></tr>
+<tr><td>Electricity use (ln_ec)</td><td class="n">&minus;0.0016</td><td class="n">0.795</td><td>One more DC job per 1,000 workers &asymp; 0.16% <i>less</i> electricity per person. Tiny and indistinguishable from zero.</td><td class="no">No link</td></tr>
+<tr><td>Efficiency (ln_ee)</td><td class="n">+0.0022</td><td class="n">0.707</td><td>&asymp; 0.22% more GDP per MWh. Indistinguishable from zero.</td><td class="no">No link</td></tr>
+<tr><td>Renewable share</td><td class="n">&minus;0.0101</td><td class="n">0.100</td><td>Share is 0&ndash;1, so &minus;0.0101 = about <b>1 percentage point lower</b> renewable share. Not significant at 0.05; fails the timing test (Section 5).</td><td class="no">No</td></tr>
+<tr><td>New renewable MW</td><td class="n">+70.8</td><td class="n">0.033</td><td>About 71 MW <i>more</i> renewable capacity added per year. Significant, but only in raw MW (driven by big states); per 1,000 MW of existing capacity it is 1.00 (p = 0.616). Also fails the timing test.</td><td class="no">No</td></tr>
+</table>
+<p class="small">An alternative standard error (Driscoll-Kraay) gives smaller p-values (renewable share p = 0.001, ln_ee p = 0.036), but it is known to be too optimistic with only 11 years, so we treat it as a sensitivity check only.</p>
+
+<h2>5. The timing test (the most important check)</h2>
+<p>If data centers really <i>lowered</i> the renewable share, then <b>next year's</b> data-center jobs should have no link with <b>this year's</b> share, because the future can't cause the past. So we swap in next year's AI (a "placebo"):</p>
+<div class="eq">
+$$Y_{st} \;=\; \alpha_{\text{lead}}\, AI_{s,t+1} \;+\; \beta' X_{st} + \mu_s + \lambda_t + \varepsilon_{st}$$
+$$Y_{st} \;=\; \alpha_{\text{lag}}\, AI_{s,t-1} \;+\; \alpha_{\text{lead}}\, AI_{s,t+1} \;+\; \beta' X_{st} + \mu_s + \lambda_t + \varepsilon_{st} \quad\text{(both together)}$$
+</div>
+<dl class="sym">
+<dt>\(AI_{s,t+1}\)</dt><dd>Next year's data-center jobs per 1,000 workers (the "lead").</dd>
+<dt>\(\beta' X_{st}\)</dt><dd>Shorthand for the same four controls times their coefficients.</dd>
+</dl>
+<table>
+<tr><th>Outcome</th><th>Model</th><th>Coefficient</th><th>p-value</th></tr>
+<tr><td rowspan="2">Renewable share</td><td>Next year's AI alone</td><td class="n">&minus;0.0197</td><td class="n">0.006</td></tr>
+<tr><td>Last year's AI, with next year's AI also in the model</td><td class="n">+0.0015</td><td class="n">0.827</td></tr>
+<tr><td>New renewable MW</td><td>Next year's AI alone</td><td class="n">+86.8</td><td class="n">0.028</td></tr>
+</table>
+<div class="warn"><b>How to read this.</b> The future AI value predicts the renewable share <i>more strongly</i> than the past value, and once both are in the model the past value drops to about zero. That pattern means data-center jobs are growing in states that already had lower renewable shares (or were on that path), i.e. it's about <b>where and when data centers locate</b> (reverse timing or selection), not data centers pushing the share down. The same happens for new renewable MW: with both in one model, neither is significant.</div>
+
+<h2>6. H2: Does AI work through a channel?</h2>
+<p>Zhang et al. say AI affects energy <i>through</i> something else, a "mediator" \(M\): more tech jobs (tech_share) or denser economic activity (ln_ea). This takes two equations:</p>
+<div class="eq">
+$$\text{Step 1:}\quad M_{st} \;=\; b_1\, AI_{s,t-1} \;+\; \beta' X_{st} + \mu_s + \lambda_t + u_{st}$$
+$$\text{Step 2:}\quad Y_{st} \;=\; c_1'\, AI_{s,t-1} \;+\; e_1\, M_{st} \;+\; \beta' X_{st} + \mu_s + \lambda_t + v_{st}$$
+$$\text{Indirect (channel) effect} \;=\; b_1 \times e_1$$
+</div>
+<dl class="sym">
+<dt>\(M_{st}\)</dt><dd>The mediator (the channel): tech_share or ln_ea.</dd>
+<dt>\(b_1\)</dt><dd>Does AI move the channel? (AI &rarr; M)</dd>
+<dt>\(e_1\)</dt><dd>Does the channel move the outcome? (M &rarr; Y)</dd>
+<dt>\(c_1'\)</dt><dd>What's left of AI's link after the channel is accounted for (the "direct" part).</dd>
+<dt>\(b_1 e_1\)</dt><dd>The part of AI's link that flows through the channel. We test it two ways: a <b>Sobel test</b> (a formula) and a <b>bootstrap</b> (re-sampling whole states many times).</dd>
+</dl>
+<table>
+<tr><th>What we checked</th><th>Result</th><th>Meaning</th></tr>
+<tr><td>Step 1 for tech_share, \(b_1\)</td><td class="n">&minus;0.000157 (p = 0.454)</td><td>AI isn't linked to the tech-job share, so the channel can't start.</td></tr>
+<tr><td>Step 1 for density (ln_ea), \(b_1\)</td><td class="n">&minus;0.003 (p = 0.296)</td><td>No link; GDP per person already soaks this up.</td></tr>
+<tr><td>Sobel tests, all 9 channel-outcome pairs</td><td class="n">p from 0.322 to 0.991</td><td>None significant.</td></tr>
+<tr><td>Bootstrap 95% CIs, all 9 pairs</td><td>All include zero</td><td>None significant.</td></tr>
+</table>
+<p><span class="no">H2 not supported:</span> no channel.</p>
+
+<h2>7. H3: Does AI spill over to neighboring states?</h2>
+<p>Maybe data centers in one state affect energy in nearby states (through shared power grids, for example). We use a <b>spatial Durbin model</b>:</p>
+<div class="eq">
+$$Y_{st} \;=\; \rho \sum_{j} w_{sj}\, Y_{jt} \;+\; b_1\, AI_{s,t-1} \;+\; \theta_1 \sum_{j} w_{sj}\, AI_{j,t-1} \;+\; \beta' X_{st} \;+\; \gamma' \sum_j w_{sj} X_{jt} \;+\; \mu_s + \lambda_t + \varepsilon_{st}$$
+</div>
+<dl class="sym">
+<dt>\(j\)</dt><dd>Every other state.</dd>
+<dt>\(w_{sj}\)</dt><dd>How much state \(j\) counts as a "neighbor" of state \(s\). In the main version it's based on <b>inverse distance</b> (closer states get more weight); each state's weights add up to 1. A version using shared borders is a check.</dd>
+<dt>\(\sum_j w_{sj} Y_{jt}\)</dt><dd>The weighted average outcome in neighboring states.</dd>
+<dt>\(\rho\) (rho)</dt><dd>How much a state's outcome moves with its neighbors' outcomes. Between 0 and 1; higher = stronger clustering.</dd>
+<dt>\(\sum_j w_{sj} AI_{j,t-1}\)</dt><dd>Neighbors' average data-center jobs last year.</dd>
+<dt>\(b_1,\ \theta_1\)</dt><dd>Links with own AI and with neighbors' AI. Because of \(\rho\), effects echo back and forth, so we report three summary numbers instead:</dd>
+<dt>Direct effect</dt><dd>Change in a state's own outcome when its own AI goes up.</dd>
+<dt>Indirect effect</dt><dd>The <b>spillover</b>: change in a state's outcome when AI goes up in all its neighbors.</dd>
+<dt>Total effect</dt><dd>Direct + indirect.</dd>
+</dl>
+<p>First, <b>Moran's I</b> asks whether nearby states look alike. For the renewable share, I = 0.094 to 0.157 with p &le; 0.002 every year: renewable share is clearly clustered in space (e.g. the windy Plains, the hydro Northwest).</p>
+<table>
+<tr><th>Renewable share, main spatial model</th><th>Value</th><th>p-value</th><th>Meaning</th></tr>
+<tr><td>\(\rho\)</td><td class="n">0.617</td><td></td><td>Strong neighbor clustering</td></tr>
+<tr><td>Direct effect</td><td class="n">&minus;0.0155</td><td class="n">&lt; 0.001</td><td>About 1.6 points lower own share per DC job per 1,000</td></tr>
+<tr><td>Indirect (spillover)</td><td class="n">&minus;0.161</td><td class="n">0.035</td><td>Per one unit rise in neighbors' average AI. A typical swing in neighbors' AI is only 0.086, so about &minus;1.4 points</td></tr>
+<tr><td>Total effect</td><td class="n">&minus;0.177</td><td class="n">0.026</td><td>Direct + indirect</td></tr>
+</table>
+<div class="warn"><b>But the timing test kills it.</b> On 2015&ndash;2023 (the only years where next year's AI is available for every state), the spillover is not significant, and with border weights it is neighbors' <i>future</i> AI, not past AI, that carries the link. Same story as Section 5. <span class="no">H3 not supported.</span> For electricity use and efficiency there is no spillover at all.</div>
+
+<h2>8. The Fang et al. (2025) test</h2>
+<p>Fang, Lee and Li used AI job postings and total renewable energy consumption (EIA's SEDS data) for 2018&ndash;2021, with everything in logs:</p>
+<div class="eq">
+$$\ln ET_{st} \;=\; \beta_1 \ln AI_{st} \;+\; \beta_2 \ln EPU_{st} \;+\; \sum_k \beta_k \ln CV_{kst} \;+\; \alpha_s \;+\; \varepsilon_{st}$$
+</div>
+<dl class="sym">
+<dt>\(ET_{st}\)</dt><dd>Renewable energy consumption (EIA SEDS, billion Btu).</dd>
+<dt>\(AI_{st}\)</dt><dd>AI job postings (Stanford AI Index). Same year, not lagged.</dd>
+<dt>\(\beta_1\)</dt><dd>Elasticity: 1% more AI postings goes with \(\beta_1\)% more renewable consumption.</dd>
+<dt>\(EPU_{st}\)</dt><dd>Economic policy uncertainty index.</dd>
+<dt>\(CV_{kst}\)</dt><dd>Their other controls (energy price, education, and so on), each in logs.</dd>
+<dt>\(\alpha_s\)</dt><dd>State fixed effect only. <b>No year effects</b>, which matters (see below).</dd>
+</dl>
+<table>
+<tr><th>Version</th><th>\(\beta_1\)</th><th>p-value</th><th>Meaning</th></tr>
+<tr><td>Fang's published number</td><td class="n">+0.0531</td><td></td><td>1% more postings &harr; 0.053% more renewables</td></tr>
+<tr><td>Their model, today's SEDS data</td><td class="n">&minus;0.0188</td><td class="n">0.317</td><td>Doesn't reproduce; sign flips</td></tr>
+<tr><td>Their model, SEDS as published June 2023</td><td class="n">+0.0348</td><td class="n">0.057</td><td>About two-thirds of theirs. EIA changed how it counts wind, solar, hydro and geothermal in Oct 2023; that change explains 61% of the gap</td></tr>
+<tr><td>Add a simple time trend</td><td class="n">&minus;0.0419</td><td class="n">0.121</td><td>Their result is mostly a shared upward trend</td></tr>
+<tr><td>Our design, AI postings</td><td class="n">&minus;0.0479</td><td class="n">0.109</td><td>Not significant</td></tr>
+<tr><td>Our design, data-center jobs</td><td class="n">&minus;0.0567</td><td class="n">0.208</td><td>Not significant</td></tr>
+</table>
+<p class="small">"Our design" = year effects, AI lagged one year, standard errors clustered by state, a longer sample and no DC. A placebo makes the trend point clear: pet-care employment "explains" renewables more strongly than AI does in Fang's setup. We prefer data-center jobs as the extension measure because almost every year of AI postings comes from a different AI Index edition.</p>
+
+<h2>9. What we can rule out</h2>
+<p>Even a "no result" is informative: the 95% confidence intervals tell us how big an effect could possibly be. Below, each range is for a <b>typical within-state swing</b> in data-center jobs (one standard deviation = 0.52 jobs per 1,000 workers).</p>
+<table>
+<tr><th>Outcome</th><th>95% CI per typical swing</th><th>Unit</th></tr>
+<tr><td>Electricity use per person</td><td class="n">&minus;0.71 to +0.54</td><td>percent</td></tr>
+<tr><td>GDP per MWh (efficiency)</td><td class="n">&minus;0.50 to +0.73</td><td>percent</td></tr>
+<tr><td>Renewable share of generation</td><td class="n">&minus;1.16 to +0.11</td><td>percentage points</td></tr>
+<tr><td>New renewable capacity</td><td class="n">+3.05 to +70.79</td><td>MW (not robust to scaling)</td></tr>
+<tr><td>Same, per 1,000 MW of 2015 capacity</td><td class="n">&minus;1.55 to +2.59</td><td>MW per 1,000 MW</td></tr>
+</table>
+<p>In words: a typical swing in data-center jobs is <b>not</b> linked to a fall in electricity use bigger than 0.71%, a rise bigger than 0.54%, or a drop in renewable share bigger than 1.16 points. These limits apply to the past decade only, not to the much larger build-out now planned.</p>
+
+<h2>10. Georgia solar costs (side calculation)</h2>
+<p>Georgia is a major data-center market. We asked: if solar keeps getting cheaper the way it historically has, what would it cost there? We use a <b>learning curve</b>:</p>
+<div class="eq">
+$$C_t \;=\; C_{\text{base}} \left(\frac{X_t}{X_{\text{base}}}\right)^{b}, \qquad b \;=\; \frac{\ln(1 - LR)}{\ln 2}$$
+</div>
+<dl class="sym">
+<dt>\(C_t\)</dt><dd>Cost of solar power in year \(t\) ($ per MWh, levelized: lifetime cost &divide; lifetime output).</dd>
+<dt>\(C_{\text{base}}\)</dt><dd>Today's Georgia cost: <b>$63.81/MWh</b> (17 utility-scale projects, LBNL data).</dd>
+<dt>\(X_t,\ X_{\text{base}}\)</dt><dd>Global installed solar capacity in year \(t\) and today (paths from the IEA World Energy Outlook 2025).</dd>
+<dt>\(LR\)</dt><dd>Learning rate: how much cost falls every time global capacity <b>doubles</b>. Our central value is 24%.</dd>
+<dt>\(b\)</dt><dd>The curve's slope. With \(LR = 0.24\): \(b = \ln(0.76)/\ln 2 \approx -0.40\).</dd>
+</dl>
+<p><b>Result:</b> $37.06/MWh in 2035 on IEA's Stated Policies path; range $14.51 to $50.40 across learning rates and IEA scenarios. This is arithmetic, not a forecast, and national solar costs actually rose from $49 to $61/MWh between 2022 and 2025, so it assumes costs start falling again. For scale: Georgia Power reports 15,600 MW of large-load customer commitments as of June 2026, up from 3,600 MW in October 2023, mostly scheduled after our data end.</p>
+
+<h2>11. Other checks (all came back "no change")</h2>
+<ul>
+<li><b>Renewable-mandate (RPS) control:</b> adding each state's renewable portfolio standard target changes nothing.</li>
+<li><b>Including government data-center jobs:</b> changes nothing.</li>
+<li><b>Weather:</b> adding heating and cooling degree days to the electricity-use model: &minus;0.0021 (p = 0.711), versus &minus;0.0009 (p = 0.880) without them.</li>
+<li><b>Instrument (shift-share IV):</b> too weak to use (first-stage F = 2.81; needs to be above 10).</li>
+<li><b>Broadband and R&amp;D interactions:</b> none significant.</li>
+<li><b>Renewable-share trend:</b> the national rise in renewables is tracked by costs, tax credits and mandates (correlation 0.95), not by AI.</li>
+</ul>
+
+<h2>12. Bottom line and limits</h2>
+<table>
+<tr><th>Hypothesis</th><th>Verdict</th><th>Why</th></tr>
+<tr><td>H1: AI linked to electricity use / efficiency</td><td class="no">Not supported</td><td>Coefficients near zero, p &gt; 0.7</td></tr>
+<tr><td>H1: AI linked to renewable share / new MW</td><td class="no">Not supported</td><td>Next year's AI predicts them as well or better (timing fails)</td></tr>
+<tr><td>H2: AI works through tech jobs or density</td><td class="no">Not supported</td><td>AI doesn't move the channels; all 9 tests insignificant</td></tr>
+<tr><td>H3: AI spills over to neighbors</td><td class="no">Not supported</td><td>Borderline in full sample, but fails the timing test</td></tr>
+<tr><td>Fang: AI postings &uarr; renewables</td><td class="no">Does not hold</td><td>Partly a data revision, mostly a shared trend; nothing in our design</td></tr>
+</table>
+<div class="key">
+<b>Limits to keep in mind.</b> (1) Data-center jobs are a rough stand-in for AI power use. (2) States change slowly, so there is little within-state variation and estimates are imprecise. (3) We have no strong instrument, so nothing here is causal. (4) The big AI data-center build-out mostly comes after 2025, so these results describe the past, not what's coming.
+</div>
+
+<p class="small" style="margin-top:14pt">Sources for every number: <code>docs/2026-11-07/project-summary.md</code> (appendix lists each result file and tag), <code>results/</code>, and <code>EXPERIMENTS.md</code>. Typical values in Section 2 are computed from <code>data/out/state_panel_2015_2025.csv</code> (50 states, 2015&ndash;2025).</p>
+
+</body>
+</html>

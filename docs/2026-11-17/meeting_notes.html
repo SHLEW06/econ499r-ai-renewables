@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meeting Notes: Fang Test</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]});"></script>
+<style>
+  @page { size: Letter; margin: 0.5in 0.65in; }
+  body { font-family: "Charter", "Georgia", serif; font-size: 10.2pt; line-height: 1.33; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 18pt; margin: 0 0 2pt; }
+  .sub { color: #555; margin-bottom: 8pt; font-size: 9.5pt; }
+  h2 { font-size: 12.5pt; margin: 13pt 0 5pt; border-bottom: 1.5px solid #2b5d8a; padding-bottom: 2pt; color: #1d3f5e; page-break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 6pt; font-size: 9.6pt; page-break-inside: avoid; }
+  th, td { border-bottom: 1px solid #ccc; padding: 2pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #eef3f8; border-bottom: 1.5px solid #2b5d8a; }
+  td.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  h3 { page-break-after: avoid; break-after: avoid; }
+  ul { margin: 3pt 0 6pt; padding-left: 16pt; } li { margin: 1.5pt 0; }
+  .key { border-left: 4px solid #2b5d8a; background: #f4f8fc; padding: 6pt 10pt; margin: 6pt 0; page-break-inside: avoid; }
+  .warn { border-left: 4px solid #b5651d; background: #fbf4ec; padding: 6pt 10pt; margin: 6pt 0; page-break-inside: avoid; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; page-break-inside: avoid; }
+  .katex-display { margin: 5pt 0; }
+  b.y { color: #1f6f3a; } b.r { color: #a0331f; }
+  .small { font-size: 8.8pt; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Meeting Notes: Testing Fang et al. (2025)</h1>
+<div class="sub">ECON 499R &middot; November 17, 2026 &middot; Agenda: the model &middot; what we tested &middot; data change and AI timing &middot; are year effects needed? &middot; limitations &middot; next steps</div>
+
+<div class="key"><b>One-line summary:</b> Fang finds that states with more AI job postings use more renewable energy. That result comes from a trend shared by all states. Once we control for time, it disappears: no positive link in any version.</div>
+
+<h2>1. What we're testing</h2>
+<ul>
+<li><b>Fang's claim:</b> more AI activity in a state goes with <b>more renewable energy use</b> (+0.053: 1% more AI postings &harr; 0.053% more renewables).</li>
+<li><b>Our question:</b> does that hold up (a) on the same data, (b) with a control for time, (c) with more years?</li>
+</ul>
+
+<h2>2. The model (Fang's equation)</h2>
+$$\ln ET_{st} \;=\; \beta_1 \ln AI_{st} \;+\; \beta_2 \ln EPU_{st} \;+\; \sum_k \beta_k \ln CV_{kst} \;+\; \alpha_s \;+\; \varepsilon_{st}$$
+<table>
+<tr><th style="width:16%">Symbol</th><th style="width:44%">Meaning</th><th>Data source</th></tr>
+<tr><td>\(s,\ t\)</td><td>State, year</td><td>50 states + DC</td></tr>
+<tr><td>\(ET\)</td><td><b>Outcome:</b> renewable energy consumption</td><td>EIA SEDS (billion Btu)</td></tr>
+<tr><td>\(AI\)</td><td><b>AI measure:</b> AI job postings</td><td>Stanford AI Index</td></tr>
+<tr><td>\(\beta_1\)</td><td><b>The key number.</b> 1% more AI &harr; \(\beta_1\)% more renewables</td><td>&mdash;</td></tr>
+<tr><td>\(EPU\)</td><td>Economic policy uncertainty</td><td>Baker, Davis &amp; Levy</td></tr>
+<tr><td>\(CV\)</td><td>Controls: energy price, real GDP, population, education</td><td>EIA, BEA, NCSES</td></tr>
+<tr><td>\(\alpha_s\)</td><td>State effect (compares each state with itself)</td><td>&mdash;</td></tr>
+<tr><td><i>missing</i></td><td><b>No year effect \(\lambda_t\)</b>: nothing controls for time</td><td>&mdash;</td></tr>
+</table>
+<p class="small">We also ran data-center jobs (BLS, NAICS 518210) as a second AI measure. It's one consistent series; postings come from a different AI Index edition almost every year.</p>
+
+<h2>3. Fang's version vs. ours</h2>
+<div class="two">
+<table>
+<tr><th></th><th>Fang</th><th>Ours</th></tr>
+<tr><td>Year effects</td><td>No</td><td><b>Yes</b></td></tr>
+<tr><td>AI timing</td><td>Same year</td><td><b>Last year</b></td></tr>
+<tr><td>Std. errors</td><td>Not stated</td><td><b>Clustered by state</b></td></tr>
+<tr><td>Years</td><td>2018&ndash;21</td><td><b>Up to 2015&ndash;24</b></td></tr>
+<tr><td>States</td><td>50 + DC</td><td>50</td></tr>
+<tr><td>SEDS</td><td>Pre-2023 version</td><td>Current (+ old rebuilt)</td></tr>
+</table>
+<table>
+<tr><th>Data</th><th>Years</th><th>N</th></tr>
+<tr><td>Fang</td><td>2018&ndash;2021</td><td class="n">204</td></tr>
+<tr><td>Ours, AI postings</td><td>2019&ndash;2024</td><td class="n">300</td></tr>
+<tr><td>Ours, data-center jobs</td><td>2015&ndash;2024</td><td class="n">500</td></tr>
+<tr><td colspan="3" class="small">Postings start 2018 (lag &rarr; 2019). SEDS ends 2024. Pre-2023 SEDS ends 2021.</td></tr>
+</table>
+</div>
+
+<h3 style="font-size:11pt;margin:6pt 0 2pt;color:#1d3f5e">Results</h3>
+<table>
+<tr><th>Version</th><th>AI postings</th><th>p</th><th>Data-center jobs</th><th>p</th></tr>
+<tr><td>Fang's published number</td><td class="n">+0.053</td><td class="n">&mdash;</td><td></td><td></td></tr>
+<tr><td>Fang's model, SEDS Fang used (June 2023)</td><td class="n">+0.035</td><td class="n">0.057</td><td></td><td></td></tr>
+<tr><td>Fang's model, current SEDS</td><td class="n">&minus;0.019</td><td class="n">0.317</td><td class="n">&minus;0.065</td><td class="n">0.229</td></tr>
+<tr><td><b>Our final model, all years</b></td><td class="n"><b>&minus;0.048</b></td><td class="n"><b>0.109</b></td><td class="n"><b>&minus;0.057</b></td><td class="n"><b>0.208</b></td></tr>
+<tr><td>Final, old SEDS accounting rebuilt</td><td class="n">&minus;0.048</td><td class="n">0.127</td><td class="n">&minus;0.097</td><td class="n">0.095</td></tr>
+</table>
+<p class="small">Reading: negative or about zero everywhere; nothing positive; nothing significant at 0.05 in our model. EIA's Oct 2023 change to how SEDS counts wind, solar, hydro and geothermal explains part of why Fang's number doesn't reproduce on today's data (Section 4).</p>
+
+<h2>4. Two changes explained: the data and AI timing</h2>
+<h3 style="font-size:11pt;margin:4pt 0 2pt;color:#1d3f5e">a) How the data changed: EIA's Oct 2023 SEDS revision</h3>
+<p style="margin:2pt 0 4pt">Biomass is burned, so its energy is easy to count. Wind, solar, hydro and geothermal burn nothing, so EIA must <i>choose</i> how many Btu their electricity counts for. In Oct 2023 it changed that choice and revised <b>every past year</b>.</p>
+<div class="two">
+<table>
+<tr><th></th><th>Old (Fang's data)</th><th>New (current)</th></tr>
+<tr><td>1 kWh of wind/solar counts as</td><td>Fuel a power plant would burn: <b>~8,800&ndash;9,100 Btu</b></td><td>Energy in the electricity: <b>3,412 Btu</b></td></tr>
+<tr><td>Result</td><td>Wind and solar weigh <b>~2.6&times; more</b></td><td>Biomass dominates</td></tr>
+</table>
+<table>
+<tr><th>U.S. total (quad. Btu)</th><th>Old</th><th>New</th></tr>
+<tr><td>2018</td><td class="n">11.4</td><td class="n">7.5</td></tr>
+<tr><td>2021</td><td class="n">12.1</td><td class="n">7.6</td></tr>
+<tr><td><b>Growth 2018&rarr;21</b></td><td class="n"><b>+6.7%</b></td><td class="n"><b>+1.5%</b></td></tr>
+<tr><td>Biomass share</td><td class="n">~40%</td><td class="n">~2/3</td></tr>
+</table>
+</div>
+<ul>
+<li><b>Why it matters:</b> renewable <i>growth</i> came mostly from wind and solar. The old method makes renewables grow fast, alongside AI postings; the new one shrinks that growth. This explains <b>61%</b> of the gap between Fang's +0.053 and today's &minus;0.019; later EIA revisions explain the rest.</li>
+<li><b>What we did:</b> reproduced Fang on the June 2023 release (ends 2021), and rebuilt the old method on current data through 2024. Our final model gives the same answer on both (&asymp; &minus;0.048, not significant).</li>
+</ul>
+
+<h3 style="font-size:11pt;margin:6pt 0 2pt;color:#1d3f5e">b) AI timing: same year vs. last year</h3>
+<div class="two">
+<table>
+<tr><th></th><th>Fang</th><th>Ours</th></tr>
+<tr><td>Renewables in 2021 compared with</td><td>AI in <b>2021</b></td><td>AI in <b>2020</b></td></tr>
+<tr><td>In the equation</td><td>\(AI_{s,t}\)</td><td>\(AI_{s,t-1}\)</td></tr>
+<tr><td>Effect on result (2019&ndash;21)</td><td class="n">&minus;0.106 (p = 0.039)</td><td class="n">&minus;0.076 (p = 0.112)</td></tr>
+</table>
+<ul style="margin-top:0">
+<li><b>Cause comes first:</b> 2021 postings can't build wind farms already running in 2021.</li>
+<li><b>Less reverse direction:</b> renewable-rich states may attract AI firms the same year.</li>
+<li><b>Cost:</b> postings start 2018, so the first usable year is 2019.</li>
+<li><b>Not the key step:</b> the lag weakens the estimate a little; adding a time control is what changes the answer.</li>
+</ul>
+</div>
+
+<h2>5. Are year effects needed? <b class="y">Yes, some control for time is</b></h2>
+<div class="two">
+<div>
+<ul>
+<li><b>Everything rose together.</b> 2018&ndash;21: AI postings and renewables both went up almost everywhere. 86% of the change in postings is the shared national path.</li>
+<li><b>The shared rise is big.</b> Year effects: renewables +16% in every state by 2021. Fang's AI coefficient explains only about 4%.</li>
+<li><b>The data reject "no year effects"</b> on Fang's own sample (joint test p = 0.004).</li>
+<li><b>Placebo:</b> without a time control, pet-care jobs "explain" renewables better than AI does.</li>
+</ul>
+</div>
+<div>
+<table>
+<tr><th>Time control in Fang's model (2018&ndash;21)</th><th>AI</th><th>p</th></tr>
+<tr><td>None (Fang)</td><td class="n">+0.035</td><td class="n">0.057</td></tr>
+<tr><td>Straight-line trend</td><td class="n">&minus;0.042</td><td class="n">0.121</td></tr>
+<tr><td>Year effects</td><td class="n">&minus;0.049</td><td class="n">0.168</td></tr>
+</table>
+<p class="small">Any time control removes the positive. The result doesn't depend on choosing year effects, or on following Zhang.</p>
+</div>
+</div>
+<div class="box" style="border:1px solid #b9cde0;background:#f4f8fc;padding:6pt 10pt;margin:6pt 0;page-break-inside:avoid;">
+<b>How we found the year effects</b>
+$$\ln ET_{st} \;=\; \beta_1 \ln AI_{s,t-1} \;+\; \text{controls} \;+\; \alpha_s \;+\; \underbrace{\lambda_t}_{\text{year effect}} \;+\; \varepsilon_{st}$$
+<ol style="margin:2pt 0 0;padding-left:16pt">
+<li><b>Add a year dummy:</b> each year gets its own 0/1 variable, so each year can have its own level.</li>
+<li><b>The regression estimates them</b> together with AI, the controls and the state effects (least squares). We don't set them.</li>
+<li><b>What a value means:</b> roughly the <i>average across all states</i> of what's left that year after removing each state's normal level, its AI and its controls. If every state sits ~16% higher in 2021 for reasons nothing else explains, \(\lambda_{2021} \approx 0.16\).</li>
+<li><b>First year = 0;</b> the others are read relative to it. Logs, so 0.16 &asymp; 16%.</li>
+<li><b>Check they matter:</b> a joint test of "all year effects = 0" (Fang's assumption) is rejected on Fang's data, p = 0.004.</li>
+</ol>
+<p class="small" style="margin:3pt 0 0">In R: <code>feols(lnET ~ lnAI + controls | state + year)</code>, then <code>fixef(model)$year</code>. This reproduces our saved AI coefficients exactly.</p>
+</div>
+
+<div style="page-break-before: always; break-before: page;"></div>
+<h3 style="font-size:11pt;margin:8pt 0 2pt;color:#1d3f5e">How large were the year effects?</h3>
+<p class="small" style="margin:0 0 3pt">Renewable consumption vs. the first year, shared by all states, after controls (log points &asymp; %).</p>
+<div class="two">
+<div>
+<table>
+<tr><th>Fang's sample + year effects</th><th>2019</th><th>2020</th><th>2021</th><th>Joint p</th></tr>
+<tr><td>June 2023 SEDS (Fang's data)</td><td class="n">+6.2%</td><td class="n">+12.1%</td><td class="n"><b>+16.1%</b></td><td class="n">0.004</td></tr>
+<tr><td>Current SEDS</td><td class="n">+10.1%</td><td class="n">+7.4%</td><td class="n">+12.0%</td><td class="n">0.022</td></tr>
+</table>
+<div class="key" style="margin-top:4pt"><b>Compared with AI:</b>
+<ul style="margin:2pt 0 0">
+<li><b>Fang's sample:</b> shared rise <b>+16%</b> by 2021; Fang's AI coefficient explains only <b>~4%</b>.</li>
+<li><b>Our final model:</b> shared rise <b>+8% to +15%</b> by 2024; a typical AI swing goes with <b>~&minus;1.2%</b> (not significant).</li>
+<li>The shared rise is <b>several times larger</b> than anything linked to AI. Leave it out, and AI picks it up.</li>
+</ul></div>
+</div>
+<table>
+<tr><th>Final model</th><th>Postings, current</th><th>Postings, old method</th><th>DC jobs, current</th></tr>
+<tr><td>2015</td><td></td><td></td><td class="n">0</td></tr>
+<tr><td>2016</td><td></td><td></td><td class="n">+5.1%</td></tr>
+<tr><td>2017</td><td></td><td></td><td class="n">+7.5%</td></tr>
+<tr><td>2018</td><td></td><td></td><td class="n">+9.4%</td></tr>
+<tr><td>2019</td><td class="n">0</td><td class="n">0</td><td class="n">+9.6%</td></tr>
+<tr><td>2020</td><td class="n">+0.1%</td><td class="n">+4.8%</td><td class="n">+5.3%</td></tr>
+<tr><td>2021</td><td class="n">+0.2%</td><td class="n">+5.1%</td><td class="n">+5.6%</td></tr>
+<tr><td>2022</td><td class="n">+5.2%</td><td class="n">+10.6%</td><td class="n">+8.4%</td></tr>
+<tr><td>2023</td><td class="n">+7.4%</td><td class="n">+11.9%</td><td class="n">+5.9%</td></tr>
+<tr><td>2024</td><td class="n"><b>+8.4%</b></td><td class="n"><b>+14.6%</b></td><td class="n">+7.8%</td></tr>
+<tr><td>Joint p</td><td class="n">0.114</td><td class="n"></td><td class="n">&lt; 0.001</td></tr>
+</table>
+</div>
+<p class="small" style="margin-top:2pt">In the final postings model, controls (GDP, energy price) already absorb much of the shared change, incl. the 2020 COVID dip, so its year effects are small before 2022. AI comparisons are our arithmetic from the coefficients (&minus;0.048 &times; within-state SD 0.246).</p>
+
+<div style="page-break-inside: avoid; break-inside: avoid;">
+<h3 style="font-size:11pt;margin:8pt 0 2pt;color:#1d3f5e">The raw data: why a time control is needed</h3>
+<p class="small" style="margin:0 0 3pt">All 51 (50 states + DC), 2018&ndash;2024. Renewables in quadrillion Btu. "Old method" = EIA's pre-2023 accounting rebuilt on current data (matches the June 2023 release within 1% for 2018&ndash;21).</p>
+<table>
+<tr><th>Year</th><th>AI postings (U.S. total)</th><th>Index</th><th>AI Index edition</th><th>Renewables, old method</th><th>Index</th><th>Renewables, current SEDS</th><th>Index</th></tr>
+<tr><td>2018</td><td class="n">189,030</td><td class="n">100</td><td>2019</td><td class="n">11.36</td><td class="n">100</td><td class="n">7.52</td><td class="n">100</td></tr>
+<tr><td>2019</td><td class="n">325,702</td><td class="n">172</td><td>2022</td><td class="n">11.46</td><td class="n">101</td><td class="n">7.58</td><td class="n">101</td></tr>
+<tr><td>2020</td><td class="n">296,937</td><td class="n">157</td><td>2022</td><td class="n">11.41</td><td class="n">100</td><td class="n">7.29</td><td class="n">97</td></tr>
+<tr><td>2021</td><td class="n">404,074</td><td class="n">214</td><td>2022</td><td class="n">12.04</td><td class="n">106</td><td class="n">7.63</td><td class="n">101</td></tr>
+<tr><td>2022</td><td class="n">795,624</td><td class="n">421</td><td>2023</td><td class="n">13.10</td><td class="n">115</td><td class="n">8.19</td><td class="n">109</td></tr>
+<tr><td>2023</td><td class="n">461,225</td><td class="n">244</td><td>2024</td><td class="n">13.06</td><td class="n">115</td><td class="n">8.25</td><td class="n">110</td></tr>
+<tr><td>2024</td><td class="n">658,548</td><td class="n">348</td><td>2025</td><td class="n">13.93</td><td class="n">123</td><td class="n">8.66</td><td class="n">115</td></tr>
+</table>
+</div>
+
+<div class="two">
+<table>
+<tr><th>Share of the 51 that rose since 2018</th><th>By 2021</th><th>By 2024</th></tr>
+<tr><td>AI postings</td><td class="n">100%</td><td class="n">100%</td></tr>
+<tr><td>Renewables, old method</td><td class="n">63%</td><td class="n">73%</td></tr>
+<tr><td>Renewables, current SEDS</td><td class="n">53%</td><td class="n">69%</td></tr>
+</table>
+<table>
+<tr><th>Grouped by postings growth, 2018&rarr;24 (17 each)</th><th>Postings</th><th>Renew. (old)</th><th>Renew. (current)</th></tr>
+<tr><td>Lowest third</td><td class="n">+229%</td><td class="n">+17.6%</td><td class="n">+9.8%</td></tr>
+<tr><td>Middle third</td><td class="n">+453%</td><td class="n">+24.5%</td><td class="n">+12.9%</td></tr>
+<tr><td>Highest third</td><td class="n">+1,120%</td><td class="n">+7.7%</td><td class="n">+0.1%</td></tr>
+</table>
+</div>
+
+<table>
+<tr><th>Example states</th><th>Postings 2018</th><th>Postings 2024</th><th>Postings growth</th><th>Renewables growth, old method</th><th>Renewables growth, current</th></tr>
+<tr><td>California</td><td class="n">49,070</td><td class="n">103,375</td><td class="n">+111%</td><td class="n">+54.9%</td><td class="n">+69.9%</td></tr>
+<tr><td>Texas</td><td class="n">13,166</td><td class="n">57,785</td><td class="n">+339%</td><td class="n">+73.7%</td><td class="n">+56.9%</td></tr>
+<tr><td>Virginia</td><td class="n">7,761</td><td class="n">31,186</td><td class="n">+302%</td><td class="n">+29.4%</td><td class="n">+12.2%</td></tr>
+<tr><td>Georgia</td><td class="n">5,047</td><td class="n">20,260</td><td class="n">+301%</td><td class="n">+18.9%</td><td class="n">+9.4%</td></tr>
+<tr><td>New York</td><td class="n">15,541</td><td class="n">37,944</td><td class="n">+144%</td><td class="n">+1.2%</td><td class="n">&minus;3.3%</td></tr>
+<tr><td>Washington</td><td class="n">10,628</td><td class="n">31,067</td><td class="n">+192%</td><td class="n">&minus;21.2%</td><td class="n">&minus;14.4%</td></tr>
+</table>
+
+<div class="key"><b>What the raw data show:</b>
+<ul style="margin:2pt 0 0">
+<li><b>Both rose overall</b> (postings &times;3.5, renewables +23% old / +15% current). A model with no time control sees only that and calls it a link.</li>
+<li><b>Year to year they don't match:</b> postings jump and drop with each AI Index edition (+97% in 2022, &minus;42% in 2023); renewables rise smoothly.</li>
+<li><b>Across states they don't match:</b> postings rose in <i>every</i> state, renewables in only about 7 of 10. The states with the most AI growth had the <i>least</i> renewable growth.</li>
+<li>So the link in Fang's model comes from the shared rise. A time control removes the shared rise and tests what's left.</li>
+</ul></div>
+
+<h2>6. Limitations</h2>
+<ul>
+<li><b>National effects are invisible:</b> year effects also remove any AI effect that was identical in every state. Evidence against one: renewables rose smoothly while postings swung with each AI Index edition.</li>
+<li><b>Weak AI measures:</b> postings change source almost every year; data-center jobs don't even predict commercial electricity sales (p = 0.764).</li>
+<li><b>Few years, little variation:</b> estimates are imprecise; small effects could be missed.</li>
+<li><b>Before the boom:</b> most AI data-center growth comes after 2024, beyond our data.</li>
+<li><b>Associations only:</b> no strong instrument (F = 2.81), so nothing here is causal.</li>
+</ul>
+
+<h2>7. To decide today</h2>
+<ul>
+<li><b>Event study follow-up:</b> states with a bigger 2019 share of AI postings saw faster renewable growth after 2022 (+0.015, p = 0.003, old SEDS accounting). But earlier years already trend up, and "share" mostly measures state size (CA = 24.5%). Re-run per worker with state trends? <i>Log in EXPERIMENTS.md first.</i></li>
+<li><b>New outcomes:</b> planned gas plants or delayed coal retirements (EIA-860M) as a "peril" test?</li>
+<li><b>Future work:</b> data-center MW as the AI measure; monthly or utility-level data; sales-tax-exemption dates as a natural experiment.</li>
+<li><b>Draft (Nov 24):</b> justify year effects on Fang's own grounds in the methods text; save today's new numbers with result tags.</li>
+</ul>
+
+</body>
+</html>
