@@ -665,3 +665,16 @@ Request: fill in the Fang items for the explained notebook (prompt of 2026-11-09
 - **B2 cols. 2-5:** on the winsorized sample, controls added cumulatively as in Fang's table: CV1 + ln energy intensity (SEDS total energy consumption TETCB / real GDP); CV2 + ln HDD; CV3 + ln CDD; CV4 + ln energy expenditure per person (SEDS TETCV / population). HDD and CDD from `data/noaa_degree_days.csv` cover the 48 contiguous states, so cols. 3-5 have N = 192 against Fang's 203. **CV4 runs on June 2023 SEDS only:** current SEDS expenditures (TETCV) aren't in our raw files (`pr_all.csv` has prices only), and price x consumption doesn't reproduce TETCV (ratio 0.43-0.90 by state in the archive), so the current-basis column 5 is not run.
 - **Reported:** our AI coefficient, t, p, 95% CI and N next to Fang's coefficient, t and N; whether Fang's value is inside our CI. No multiple-testing claim; comparison only.
 - **Not run (stays pending):** Fang col. 6 with GDP in chained 2012 dollars. BEA's archive of earlier releases (apps.bea.gov/histdatacore) lists its files only in a browser, so the 2012-dollar vintage can't be fetched by script; a person must download it.
+
+## §15 Fang-focused retest, Nov 2026
+
+Follows `prompts/11_fang_focus.md`; change log `docs/2026-11-25/fang-focus-run-log.md`. Output: `results/2026-11-25/fang_focus/{tables,figures}/`, tags `ff_...`. Each block is written here before its models run. No prompt 10 or earlier prompt 11 results exist in `results/` (checked 2026-11-25: folders are 2026-11-02 to 2026-11-09 only), so nothing from them is reused.
+
+### §15.0 Step 0 and predictions (written 2026-11-25, after Step 0 and before any other model)
+**Step 0 reproduced** (`code/R/11a_step0.R`, `results/2026-11-25/fang_focus/tables/step0_checks.csv`), all four within rounding: Fang col. 6 on June 2023 SEDS 0.0348 (p 0.057, N 204); current SEDS -0.0188 (p 0.317); + linear trend (June 2023) -0.0419 (p 0.121); pet-care placebo 0.298 (p 0.003, N 202).
+
+**Predictions (before running anything else):**
+- P1 (AI power index -> ln wind + solar generation) and P2 (-> ln ET) stay near zero, possibly slightly positive at lags of 2-3 years.
+- P3 (-> ln gas generation) is null or small and positive. The gas *share* was already null in 09c.
+- Batteries complement solar: new solar follows past battery build-out and vice versa (positive), not negative.
+- AI postings correlate weakly with EPRI data-center power across states; commercial load correlates strongly.
