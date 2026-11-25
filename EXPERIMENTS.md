@@ -678,3 +678,64 @@ Follows `prompts/11_fang_focus.md`; change log `docs/2026-11-25/fang-focus-run-l
 - P3 (-> ln gas generation) is null or small and positive. The gas *share* was already null in 09c.
 - Batteries complement solar: new solar follows past battery build-out and vice versa (positive), not negative.
 - AI postings correlate weakly with EPRI data-center power across states; commercial load correlates strongly.
+
+### §15.1 Shared rules, pre-registered 2026-11-25 before any model below runs
+- **Drivers:** `code/R/11a_step0.R` (Step 0), `code/R/11b_fang_focus.R` (Parts A, E, F, G1, G2, G4, H), `code/python/11_dml.py` (G3), `code/python/11_fang_focus_tables.py` (validation, tables, figures). Data: `econ499r_starter/scripts/build_fang_focus_tables.py` writes `data/ff_panel.csv` (51 areas x 2015-2025) and `data/ff_validation_2023.csv`.
+- **Sample:** Fang's 50 states + DC, 2018 to the latest year each model's variables allow. SEDS (Y1, Y2, energy price) and EDU end in 2024, so any model with Y1, Y2, energy price or EDU ends in 2024. The 09d drivers have no DC row, and NOAA (D3) covers the 48 contiguous states, so any model with them drops DC (and AK, HI). N is reported for every row.
+- **Form:** Fang's log form, no winsorizing (Fang does not winsorize; this differs from the 09 main spec on purpose, to stay comparable with Fang).
+- **Fang controls (CF):** ln EPU (annual mean of the monthly composite state index, `epu_composite`), ln energy price (SEDS TETCD), ln real GDP (BEA SAGDP9, chained 2017 dollars, current vintage), ln population (thousands), ln EDU. **Every main spec is also run without ln EDU** (so 2025 can enter where nothing else stops it).
+- **09d drivers (DRV), reused:** `rps_target` (LBNL current schedule), solarCF x solar LCOE, windCF x wind LCOE, solarCF x ITC, windCF x PTC, gas share 2015 x Henry Hub. National main effects are absorbed by year FE.
+- **New controls (D):** D3 ln CDD, ln HDD, PDSI (annual mean of monthly; NOAA nClimDiv statewide, 48 states). D4 ln gas price to electric power ($/Mcf, EIA NG_PRI_SUM_A_EPG0_PEU; withheld cells stay missing: 25-40 of 51 areas reported per year, so D4 cuts the sample sharply). D6 data-center sales-tax break in force at t (`data/raw/dc_incentives/dc_incentives_coded.csv`; in force when year >= first_effective_year; states with an exemption on the JLARC 2024 map but no verified year are coded in force for all panel years and flagged `confidence = low`; states without an exemption are 0, except KS and MA coded from 2025). D7 restructured (09 X1 main classification) x (year - 2018). **D5 (governor party, trifecta) is not run:** NCSL's yearly tables need a login, Ballotpedia refuses scripted requests, and Wikipedia's tables encode party only in cell colours. Reported as unreachable.
+- **"All controls" = CF + DRV + D3 + D4 + D6 + D7.** Because D3 and D4 drop rows, every "all controls" row is paired with the Fang-controls row on the same reduced sample.
+- **AI timing:** AI at t-1, controls at t. Year FE and SEs clustered by state unless the row says otherwise.
+- **Decision rule (unchanged from 09):** a finding needs BH q < 0.10 within its family, and a lead clearly smaller than the lag: AI(t+1) in place of AI(t-1) on the same sample, |lead| < 0.5 x |lag| and lead p >= 0.10. Part A's "lead added alongside the lag" version is also shown, but the decision uses the 09 replacement version. Everything is an association.
+
+### §15.2 Part A: Fang extended in time (display; no BH family)
+Outcome Y1 (ln ET, current SEDS), 2018-2024, AI measure A1 (ln postings); repeated with A2 (ln DC jobs) and A7.
+| Step | Spec |
+|---|---|
+| A0 | Fang col. 6 as published: ln AI(t), CF, state FE, conventional SEs |
+| A1 | + linear trend (year - 2018) |
+| A2 | trend replaced by year FE |
+| A3 | ln AI(t-1) in place of ln AI(t) |
+| A4 | SEs clustered by state (the bridge's final step) |
+| A5 | lead check: A4 + ln AI(t+1) |
+| A0-A5 | each also without ln EDU |
+**Distributed lags (feed family "delays", §15.5 F1):** A4 spec with AI at t, t-1, t-2, t-3; coefficients, cumulative sum with delta-method SE, joint Wald F of the four. For A1, A2, A7 on Y1, Y3, Y5. A1 lags need postings from 2018, so A1 DL models run on 2021-2024 (Y1) / 2021-2025 without EDU and energy price is not attempted (kept identical across outcomes: CF included, 2021-2024).
+**AI postings definition:** the edition breaks are documented in `data/receipts/ai_index.md` (Burning Glass 2018; Emsi Burning Glass 2019-2021; Lightcast 2022 on, with method changes noted in the 2021, 2023, 2024 and 2026 editions). Each year 2022-2025 comes from a different edition. Flagged in the notebook; year FE absorb proportional shifts only.
+
+### §15.3 Outcomes and AI measures
+**Outcomes:** Y1 ln SEDS RETCB (current). Y2 ln(SEDS WYTCB + SOTCB + GETCB). Y3 ln(wind + solar generation, MWh; EIA state generation file, Total Electric Power Industry, as the panel). Y4 renewable share of in-state generation (`renew_share`). Y5 ln(natural gas generation, MWh). Y6a coal capacity retired (MW) by state and retirement year (EIA-860 2025, "Retired and Canceled", status RE, Energy Source 1 in BIT/SUB/LIG/ANT/RC/WC/SGC). Y6b delayed coal retirements: count (and MW) of coal generators in vintage v-1's Operable sheet with Planned Retirement Year <= v that are still in vintage v's Operable sheet with a later or blank planned year; assigned to year v (vintages 2017-2025, so v = 2018-2025). Y6 are levels (zeros are real zeros). **Y7 (Queued Up) is not run:** no hand-downloaded file is in `data/raw/lbnl_queued_up/`.
+**AI measures:** A1 ln postings. A2 ln private 518210 jobs (suppressed = missing, as 09). A3 ln commercial sales (MWh). A4 ln commercial - ln residential sales. A5 EPRI 2023 data-center share of state electricity (%) x 1(year >= 2023), levels; `data/raw/epri/` Table A1, printed pp. 27-28; 44 states listed; AK, AR, DE, MS, VT, WV and DC are not in the table and stay missing for 2023+. A6 tool index = PC1 of z(A1) and z(postings per 1,000 workers). A7 power index = PC1 of z(DC jobs per 1,000 workers), z(commercial sales per capita), z(A4). z-scores and PCs pooled over all area-years with every component (51 areas, 2015-2025 for A7; 2018-2025 for A6); sign set so the first component loads positively; loadings and variance share reported. **A3 and A7 contain commercial sales; Y4 rows with them are labelled "mechanical risk".**
+**Validation (cross-section, 2023 values, before outcome models):** Spearman correlation of A1-A7 with: EPRI 2023 data-center MWh; PNNL IM3 atlas (GitHub commit 74ab37d, OSTI 2550666) facility count (unique ids over point, building and campus layers) and footprint (sum of building-layer sqft; campus-layer sum as a check); Anthropic Economic Index state AUI (latest public snapshot, period 2026-04/05, **not 2025**: the public tool serves only the latest period); Census BTOS share of firms using AI, mean of all biweekly periods 2023 P19 to 2025 P20 (`AI_Core_Questions.xlsx`, before the late-2025 wording change). N per pair. Top 10 states by |rank(A1) - rank(EPRI MWh)|.
+
+### §15.4 Part E: primary tests (family "primary", 3 tests)
+Extended sample 2018-2024, year FE, AI(t-1), clustered by state, **all controls** (§15.1).
+| # | AI | Outcome |
+|---|---|---|
+| P1 | A7 | Y3 ln wind + solar generation |
+| P2 | A7 | Y1 ln ET |
+| P3 | A7 | Y5 ln gas generation |
+BH q over these three (version a). Reported alongside, not in the family: (b) Fang's controls only (full sample and the (a) sample); (c) all controls without energy price; P1-P3 with A1 in place of A7, versions (a)-(c). Each with the lead check (09 replacement version) and 95% CI.
+
+### §15.5 Part F: why-no-effect families (exploratory; BH within each)
+- **F1 delays (9 tests):** cumulative sum t..t-3 for A1, A2, A7 x Y1, Y3, Y5 (§15.2), Fang controls (the all-controls sample would leave too few years once three lags are taken). Joint F reported.
+- **F2 tool vs power (6 tests):** A6(t-1) and A7(t-1) in one model, Y1, Y3, Y5, Fang controls + DRV. Question: opposite signs?
+- **F3 saturation (8 tests):** AI(t-1) x 1(2018 renewable share > median of 51) and, separately, AI(t-1) x 1(mostly CAISO or ERCOT: CA, TX), for A1 and A7, outcomes Y1, Y3; the interaction term is the test. Fang controls + DRV.
+- **F4 batteries (4 tests):** battery_per1000 = operable battery MW (prime mover BA; EIA-860 Operable sheet of vintage y; 2015-2016 rebuilt from the 2017 vintage by operating and retirement years) per 1,000 MW of the state's total nameplate capacity in y. new_solar_mw = MW of solar added per 1,000 MW of 2015 capacity (09 `add_solar_per1000`). Tests: (i) A7(t-1) -> battery_per1000; (ii) new_solar_mw(t) on battery_per1000(t-1), and battery_per1000(t) on new_solar_mw(t-1) (two tests); (iii) A7(t-1) x battery_per1000(t-1) on Y3. Fang controls + DRV. Expect (ii) positive.
+- **F5 policy channel (4 tests):** rps_target(t+1) and rps_target(t+2) on A1(t) and A7(t), Fang controls (no DRV, since it contains rps_target). **Positive control (reported, its own 2-row family):** ln wind generation and Y3 on rps_target lags 0-5 jointly, state + year FE, clustered; the test is the sum of lags 0-5. The LBNL schedule in the panel starts 2015, so lags 0-5 leave 2020-2025; if the June 2026 LBNL file gives targets before 2015, they are used to extend back to 2015 (logged as a data choice, not a deviation). Benchmark: Deschenes, Malloy & McDonald (NBER w31568) find RPS raises wind, not solar, most of it about 5 years later.
+- **F6 out-of-state buying (2 tests):** 9 census divisions x year; generation MWh, SEDS Btu and postings summed; DC jobs summed; commercial and residential sales summed (A7 rebuilt at division level from the summed components); Fang controls population-weighted means (logs of sums for GDP and population). P1 and P2 with Fang controls, division and year FE, SEs clustered by division (9 clusters: also wild-cluster-free conventional SEs shown). Exploratory, small N.
+- **F7 tax-break first stage (no IV):** states whose D6 first_effective_year is 2016-2025 (in-sample adopters); event study of A2 and A3 (ln) on event-time dummies -3..+3 (endpoints binned; -1 omitted), state + year FE, never-adopters and always-in-force states as controls, clustered. Report the joint F of the post coefficients (0..+3) and of the pre coefficients. One family of 2 tests (post joint F for A2, A3).
+
+### §15.6 Part G: robustness (not new families)
+- **G1:** P1-P3 (a) + state-specific linear trends.
+- **G2:** P1-P3 (a) and (b) with ln pet-care (812910) and ln distillery (312140) employment at t-1 in place of A7; zero or missing = missing, as 09; N reported.
+- **G3 DML:** Python `DoubleML` 0.11.4, `DoubleMLPLR`, first-differenced data (Clarke & Polselli), outcome dY, treatment dA7(t-1), controls = first differences of CF + DRV + D3 + D6 + D7 (D4 left out: its missing cells would cut the sample to too few states for 5 state folds; logged here, before running) + their first lags + year dummies. Grouped 5-fold by state (folds assigned by state, seed 20261125, 5 repetitions, median aggregation). Learners for both nuisance functions: LassoCV (standardized), RandomForest (500 trees, min_samples_leaf 5), HistGradientBoosting (default), and an ensemble (StackingRegressor of the three with a ridge meta-learner). Reported per learner: theta, SE, 95% CI; next to first-difference OLS (same sample, same controls, year dummies, clustered by state). Caveats written with the table: about 300-400 observations; DML does not fix unmeasured confounders or reverse timing.
+- **G4 Oster delta, P1 and P2:** restricted = A7(t-1) + Fang controls + state and year FE; full = all controls; both on the all-controls sample. R-squared = within R-squared (after state and year FE). R_max = 1.3 x R-tilde (full model's within R-squared). delta = beta-tilde (R_max - R-tilde) ... coded from Oster (2019) eq. for delta with beta = 0, with comments; and beta* at delta = 1.
+- **G5 coefficient plot (P1):** Fang spec -> + trend -> + year FE -> + t-1 -> + all controls (clustered) -> + state trends -> DML (ensemble). 95% CIs, blue `#2a78d6` points, grey zero line, N per row.
+
+### §15.7 Part H: Georgia
+Implied change = P1 and P2 (a) coefficient x Georgia's change in A7(t-1) over the window the model covers (outcome 2018 to 2024; A7 2017 to 2023); 95% CI from the coefficient CI; next to Georgia's actual change in Y1 and Y3 over the same window. Not a forecast. Profile rows for A1, A3, A5, A7: Georgia's level and rank among the 51 areas, 2018 and latest year.
+
+### §15.8 What would count
+A real link = a P1-P3 row passing the decision rule, holding in (b) and (c), surviving G1 and not matched by the G2 placebos. Anything else is described as "no detectable association" with its CI.
