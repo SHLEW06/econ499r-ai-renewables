@@ -92,3 +92,6 @@ notes/*transcript*
 *.mp3
 *.wav
 *.vtt
+
+# Prompt 11 derived tables (rebuilt by econ499r_starter/scripts/build_fang_focus_*.py)
+data/ff*.csv

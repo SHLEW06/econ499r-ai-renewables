@@ -1,0 +1,35 @@
+Y3 zero wind+solar area-years (left missing): 11; Y5 zero gas: 11
+EPRI Table A1: 44 states; not listed: ['AK', 'AR', 'DC', 'DE', 'MS', 'VT', 'WV']
+EIA-860 2017 Operable: 21437 generators; batteries (BA) 92
+EIA-860 2018 Operable: 22118 generators; batteries (BA) 122
+EIA-860 2019 Operable: 22731 generators; batteries (BA) 163
+EIA-860 2020 Operable: 23417 generators; batteries (BA) 221
+EIA-860 2021 Operable: 24645 generators; batteries (BA) 331
+EIA-860 2022 Operable: 25378 generators; batteries (BA) 449
+EIA-860 2023 Operable: 26010 generators; batteries (BA) 587
+EIA-860 2024 Operable: 26854 generators; batteries (BA) 777
+EIA-860 2025 Operable: 27918 generators; batteries (BA) 1003
+Delayed coal retirements 2018: 2 generators, 932 MW
+Delayed coal retirements 2019: 4 generators, 1130 MW
+Delayed coal retirements 2020: 3 generators, 267 MW
+Delayed coal retirements 2021: 0 generators, 0 MW
+Delayed coal retirements 2022: 1 generators, 274 MW
+Delayed coal retirements 2023: 2 generators, 867 MW
+Delayed coal retirements 2024: 0 generators, 0 MW
+Delayed coal retirements 2025: 9 generators, 4084 MW
+PNNL atlas im3_us_data_center_locations_74ab37d_dl2026-11-25.gpkg: 1474 unique ids; states 47
+BTOS periods used: 202319-202520 (54)
+Coverage (non-missing area-years by year):
+      Y1_lnET  Y3_lnWS  Y5_lnGas  A1_lnpost  A2_lnjobs  A3_lncom  A5_epri  edu_bach_per1000  ep_tetcd  rps_target  drv_wind_ptc  lnHDD  pdsi  lnGasP  D6_taxbreak  D7_retail_trend  battery_per1000  coal_delayed_n
+year                                                                                                                                                                                                               
+2015       51       45        50          0         51        51       51                51        51          51            50     48    48      26           51               51               51               0
+2016       51       48        50          0         51        51       51                51        51          51            50     48    48      24           51               51               51               0
+2017       51       50        50          0         51        51       51                51        51          51            50     48    48      26           51               51               51               0
+2018       51       50        50         51         51        51       51                51        51          51            50     48    48      30           51               51               51              51
+2019       51       51        50         51         51        51       51                51        51          51            50     48    48      29           51               51               51              51
+2020       51       51        50         51         51        51       51                51        51          51            50     48    48      28           51               51               51              51
+2021       51       51        50         51         51        51       51                51        51          51            50     48    48      29           51               51               51              51
+2022       51       51        50         51         51        51       51                51        51          51            50     48    48      31           51               51               51              51
+2023       51       51        50         51         51        51       44                51        51          51            50     48    48      32           51               51               51              51
+2024       51       51        50         51         51        51       44                51        51          51            50     48    48      32           51               51               51              51
+2025        0       51        50         51         47        51       44                 0         0          51            50     48    48      38           51               51               51              51

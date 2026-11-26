@@ -1,0 +1,2 @@
+old_path,new_path,sha256
+data/raw/dc_incentives/dc_incentives_coded.csv,data/hand_coded/dc_incentives_coded.csv,d53f077e7a1880f37ed3bf2298123748f7593a496df3f8887328037caa844e9a

@@ -1,0 +1,57 @@
+RPS 2000-2025: years 2000-2025; states in LBNL file 33; gate vs lbnl_rps_targets.csv 2015-2025: max |diff| = 0.000050 over 561 rows
+States with target > 0 by year: {2000: 2, 2001: 4, 2002: 7, 2003: 9, 2004: 9, 2005: 11, 2006: 14, 2007: 18, 2008: 20, 2009: 22, 2010: 23, 2011: 26, 2012: 29, 2013: 29, 2014: 30, 2015: 29, 2016: 29, 2017: 30, 2018: 30, 2019: 30, 2020: 30, 2021: 30, 2022: 30, 2023: 30, 2024: 30, 2025: 29}
+Generation 2000-2025: 1326 rows; gate vs panel 2015-2025 max |diff| = 0.000 MWh over 561 rows
+ISO assignment: {'none': 12, 'MISO': 9, 'PJM': 9, 'SERC-other': 8, 'ISO-NE': 6, 'SPP': 4, 'CAISO': 1, 'NYISO': 1, 'ERCOT': 1}
+state        iso  iso_capacity_share top_iso  top_iso_share plurality_nerc_region
+   AL SERC-other               0.000     NaN          0.000                  SERC
+   AK       none               0.000     NaN          0.000                   NaN
+   AZ       none               0.067   CAISO          0.067                  WECC
+   AR       MISO               0.913    MISO          0.795                  SERC
+   CA      CAISO               0.837   CAISO          0.837                  WECC
+   CO       none               0.001     SPP          0.001                  WECC
+   CT     ISO-NE               1.000  ISO-NE          1.000                  NPCC
+   DE        PJM               1.000     PJM          1.000                   RFC
+   DC        PJM               1.000     PJM          1.000                   RFC
+   FL SERC-other               0.000     NaN          0.000                  SERC
+   GA SERC-other               0.000     NaN          0.000                  SERC
+   HI       none               0.000     NaN          0.000                   NaN
+   ID       none               0.000     NaN          0.000                  WECC
+   IL        PJM               1.000     PJM          0.668                   RFC
+   IN       MISO               1.000    MISO          0.708                   RFC
+   IA       MISO               0.999    MISO          0.977                   MRO
+   KS        SPP               1.000     SPP          1.000                   MRO
+   KY SERC-other               0.368     PJM          0.276                  SERC
+   LA       MISO               1.000    MISO          0.964                  SERC
+   ME     ISO-NE               0.974  ISO-NE          0.974                  NPCC
+   MD        PJM               1.000     PJM          1.000                   RFC
+   MA     ISO-NE               1.000  ISO-NE          1.000                  NPCC
+   MI       MISO               1.000    MISO          0.865                   RFC
+   MN       MISO               1.000    MISO          0.996                   MRO
+   MS SERC-other               0.359    MISO          0.359                  SERC
+   MO       MISO               0.765    MISO          0.387                  SERC
+   MT       none               0.042     SPP          0.022                  WECC
+   NE        SPP               0.995     SPP          0.995                   MRO
+   NV       none               0.093   CAISO          0.093                  WECC
+   NH     ISO-NE               1.000  ISO-NE          1.000                  NPCC
+   NJ        PJM               1.000     PJM          0.911                   RFC
+   NM       none               0.205     SPP          0.205                  WECC
+   NY      NYISO               1.000   NYISO          0.996                  NPCC
+   NC SERC-other               0.079     PJM          0.079                  SERC
+   ND       MISO               0.991    MISO          0.541                   MRO
+   OH        PJM               1.000     PJM          1.000                   RFC
+   OK        SPP               0.939     SPP          0.901                   MRO
+   OR       none               0.000     NaN          0.000                  WECC
+   PA        PJM               1.000     PJM          1.000                   RFC
+   RI     ISO-NE               0.997  ISO-NE          0.997                  NPCC
+   SC SERC-other               0.000     NaN          0.000                  SERC
+   SD        SPP               0.935     SPP          0.561                   MRO
+   TN SERC-other               0.008     PJM          0.008                  SERC
+   TX      ERCOT               0.988   ERCOT          0.879                   TRE
+   UT       none               0.000     NaN          0.000                  WECC
+   VT     ISO-NE               1.000  ISO-NE          1.000                  NPCC
+   VA        PJM               1.000     PJM          1.000                  SERC
+   WA       none               0.000     NaN          0.000                  WECC
+   WV        PJM               1.000     PJM          1.000                   RFC
+   WI       MISO               1.000    MISO          1.000                   RFC
+   WY       none               0.000     NaN          0.000                  WECC
+dc_incentive: missing for 16 low-confidence states: ['AL', 'IA', 'KS', 'MA', 'MS', 'NC', 'ND', 'NE', 'NY', 'OK', 'SC', 'TN', 'UT', 'WA', 'WV', 'WY']; in-sample adopters (first effective 2016-2025, not low): ['AR', 'CT', 'FL', 'GA', 'ID', 'IL', 'KY', 'LA', 'MD', 'MI', 'PA', 'WI']

@@ -1,0 +1,5 @@
+check,variable,estimate,se,pval,N,expected_beta,expected_p,match,tag,status
+"Fang col. 6, June 2023 SEDS",lnAIp,0.0347646935253821,0.0181558667640596,0.0574615605953598,204,0.0348,0.057,TRUE,ff_step0_fang6_aipostings_iid_51s2018_2021_arch,ok
+"Fang col. 6, current SEDS",lnAIp,-0.018789557677903,0.0187220433395707,0.317217658309568,204,-0.0188,0.317,TRUE,ff_step0_fang6_aipostings_iid_51s2018_2021_cur,ok
+"+ linear trend, June 2023 SEDS",lnAIp,-0.0418598663208261,0.0268279927211235,0.120852711979297,204,-0.0419,0.121,TRUE,ff_step0_fang6_aipostings_iid_51s2018_2021_arch-trend,ok
+"Pet-care placebo, June 2023 SEDS",lnPet,0.298036346516563,0.10010423043404,0.00340954050283456,202,0.298,0.003,TRUE,ff_step0_fang6_petcare_iid_51s2018_2021_arch,ok
