@@ -35,7 +35,7 @@ Fang et al.'s positive association needs both the 2018–2021 window on EIA's Ju
 
 ## Getting started
 
-1. **Clone** (the repository is private; ask Shunji, GitHub `SHLEW06`, for access).
+1. **Clone** (public repository; release [`v1.0-final`](https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.0-final)).
    ```bash
    git clone https://github.com/SHLEW06/econ499r-ai-renewables.git && cd econ499r-ai-renewables
    ```

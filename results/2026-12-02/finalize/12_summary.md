@@ -123,4 +123,5 @@ Pet care N 202 = 204 − 2 QCEW-suppressed cells (DC 2020, HI 2020). Distillery 
 ## Commit and tag
 - Work commit: **570b684** ("Prompt 12: finalize after the replication review (EXPERIMENTS §16)").
 - Tag **`v1.0-final`** (annotated) is on the next commit, which only records this hash; `git show v1.0-final` gives its hash.
-- Nothing is pushed. Local `master` is ahead of `origin/main`; pushing, and pushing the tag, wait for Shunji.
+- **Shunji's decisions (2026-12-02):** push without rewriting history; no collaborator change; release public. `master` and `v1.0-final` were pushed to `origin/main` (fast-forward, c2dc420..198bbc6), and the GitHub release was published from the draft note: https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.0-final. The repository was already public when checked after the push.
+- **So the transcript and the two PDFs are publicly reachable in the commit history** (not in the `v1.0-final` tree). Removing them later would need a history rewrite and force-push.

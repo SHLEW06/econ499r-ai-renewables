@@ -1,4 +1,4 @@
-# DRAFT: GitHub release note for `v1.0-final` (not published)
+# GitHub release note for `v1.0-final` (published 2026-12-02 without the "Before publishing" line: https://github.com/SHLEW06/econ499r-ai-renewables/releases/tag/v1.0-final)
 
 **AI and renewable energy in U.S. states, 2015-2025: final version (ECON 499R, Emory, Fall 2026)**
 
