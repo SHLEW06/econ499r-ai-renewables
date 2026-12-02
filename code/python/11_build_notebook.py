@@ -88,7 +88,7 @@ display(pd.read_csv(T + 'f7_event_study.csv').round(4))"""))
 - **Tool vs power (F2):** the signs do differ (tool index negative on ET and wind + solar; power index positive), but every term is inside its CI around zero (smallest q 0.65).
 - **Saturation (F3):** two rows have q < 0.10, and both fail the lead rule. Postings x CA/TX on ET (+0.21) has a lead of +0.23; postings x high-renewables on wind + solar (-0.21) has a lead of -0.26. Both are where-and-when patterns, and CA/TX is two states, so cluster SEs are unreliable there.
 - **Batteries (F4):** the prediction holds only in sign. New solar follows last year's batteries (+0.14) and batteries follow last year's new solar (+0.08), both p > 0.25. A7 doesn't predict batteries.
-- **Policy (F5):** AI doesn't predict later RPS targets (postings at t+1: -3.1, q 0.19). **The positive control fails:** on 2020-2025 the RPS lags sum to a *negative* number for wind (-0.013 per target point, q 0.02), so this panel doesn't recover Deschenes, Malloy & McDonald's delayed wind effect. That is evidence the 2018-2025 window is too short for slow channels (X6).
+- **Policy (F5):** AI doesn't predict later RPS targets (postings at t+1: -3.1, q 0.19). **The positive control fails:** on 2020-2025 the RPS lags sum to a *negative* number for wind (-0.013 per target point, q 0.02), so our TWFE specification does not recover Deschenes, Malloy & McDonald's known delayed wind effect (X6).
 - **Divisions (F6):** pooling to 9 divisions (out-of-state buying) is null, N = 63.
 - **Tax breaks (F7):** DC jobs drift up after adoption (+0.19 at year 3) but the joint post F is 1.76 (p 0.15), and commercial sales show significant *pre*-trends. That makes it a weak first stage, as expected."""))
     # 6 robustness

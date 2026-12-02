@@ -60,7 +60,7 @@ ACRONYMS = {
     "IRENA": "International Renewable Energy Agency",
     "WEO": "World Energy Outlook",
     "GDP": "gross domestic product",
-    "CO2": "carbon dioxide",
+    "CO₂": "carbon dioxide",
     "R&D": "research and development",
     "SD": "standard deviation",
     "IV": "instrumental variable",
@@ -238,8 +238,9 @@ class Tracer:
         nt = _expand(note, seen, g) if note else None
         keep = len(rows) <= 8 if keep is None else keep
         def esc(s):
-            s = _html.escape(s)
-            return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+            s = _html.escape(s).replace("\\*", "&#42;")          # \* prints a literal star (significance legends)
+            s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+            return re.sub(r"(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])", r"<i>\1</i>", s)   # *word* -> italics
         if widths is None and len(header) == 2:
             widths = [27, 73]
         style = ' style="table-layout: fixed"' if widths else ""

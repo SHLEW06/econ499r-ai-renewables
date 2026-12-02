@@ -161,7 +161,7 @@ def write(date, F, q):
         ("Wrong ruler: job ads miss the scale of AI power use", "Job ads don't track data-center power, but a power measure does.",
          f"Job ads track data-center size about as well as commercial electricity does ({q['v_post']:.2f} vs {q['v_com']:.2f}, rank correlation with EPRI's 2023 data-center MWh). Our purpose-built power index failed this check ({q['v_a7']:.2f}): it ended up measuring commercial electricity use, not data centers. We never got a working power measure, so this story can't be tested properly.", "unk"),
         ("Delay: we looked too soon", "Nothing after one year, but an effect after two or three.",
-         f"No measure shows a build-up at 2 or 3 years; no total over four years survives the multiple-testing correction (smallest q = 0.56). But the check on a known slow policy effect (state renewable mandates) also failed in this short window.", "no"),
+         f"No measure shows a build-up at 2 or 3 years; no total over four years survives the multiple-testing correction (smallest q = 0.56). But our TWFE specification also does not recover the known delayed wind effect of state renewable mandates in this window.", "no"),
         ("AI runs on gas instead", "AI goes with more gas generation, not more renewables.",
          f"Gas generation is not linked to AI: {f(p3.estimate)} (95% range {f(p3.ci_lo, 2)} to {f(p3.ci_hi, 2)}); the machine-learning check leans the same way ({f(q['dml3'].theta)}) but is far from significant (p = {q['dml3'].pval:.2f}).", "no"),
         ("Tool vs power user cancel out", "The 'tool' and 'power user' measures have opposite signs.",
@@ -185,7 +185,7 @@ def write(date, F, q):
           ("Placebo", "An unrelated variable (pet-care or distillery jobs) put in place of AI. If it also 'works', the method picks up shared trends."),
           ("DML", "Double machine learning: lets flexible algorithms handle the control variables, then estimates the AI link."),
           ("Oster delta", "How strong hidden factors would need to be, relative to the ones we measured, to erase the estimate."),
-          ("SEDS", "EIA's State Energy Data System, the source of Fang's renewable energy use. EIA changed how it counts wind, solar and hydro in 2023."),
+          ("SEDS", "EIA's State Energy Data System, the source of Fang's renewable energy use. In 2023 EIA moved wind, solar, hydro and geothermal in SEDS from fossil-fuel-equivalent heat rates (about 8,800-9,300 Btu/kWh) to captured energy (3,412 Btu/kWh), shrinking them by about 61-63% and leaving biomass and biofuels unchanged; states differ in mix, so each state's growth path changed."),
           ("EPRI 2023 share", "EPRI's estimate of data centers' share of each state's electricity use in 2023 (44 states)."),
           ("AI power index", "A combined measure of data-center jobs and commercial electricity use. In practice it tracks commercial electricity."),
           ("AI tool index", "A combined measure of AI job ads (total and per worker)."),
@@ -226,10 +226,10 @@ table{{border-collapse:collapse;width:100%;font-size:8.9pt}} td,th{{border-botto
 <p class="note">Fang's version uses AI in the same year and has no &lambda;<sub>t</sub>, so anything that rose nationally (cheaper solar, tax credits) can look like an AI effect. We test &beta; = 0 with uncertainty clustered by state.</p></div>
 
 <div class="page"><h2>Fang's result, and why it fades</h2>
-<p>Each row changes one thing from the row above (rows 3 and 4 each change one thing from row 2). The outcome is Fang's: total renewable energy use (EIA SEDS). The AI measure is his: AI job ads.</p>
+<p>Each row changes one thing from the row above (rows 3 and 4 each change one thing from row 2). The outcome is Fang's: total renewable energy use (EIA SEDS). The AI measure is theirs: AI job ads.</p>
 <img src="{F['ladder']}">
-<p><b>Reading:</b> we reproduce Fang's number on the EIA data version he used (0.035 against his 0.053). A plain national trend erases it. EIA's revised renewables accounting flips its sign. With 2022-2024 added, the link is {f(q['a0'].estimate)} even in Fang's own setup, and {f(q['lag'].estimate)} after year effects, a one-year lag and state clustering (p = {q['lag'].pval:.2f}). The last row is the key check: next year's AI gives {f(q['lead'].estimate)}, as large as last year's. AI job ads are growing where renewables were already growing; AI isn't driving the renewables.</p>
-<p class="note">Fang's published value has no interval because we only have his point estimate. Rows 1-4: 2018-2021, conventional standard errors; rows 5-8: 2018-2024 (rows 7-8 lose 2018 to the lag).</p></div>
+<p><b>Reading:</b> we reproduce Fang's number on the EIA data version Fang et al. used (0.035 against their 0.053). A plain national trend erases it. EIA's revised renewables accounting flips its sign. With 2022-2024 added, the link is {f(q['a0'].estimate)} even in Fang's own setup, and {f(q['lag'].estimate)} after year effects, a one-year lag and state clustering (p = {q['lag'].pval:.2f}). The last row is the key check: next year's AI gives {f(q['lead'].estimate)}, as large as last year's. AI job ads are growing where renewables were already growing; AI isn't driving the renewables.</p>
+<p class="note">Fang's published value has no interval because we only have their point estimate. Rows 1-4: 2018-2021, conventional standard errors; rows 5-8: 2018-2024 (rows 7-8 lose 2018 to the lag).</p></div>
 
 <div class="page"><h2>The new tests, one at a time</h2>
 <h3>1. Delays: did we look too soon?</h3><div class="ex">Like planting a tree: there's no shade in the first year. We checked AI up to three years earlier.</div>

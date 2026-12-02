@@ -3,199 +3,116 @@
 **ECON 499R · Emory University · Fall 2026**
 Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance) · Advisor: Prof. Fohlin
 
-> All results in this repository are **associations**. Nothing here shows that AI causes a change in energy use or renewable energy.
+> Every result here is an **association**. Nothing in this repository shows that AI causes a change in energy use or renewable energy.
 
----
+**Status: final (v1.0, 2026-12-02).** The last round of changes answers an external replication review (prompt 12; [`results/2026-12-02/finalize/12_summary.md`](results/2026-12-02/finalize/12_summary.md)).
 
-## Contents
+## The question
 
-1. [Overview](#overview)
-2. [Main findings](#main-findings)
-3. [Methods: the Fang test](#methods-the-fang-test)
-4. [Methods: the Zhang test](#methods-the-zhang-test)
-5. [Data](#data)
-6. [Repository layout](#repository-layout)
-7. [Getting started](#getting-started)
-8. [Reproducing the results](#reproducing-the-results)
-9. [Documentation](#documentation)
+Do U.S. states where AI-related activity grows faster use more renewable energy? Fang, Lee and Li (2025, *Renewable Energy* 246, 122969) report that states with more AI job postings consumed more renewable energy in 2018–2021. Zhang et al. (2026, *Applied Economics*) report that AI goes with lower energy use, higher efficiency and a cleaner energy mix across 261 Chinese cities. We re-test Fang et al.'s result on 50 states, and test Zhang et al.'s three hypotheses on the same state panel.
 
----
+## The answer, in three sentences
 
-## Overview
+Fang et al.'s positive association needs both the 2018–2021 window on EIA's June 2023 SEDS release and the absence of year effects: on current SEDS the same model gives −0.019 (p 0.317), and extended to 2018–2024 it gives −0.025 (p 0.048). No AI measure we tried (job postings, data-center jobs, EPRI's data-center electricity share, a commercial-load index) shows a robust association with wind and solar, total renewables or gas once year effects and timing are handled; leads predict as well as lags, and unrelated industries (pet care, distilleries) "predict" renewables in the same models. We read this as a null for 2015–2024 with weak AI proxies and a short post-boom window, not as proof that AI has no effect.
 
-Fang, Lee and Li (2025, *Renewable Energy* 246, 122969) report that U.S. states with more AI job postings consumed more renewable energy in 2018–2021. This project asks whether that finding holds:
+## Where things are
 
-- **on the data Fang used**, and on the same data after the U.S. Energy Information Administration (EIA) changed how its State Energy Data System (SEDS) counts renewable energy in October 2023;
-- **under a standard panel design**, with year effects, a one-year lag, clustered standard errors and a longer sample;
-- **with a second AI measure**: private data-center jobs per 1,000 workers from the Bureau of Labor Statistics (BLS), a single consistent series, alongside Fang's postings.
-
-We also test Zhang et al. (2026), "Blessing or Peril?", on the same state panel. A plain-English walkthrough of the whole project, with every number traced to a result file, is in [`outputs/ECON499R_Explained_2026-11-09.pdf`](outputs/ECON499R_Explained_2026-11-09.pdf).
-
-## Main findings
-
-**Fang's positive association depends on the data version and on leaving out year effects.**
-
-| Specification (Fang's Table 2, column 6, unless noted) | AI coefficient | p-value |
-|---|---:|---:|
-| Fang et al. (2025), published | 0.0531 | < 0.01 |
-| Our replication, SEDS as published in June 2023 (Fang's version) | 0.0348 | 0.057 |
-| Our replication, current SEDS (after EIA's October 2023 change) | −0.0188 | 0.317 |
-| June 2023 SEDS, adding a linear year trend | −0.0419 | 0.121 |
-| Our design, AI postings (year effects, lag, clustered SEs, 2019–2024) | −0.0479 | 0.109 |
-| Our design, data-center jobs (2015–2024) | −0.0567 | 0.208 |
-
-1. **Fang's data match ours on the version Fang used.** Our AI postings, energy price, population and education series reproduce Fang's Table A1 to within 0.01 standard deviations. Renewable consumption matches only on the June 2023 SEDS release.
-2. **EIA's accounting change explains most of the gap.** It accounts for 61% of the difference between current and June 2023 SEDS in column 6; EIA's later data revisions account for the rest.
-3. **The association isn't specific to AI.** In Fang's model, pet-care employment, an industry unrelated to energy, is significantly associated with renewables (0.298, p = 0.003), while AI postings lose significance once a trend is included.
-4. **It doesn't survive a standard design.** With year effects, a lag, clustering and a longer sample, neither AI measure is significant.
-5. **Fang's moderation, subgroup and robustness results depend on the same choices.** The EPU (Economic Policy Uncertainty index) interaction is positive in Fang's model (p = 0.002) but not under two-way fixed effects (p = 0.163). Half of Fang's eight subgroup claims (Supplement Table A3) reproduce on June 2023 SEDS (low consumption, high income, low R&D, Midwest); the electricity-price, net-importer, extreme-weather and West claims don't. Fang's Supplement B1 (columns 1–2) and B2 coefficients fall inside our confidence intervals on June 2023 SEDS and outside them on current SEDS.
-
-**The Zhang test.** Data-center jobs aren't associated with electricity use or efficiency. A negative association with the renewable share fails a timing test: next year's AI predicts this year's share. Mediation and spatial-spillover hypotheses aren't supported.
-
-Full results: [`results/2026-11-07/paper/findings.md`](results/2026-11-07/paper/findings.md).
-
-## Methods: the Fang test
-
-All Fang-test models use 50 states plus the District of Columbia, 2018–2021 (N = 204), unless noted.
-
-**1. Replication.** Fang's specification regresses log renewable energy consumption on log AI job postings, log state EPU and controls (energy price, GDP, population, education), with **state fixed effects only** and conventional standard errors.
-
-**2. Four versions of the outcome.** We run the replication on each version of SEDS renewable consumption:
-
-| Version | Description |
+| Path | Contents |
 |---|---|
-| June 2023 SEDS | The archived release Fang used, before EIA's accounting change |
-| Current SEDS | Today's release, which counts wind, solar, hydro and geothermal at 3,412 Btu/kWh ([EIA notice](https://www.eia.gov/state/seds/seds-change/index.php)) |
-| Rebuilt | Our year-by-year rebuild of the old method on current data (`data/receipts/seds_old_basis.md`) |
-| k = 2.6 | A rough rescaling, kept only as a check |
-
-**3. Data check.** Our descriptive statistics against Fang's supplementary Table A1, variable by variable.
-
-**4. Bridge to a standard design.** We change one element at a time: add year effects, restrict to the lag sample, lag AI one year, cluster by state, extend the sample, drop the District of Columbia.
-
-**5. Trend and placebo tests.** We add a linear year trend, and we replace AI with employment in two industries unrelated to energy (pet care; distilleries) from BLS QCEW (Quarterly Census of Employment and Wages).
-
-**6. Moderation, subgroups and supplement.** The AI × EPU interaction in both designs; Fang's subgroup splits (Tables 3–5 and A3) with Fang's net-producer definition and alternatives; Fang's Supplement Tables B1 and B2 (other AI and outcome measures, fossil-fuel indicators, winsorizing, added controls) on both SEDS versions.
-
-Every deviation from Fang's design and from our Methods Memo was registered in [`EXPERIMENTS.md`](EXPERIMENTS.md) before running (sections 9 and 14). **Pending:** a rerun with GDP in chained 2012 dollars, which needs a browser download from the Bureau of Economic Analysis (BEA) archive.
-
-## Methods: the Zhang test
-
-Two-way fixed effects (state and year), last year's data-center jobs per 1,000 workers, four controls, standard errors clustered by state, 50 states, 2015–2025 (N = 550).
-
-| Hypothesis | Model | Result |
-|---|---|---|
-| H1: AI and electricity use, efficiency, renewables | Two-way fixed effects; lead (placebo) test | No association that passes the timing test |
-| H2: a channel through tech jobs or density | Mediation, Sobel tests, cluster bootstrap | No channel |
-| H3: spillovers to neighboring states | Spatial Durbin model, inverse-distance and border weights | Not supported after the timing test |
-
-Robustness checks, an instrumental-variable check, nonlinearity tests and extensions are described in [`EXPERIMENTS.md`](EXPERIMENTS.md) and the explained notebook.
-
-## Data
-
-| Source | Used for |
-|---|---|
-| Stanford AI Index (job postings by state) | Fang's AI measure |
-| BLS QCEW, NAICS 518210 (data processing and hosting) | Our AI measure; placebo industries |
-| EIA SEDS (current and June 2023 archive) | Renewable consumption, the Fang outcome |
-| EIA electricity data (generation, capacity, sales, prices) | Zhang outcomes and controls |
-| BEA (GDP, income, population) | Controls |
-| Baker, Davis and Levy (state EPU) | Fang's moderator |
-| Lawrence Berkeley National Laboratory, NOAA, Census Bureau, NCSES | Controls and checks |
-| Georgia Public Service Commission filings | Georgia case study |
-
-Every variable, with its source, coverage, validation rating and limitations, is in [`data/variable_registry.csv`](data/variable_registry.csv) and [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md). Provenance by source is in [`data/receipts/`](data/receipts/).
-
-## Repository layout
-
-```
-code/R/            Model drivers (one per analysis; each takes --date)
-code/python/       Data checks, tables, reports, the explained notebook builder
-econ499r_starter/  Download and panel-build scripts
-data/              Registry, dictionary, receipts, manifest (raw data come separately)
-results/<date>/    Model output, append-only; every row has a method tag and status
-outputs/           Reports, master workbooks, the explained notebook (HTML, PDF)
-notebooks/         One notebook per phase, plus ECON499R_explained.ipynb
-docs/<date>/       Handoffs and methods notes
-EXPERIMENTS.md     Pre-registered specifications and every deviation
-```
+| [`outputs/ECON499R_Explained_2026-12-02.pdf`](outputs/ECON499R_Explained_2026-12-02.pdf) | Plain-English walkthrough of every model, every number traced to a result file |
+| [`outputs/ECON499R_FangFocus_Report_2026-12-02.pdf`](outputs/ECON499R_FangFocus_Report_2026-12-02.pdf) | The Fang-focused retest (prompts 11 and 11b) |
+| [`results/2026-12-02/finalize/paper_numbers.md`](results/2026-12-02/finalize/paper_numbers.md) | Every estimate the paper cites, with source file and row |
+| [`results/2026-11-25/fang_focus/11_summary.md`](results/2026-11-25/fang_focus/11_summary.md) | Summary of the Fang-focused retest, with corrections |
+| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Pre-registered specifications and every deviation (post hoc rows labeled) |
+| `code/R/` | Model drivers; each takes `--date YYYY-MM-DD` and writes to `results/<date>/` |
+| `code/python/` | Tables, reports, notebook builders, data checks |
+| `econ499r_starter/scripts/` | Download and panel-build scripts |
+| `data/` | Variable registry, dictionary, receipts, manifest; raw data come separately |
+| `results/<date>/` | Model output, append-only; every row has a method tag and status |
+| `notebooks/` | One notebook per phase; `ECON499R_explained.ipynb`; `11_fang_focus.ipynb` |
+| `docs/<date>/` | Handoffs and run logs |
+| `prompts/` | The task prompts each phase ran from |
 
 ## Getting started
 
-The repository holds code, documentation and results. The data the code needs come separately as a zip.
-
-**1. Clone.** The repository is private; ask Shunji (GitHub `SHLEW06`) for access.
-
-```bash
-git clone https://github.com/SHLEW06/econ499r-ai-renewables.git
-cd econ499r-ai-renewables
-```
-
-**2. Add the data.** Download `data_bundle_2026-11-09.zip` (about 460 MB) from the team's Google Drive folder and unzip it in the repository root.
-
-```bash
-unzip ~/Downloads/data_bundle_2026-11-09.zip -d .
-```
-
-**3. Check the data.** The script compares every file with [`data/MANIFEST.csv`](data/MANIFEST.csv) (path, size, SHA-256) and should end with `RESULT: PASS`.
-
-```bash
-python3 -I code/python/verify_data.py
-```
-
-**4. Census key (optional).** Needed only to re-download the American Community Survey broadband table. Copy `.env.example` to `.env` and add your own free key from https://api.census.gov/data/key_signup.html. Never commit `.env`.
-
-**5. Install packages.** Python 3.13 and R 4.6.2.
-
-```bash
-python3 -m pip install -r requirements.txt
-Rscript code/R/packages.R          # add "exact" to install the pinned versions
-```
-
-Files left out of the bundle (journal articles, licensed data, private material) and how to obtain each are listed in [`docs/DATA_ACCESS.md`](docs/DATA_ACCESS.md).
+1. **Clone** (the repository is private; ask Shunji, GitHub `SHLEW06`, for access).
+   ```bash
+   git clone https://github.com/SHLEW06/econ499r-ai-renewables.git && cd econ499r-ai-renewables
+   ```
+2. **Add the data.** Download `data_bundle_2026-12-02.zip` from the team's Google Drive folder and unzip it in the repository root, then check it against [`data/MANIFEST.csv`](data/MANIFEST.csv):
+   ```bash
+   unzip ~/Downloads/data_bundle_2026-12-02.zip -d . && python3 -I code/python/verify_data.py   # ends with RESULT: PASS
+   ```
+3. **Install packages.** Python 3.13 and R 4.6.2: `python3 -m pip install -r requirements.txt` and `Rscript code/R/packages.R`.
+4. **Census key (optional)**, only to re-download the ACS broadband table: copy `.env.example` to `.env` and add your own key. Never commit `.env`.
 
 ## Reproducing the results
 
-Each driver takes `--date` and writes to `results/<date>/`, appending to files already there. **Use a new date**, not one already in `results/`.
-
-**Fang test**
+Each driver appends to `results/<date>/`; use a new date. Run from the repository root, in this order.
 
 ```bash
 D=$(date +%F)
-Rscript code/R/04h_fang_test.R --date $D             # replication, bridge, moderation, subgroups
-Rscript code/R/04h2_fang_net_producer.R --date $D    # net-producer definitions
-Rscript code/R/04h3_fang_finalize.R --date $D        # Table 2 on each SEDS version, splits, event study
-Rscript code/R/09a_fang_crosscheck.R --date $D       # trend test and placebo industries (needs 04h3, same date)
-Rscript code/R/09h_fang_supplement.R --date $D       # Table A1 and Supplement B1 fossil-fuel indicators
-Rscript code/R/09i_fang_supplement_b.R --date $D     # Supplement B1 columns 1-2 and B2
+# 1. Panel and side tables
+python3 -I econ499r_starter/scripts/build_panel.py data/raw data/out
+# 2. Zhang test (H1-H3) and robustness
+Rscript code/R/04b_step1_twfe_ctrl4.R --date $D     # H1 baseline (ctrl4)
+Rscript code/R/04c_step2_mediation.R --date $D
+Rscript code/R/04d_step3_spatial.R --date $D && Rscript code/R/04d2_sdm_mainspec.R --date $D
+Rscript code/R/04e_robustness.R --date $D && Rscript code/R/04e2_spillover_placebo.R --date $D
+# 3. Fang test, first stage
+Rscript code/R/04h_fang_test.R --date $D && Rscript code/R/04h2_fang_net_producer.R --date $D && Rscript code/R/04h3_fang_finalize.R --date $D
+Rscript code/R/09a_fang_crosscheck.R --date $D && Rscript code/R/09h_fang_supplement.R --date $D && Rscript code/R/09i_fang_supplement_b.R --date $D
+# 4. Fang-focused retest (prompt 11 and 11b)
+python3 -I econ499r_starter/scripts/build_fang_focus_tables.py data/raw data logs/$D
+Rscript code/R/11a_step0.R --date $D && Rscript code/R/11b_fang_focus.R --date $D
+python3 code/python/11_dml.py $D && python3 code/python/11_fang_focus_tables.py $D
+Rscript code/R/11c_followup.R --date $D
+# 5. Finalize (prompt 12): post hoc checks, reporting tables, paper numbers
+Rscript code/R/12_finalize.R --date $D
+python3 code/python/12_part3_tables.py $D
+python3 code/python/paper_numbers.py results/$D/finalize/paper_numbers.md
+# 6. Notebooks and reports
+python3 code/python/build_explained_notebook.py $D
+python3 code/python/11_build_notebook.py <date_11> <date_11b>
+python3 code/python/11b_pdf_report.py <date_11> <date_11b> $D
 ```
 
-**Zhang test**
+Some later scripts read earlier results by their original dates (for example `results/2026-11-07/`); the dates are set at the top of each script. The full side-table order and the master workbook are in [`data/receipts/README.md`](data/receipts/README.md) and [`data/receipts/master_workbook.md`](data/receipts/master_workbook.md).
 
-```bash
-python3 -I econ499r_starter/scripts/build_panel.py data/raw data/out   # rebuild the panel (about 30 s)
-Rscript code/R/04b_step1_twfe.R --date $D            # H1
-Rscript code/R/04c_step2_mediation.R --date $D       # H2
-Rscript code/R/04d_step3_spatial.R --date $D         # H3
-```
+## Data sources
 
-**Explained notebook and reports**
+Every variable, with source, coverage, validation rating and limitations, is in [`data/variable_registry.csv`](data/variable_registry.csv) and [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md). Provenance is in [`data/receipts/`](data/receipts/) (one file per source) and, from prompt 11 on, in [`SOURCES.md`](SOURCES.md) (URL, download date, bytes and SHA-256 for every raw file).
 
-```bash
-python3 code/python/build_explained_notebook.py $D   # notebook, HTML, PDF and number check
-```
-
-The full run order, including side tables and the master workbook, is in [`data/receipts/README.md`](data/receipts/README.md). The data bundle is rebuilt with `python3 -I code/python/build_data_bundle.py <date>`.
-
-## Documentation
-
-| Document | Contents |
+| Source | Used for |
 |---|---|
-| [`outputs/ECON499R_Explained_2026-11-09.pdf`](outputs/ECON499R_Explained_2026-11-09.pdf) | Plain-English walkthrough of every model and result |
-| [`results/2026-11-07/paper/findings.md`](results/2026-11-07/paper/findings.md) | Findings with every number logged in `number_check.csv` |
-| [`EXPERIMENTS.md`](EXPERIMENTS.md) | Pre-registered specifications and deviations |
-| [`data/DATA_VALIDATION.md`](data/DATA_VALIDATION.md) | Data validation ratings |
-| [`docs/DATA_ACCESS.md`](docs/DATA_ACCESS.md) | Files not in the data bundle and how to obtain them |
-| [`CLAUDE.md`](CLAUDE.md) | Project conventions |
+| Stanford AI Index (state AI job postings) | Fang et al.'s AI measure |
+| BLS QCEW, NAICS 518210 (from 2014) | Data-center jobs, our AI measure; placebo industries |
+| EIA SEDS (current and the June 2023 archive) | Renewable energy use, Fang et al.'s outcome |
+| EIA electricity data (generation, capacity, sales, prices; Form 860) | Zhang outcomes, wind + solar, gas, batteries |
+| EPRI *Powering Intelligence* (2024) | 2023 data-center share of state electricity |
+| BEA; Census Bureau; NCSES; NSF | GDP, income, population, education, R&D |
+| Baker, Davis and Levy | State and national economic policy uncertainty |
+| LBNL (RPS/CES targets, solar and wind costs); CRS; NOAA | Policy, cost and weather controls |
+| Epoch AI; PNNL data-center atlas | Context and validation only |
+| Georgia PSC filings | Georgia case study |
 
-**References.** Fang, Y., Lee, C.-C., and Li, X. (2025). Assessing the impact of artificial intelligence on the transition to renewable energy? Analysis of U.S. states under policy uncertainty. *Renewable Energy* 246, 122969. https://doi.org/10.1016/j.renene.2025.122969 · Zhang, S., Ji, R., Dou, W., and Hao, Y. (2026). Blessing or peril? The impact of artificial intelligence on the energy transition: evidence from China. *Applied Economics* 58(32), 6495–6513. https://doi.org/10.1080/00036846.2025.2521038
+## What is not in this repository, and why
+
+| Item | Why | Where it is |
+|---|---|---|
+| Raw data (`data/raw/`, `data/out/`) and derived side tables | Size; rebuilt by script | `data_bundle_2026-12-02.zip` on the team Drive |
+| Journal articles and publisher supplements (including Fang et al.'s supplement, accessed through Emory Libraries) | Copyright and library license | `literature/` on the team's machines; see [`docs/DATA_ACCESS.md`](docs/DATA_ACCESS.md) |
+| The interview transcript and recordings | Private; consent to quote not yet confirmed | Team only |
+| Licensed data (Bloomberg) and SEC caches | License terms | Not distributed |
+| `.env` (Census API key) | Secret | Each user's own key |
+| Saved chats (`archive/`), packages (`release/`) | Private or rebuilt by script | Local only |
+
+Not run, by design: GDP in chained 2012 dollars for Fang et al.'s column 6 (the archived BEA file was not provided), and LBNL *Queued Up* interconnection-queue data (not obtained; listed under limitations and future work).
+
+## References
+
+Fang, Y., Lee, C.-C., and Li, X. (2025). Assessing the impact of artificial intelligence on the transition to renewable energy? Analysis of U.S. states under policy uncertainty. *Renewable Energy* 246, 122969. https://doi.org/10.1016/j.renene.2025.122969
+
+Iqbal, Moharrak, Ahmed and Khurshaid (2026). Beyond the AI energy hype? Data-center-related establishment growth, electricity demand, and emissions across U.S. states. *Frontiers in Environmental Science* 14.
+
+Zhang, S., Ji, R., Dou, W., and Hao, Y. (2026). Blessing or peril? The impact of artificial intelligence on the energy transition: evidence from China. *Applied Economics* 58(32), 6495–6513. https://doi.org/10.1080/00036846.2025.2521038

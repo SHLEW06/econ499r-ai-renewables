@@ -1,0 +1,104 @@
+tag,value,text,source,note
+bh_m_bytype,36.0,add_bio_per1000; add_geo_per1000; add_hydro_per1000; add_solar_per1000; add_wind_per1000; ln_gen_bio; ln_gen_hydro; ln_gen_solar; ln_gen_wind; ln_seds_biofuels; ln_seds_re_exbiofuels; ln_seds_re_exbiomass; ln_seds_woodwaste; share_bio; share_geo; share_hydro; share_solar; share_wind,results/2026-11-07/extend/s2_bytype_results.csv,"rows with a q-value: main-spec rows, both AI measures pooled in one BH family; ln_gen_geo failed (too little variation); lead-check rows excluded"
+bh_bytype_outcomes,18.0,,results/2026-11-07/extend/s2_bytype_results.csv,outcomes per AI measure
+bh_m_impact,30.0,add_gas_per1000; add_solar_per1000; add_wind_per1000; co2_per_mwh_t; ln_co2_power; ln_sales_com_pc; ln_sales_ind_pc; ln_sales_res_pc; net_imports; price_com861_c_kwh; price_ind_c_kwh; price_res_c_kwh; share_coal; share_gas; share_nuclear,results/2026-11-07/extend/s3_impact_results.csv,15 outcomes x 2 AI measures
+bh_impact_outcomes,15.0,,results/2026-11-07/extend/s3_impact_results.csv,
+bh_m_index,136.0,index_a; index_b; sub_infra; sub_talent,results/2026-11-07/extend/p2b_index_family.csv,"4 index versions x 34 outcomes (H1 core, by type, impact), one BH family per sample"
+bh_index_n_indexes,4.0,,results/2026-11-07/extend/p2b_index_family.csv,
+bh_index_n_outcomes,34.0,,results/2026-11-07/extend/p2b_index_family.csv,
+bh_index_failed,4.0,,results/2026-11-07/extend/p2b_index_family.csv,too few observations or states
+strend_h1_renew_ci_lo,-0.003176690658761857,,results/2026-11-07/extend/tables/p2_state_trends_side_by_side.csv,"estimate -/+ t(0.975, 49) x clustered SE (50 clusters)"
+strend_h1_renew_ci_hi,0.015100482898557657,,results/2026-11-07/extend/tables/p2_state_trends_side_by_side.csv,
+strend_h1_renew_N,550.0,,results/2026-11-07/extend/tables/p2_state_trends_side_by_side.csv,
+seds_share_accounting,0.6063337605965824,(0.0137 - (-0.0188)) / (0.0348 - (-0.0188)),results/2026-11-07/fang/fang8_results.csv,share of the current-to-archived gap closed by rebuilding the old accounting
+seds_kt_min,2.569460726846424,,data/seds_old_basis.csv,"k_t = fossil-fuel heat rate / 3.412, 2015-2021"
+seds_kt_max,2.729777256740914,,data/seds_old_basis.csv,
+seds_noncomb_shrink_min,0.6108132770617085,,data/seds_old_basis.csv,"1 - 1/k_t: how much smaller wind, solar, hydro and geothermal electricity are on the captured-energy basis"
+seds_noncomb_shrink_max,0.6336697444706892,,data/seds_old_basis.csv,
+seds_hr_min,8767.0,,data/seds_old_basis.csv,Btu/kWh
+seds_hr_max,9314.0,,data/seds_old_basis.csv,
+seds_total_shrink_share,0.35094262811992805,,data/seds_old_basis.csv,"how much smaller total renewables are on the current basis than on the rebuilt old basis, 2018-2021, all states pooled"
+relevance_T_per_state,11.0,"ln sales_com_pc = sum_s beta_s AI_{s,t-1} 1[state = s] + ctrl4 + state FE + year FE; one slope per state",code/R/09f_index_addon.R,each beta_s rests on that state's 11 years (2015-2025)
+drivers_K_total,11.0,rps; scf_x_slcoe; scf_x_itc; gas_x_hh; solar_lcoe; itc; hh; wcf_x_wlcoe; wcf_x_ptc; wind_lcoe; ptc,results/2026-11-07/extend/s4_drivers_models.csv,
+drivers_K_national,5.0,solar_lcoe; itc; hh; wind_lcoe; ptc,results/2026-11-07/extend/s4_drivers_models.csv,identical across states: identified only from the 11 years
+drivers_K_statevarying,6.0,rps; scf_x_slcoe; scf_x_itc; gas_x_hh; wcf_x_wlcoe; wcf_x_ptc,results/2026-11-07/extend/s4_drivers_models.csv,"RPS target, and national series x fixed state exposure (2015 gas share, solar and wind capacity factors)"
+drivers_path_T,11.0,,results/2026-11-07/extend/s4_path_fit.csv,
+drivers_path_r2,0.910380600538715,,results/2026-11-07/extend/s4_path_fit.csv,
+drivers_path_adjr2_k1,0.9004228894874611,,results/2026-11-07/extend/s4_path_fit.csv,"time-dimension adjusted R2 of year effects on the single fitted driver path (K = 1, T = 11)"
+drivers_path_adjr2_k5,0.8207612010774299,,results/2026-11-07/extend/s4_path_fit.csv,"same R2 charged for the 5 national series (K = 5, T = 11)"
+ga_solar_coef_ci_hi,0.0059423111229469,,results/2026-11-07/extend/s2_bytype_results.csv,
+ga_solar_coef_ci_lo,-0.006060920069686,,results/2026-11-07/extend/s2_bytype_results.csv,
+ga_delta_ai_lag,3.07417747595454,,results/2026-11-07/extend/s2_georgia_implied.csv,"change in last year's AI over the 2015-2025 outcome window, i.e. jobs per 1,000 in 2024 minus 2014"
+ga_implied_lo,-0.0186323439617897,,results/2026-11-07/extend/s2_georgia_implied.csv,
+ga_implied_hi,0.0182677190092778,,results/2026-11-07/extend/s2_georgia_implied.csv,
+ga_actual_change,0.0757806122145692,,results/2026-11-07/extend/s2_georgia_implied.csv,
+ga_at_most,0.245872175181603,"max(|-0.0186|, |0.0183|) / 0.0758",results/2026-11-07/extend/s2_georgia_implied.csv,
+sdm_beta,-0.0128380365987152,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_beta_p,0.0003268657420694,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_beta_ci_lo,-0.019841209969799604,,results/2026-11-03/h3_mainspec/sdm_core.csv,SE recovered from the reported ML p-value (normal); the SDPDm output does not store it
+sdm_beta_ci_hi,-0.005834863227630795,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_theta,-0.0549074810639371,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_theta_p,0.0249039502863367,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_theta_ci_lo,-0.10288963523263234,,results/2026-11-03/h3_mainspec/sdm_core.csv,SE recovered from the reported ML p-value (normal); the SDPDm output does not store it
+sdm_theta_ci_hi,-0.006925326895241869,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_rho,0.616823073583824,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_rho_ci_lo,0.46953260691974397,,results/2026-11-03/h3_mainspec/sdm_core.csv,rho -/+ 1.96 x ML SE
+sdm_rho_ci_hi,0.7641135402479041,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm_N,550.0,,results/2026-11-03/h3_mainspec/sdm_core.csv,
+sdm48_indirect,-0.159163634267729,,results/2026-11-03/h3_mainspec/indirect_per_1sd.csv,"48 contiguous states, inverse distance"
+sdm48_indirect_p,0.0371129820496083,,results/2026-11-03/h3_mainspec/indirect_per_1sd.csv,
+sdm_sd_wai,0.0862187216834071,,results/2026-11-03/h3_mainspec/indirect_per_1sd.csv,within-state SD of W x AI(t-1) after state and year effects
+iv_kp_f,2.81408408091471,"Kleibergen-Paap rk Wald F, cluster-robust by state",results/2026-11-04/stretch/stretch.csv,"Z_{s,t} = 1000 x share_{s,2015} x N_{-s,t} / N_{-s,2015}: 2015 share of national 518210 jobs times leave-one-out national jobs indexed to 2015 (levels, not growth rates)"
+lm_ln_ec_b1,0.0174072821365345,,results/2026-11-02/h1/nonlinearity.csv,
+lm_ln_ec_b2_ci_lo,-0.0095551967083097,,results/2026-11-02/h1/nonlinearity.csv,
+lm_ln_ec_b2_ci_hi,0.0035743586481295,,results/2026-11-02/h1/nonlinearity.csv,
+lm_ln_ec_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_ln_ec_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_ln_ee_b1,-0.0037947126021732,,results/2026-11-02/h1/nonlinearity.csv,
+lm_ln_ee_b2_ci_lo,-0.0072131416388279,,results/2026-11-02/h1/nonlinearity.csv,
+lm_ln_ee_b2_ci_hi,0.0091046334411531,,results/2026-11-02/h1/nonlinearity.csv,
+lm_ln_ee_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_ln_ee_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_renew_share_b1,-0.016896623484259,,results/2026-11-02/h1/nonlinearity.csv,
+lm_renew_share_b2_ci_lo,-0.0081963518602964,,results/2026-11-02/h1/nonlinearity.csv,
+lm_renew_share_b2_ci_hi,0.0103296431231556,,results/2026-11-02/h1/nonlinearity.csv,
+lm_renew_share_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_renew_share_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_solar_share_b1,0.0031182440947785,,results/2026-11-02/h1/nonlinearity.csv,
+lm_solar_share_b2_ci_lo,-0.0031922117086657,,results/2026-11-02/h1/nonlinearity.csv,
+lm_solar_share_b2_ci_hi,0.0021905443083342,,results/2026-11-02/h1/nonlinearity.csv,
+lm_solar_share_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_solar_share_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_wind_share_b1,-0.0038927972570434,,results/2026-11-02/h1/nonlinearity.csv,
+lm_wind_share_b2_ci_lo,-0.0090299848407944,,results/2026-11-02/h1/nonlinearity.csv,
+lm_wind_share_b2_ci_hi,0.00760493062288,,results/2026-11-02/h1/nonlinearity.csv,
+lm_wind_share_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_wind_share_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_new_renew_mw_b1,124.959970272638,,results/2026-11-02/h1/nonlinearity.csv,
+lm_new_renew_mw_b2_ci_lo,-41.5573617385202,,results/2026-11-02/h1/nonlinearity.csv,
+lm_new_renew_mw_b2_ci_hi,24.4983702878942,,results/2026-11-02/h1/nonlinearity.csv,
+lm_new_renew_mw_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_new_renew_mw_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_fossil_to_renew_b1,3.1135929102554,,results/2026-11-02/h1/nonlinearity.csv,
+lm_fossil_to_renew_b2_ci_lo,-0.890659681108641,,results/2026-11-02/h1/nonlinearity.csv,
+lm_fossil_to_renew_b2_ci_hi,0.223379953330988,,results/2026-11-02/h1/nonlinearity.csv,
+lm_fossil_to_renew_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_fossil_to_renew_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lm_coal_share_b1,0.0107571133962328,,results/2026-11-02/h1/nonlinearity.csv,
+lm_coal_share_b2_ci_lo,-0.0108825939586924,,results/2026-11-02/h1/nonlinearity.csv,
+lm_coal_share_b2_ci_hi,0.0081141751766054,,results/2026-11-02/h1/nonlinearity.csv,
+lm_coal_share_xmin,0.257768843998188,,results/2026-11-09/h1/lm_proper.csv,
+lm_coal_share_xmax,5.6467613305211,,results/2026-11-09/h1/lm_proper.csv,
+lc_gw2035_Low,6959.5,,results/2026-11-04/georgia_solar/projection_long.csv,
+lc_gw2035_Central,7639.3,,results/2026-11-04/georgia_solar/projection_long.csv,
+lc_gw2035_High,10783.0,,results/2026-11-04/georgia_solar/projection_long.csv,
+lc_n_lr,4.0,12%; 19% (CapEx); 24% (main); 45% (2014-2020 epoch),results/2026-11-04/georgia_solar/projection_table.csv,
+lc_n_paths,3.0,,results/2026-11-04/georgia_solar/projection_table.csv,
+lc_n_combos,12.0,,results/2026-11-04/georgia_solar/projection_table.csv,
+epoch_sites,77.0,,data/epoch_ai_campuses_by_state.csv,
+epoch_operating,60.0,,data/epoch_ai_campuses_by_state.csv,
+epoch_states,28.0,,data/epoch_ai_campuses_by_state.csv,
+epoch_current_it_mw,12580.32971,,data/epoch_ai_campuses_by_state.csv,
+epoch_planned_it_mw,33128.32971,,data/epoch_ai_campuses_by_state.csv,
+epoch_ga_sites,3.0,,data/epoch_ai_campuses_by_state.csv,
+epoch_ga_it_mw,681.32971,,data/epoch_ai_campuses_by_state.csv,

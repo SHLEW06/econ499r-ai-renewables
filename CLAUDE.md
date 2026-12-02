@@ -72,7 +72,39 @@ Dependencies: pandas, numpy, openpyxl, pyarrow.
 
 ---
 
-## §5 Project state (as of 2026-11-04)
+## §5 Project state (as of 2026-12-02): FINAL (v1.0)
+
+**The project is final as of 2026-12-02 (tag `v1.0-final`).** New models after this date need a new prompt and a new `EXPERIMENTS.md` section, labeled post hoc. What changed in prompt 12 (answer to the external replication review, `docs/reviews/Empirical_Replication_Review.pdf`, local only; `EXPERIMENTS.md` §16; summary `results/2026-12-02/finalize/12_summary.md`):
+- **Wording (Part 1):** the SEDS change is described as the move of wind, solar, hydro and geothermal from fossil-fuel-equivalent heat rates (8,767-9,314 Btu/kWh, 2015-2021) to captured energy (3,412 Btu/kWh), shrinking them 61-63% with biomass and biofuels unchanged; the exchange-rate analogy is gone. H3: "The inverse-distance SDM spillover (-0.161, p 0.035) is not robust across weight matrices and windows, and a clean timing test for it is not available; we do not interpret it." Fang verdict: AI series matches Table A1; EPU mean 5.38 vs 6.09 and GDP base year differ; June 2023 SEDS gives 0.0348, about two-thirds of 0.0531. H2: the coupling index is collinear with AI by construction and density is absorbed by identity; H2 is an appendix line.
+- **Post hoc checks (Part 2; `code/R/12_finalize.R`):** EPU variants close none of the 0.0183 gap (-24% to +12%); 2012-dollar GDP not run (file not provided). Lagged controls, or dropping GDP and energy price, change no reading (P1-P3 x A5/A1, Fang bridge, H1). Placebo N: pet care 202 (2 suppressed cells), distillery 135 (63 suppressed cells, 6 singleton states dropped by fixest).
+- **Reporting (Parts 3-5):** `code/python/12_part3_tables.py` (CIs, BH family sizes, subgroup Ns, SDM beta/theta/rho, IV and Lind-Mehlum details, Georgia arithmetic); explainer rebuilt as `outputs/ECON499R_Explained_2026-12-02.pdf` (969 traced numbers, 0 failed); Fang-focus report as `outputs/ECON499R_FangFocus_Report_2026-12-02.pdf`; Iqbal et al. (2026) and Zhang et al. (2026) cited; Epoch coverage paragraph; Queued Up under limitations.
+- **Packaging (Part 6):** `code/python/paper_numbers.py` -> `results/2026-12-02/finalize/paper_numbers.md` (210 rows; rows 1-144 identical to the 11-26 file); README rewritten; data bundle `release/data_bundle_2026-12-02.zip` (goes on Drive).
+- **Repo hygiene, open (needs Shunji's decision, not done):** `notes/Grijalva_interview_transcript_2026-10-28.txt` (commits 07673d4 to 0ad12d0) and `econ499r_starter/reference/Methods_Memo.pdf` and `Zhang_et_al_2026.pdf` are in past commits already pushed to `origin/main`. Removing them needs a history rewrite and force-push.
+
+
+**Framing (from prompt 11 on): a Fang-focused retest.** The paper's headline is that Fang's positive AI -> renewable energy association does not hold up, and that no AI measure shows a robust association with renewables in U.S. states once year effects and timing are handled. Fang's +0.0348 (col. 6, our reproduction) needs **both** no year effects **and** the 2018-2021 window on June 2023 SEDS. On current SEDS the same spec gives -0.019 (p 0.317), and extended to 2018-2024 it gives -0.025 (p 0.048). The Zhang H1-H3 tests (below) are the earlier stage and support the same reading. Present the null and the failed replication as the finding. Don't search for significance. Everything is "associated with".
+
+**Prompt 11 (2026-11-25), pre-registered in `EXPERIMENTS.md` §15.0-15.8; deviations X6-X9 and X17 in §15.9.** Drivers `code/R/11a_step0.R`, `code/R/11b_fang_focus.R`, `code/python/11_dml.py`, `code/python/11_fang_focus_tables.py`; data `econ499r_starter/scripts/build_fang_focus_tables.py` -> `data/ff_panel.csv` (gitignored); results `results/2026-11-25/fang_focus/` (summary `11_summary.md`); notebook `notebooks/11_fang_focus.ipynb`; run log `docs/2026-11-25/fang-focus-run-log.md`; report `outputs/ECON499R_FangFocus_Report_2026-11-25.pdf`.
+- Step 0 reproduces all four starting numbers exactly.
+- Primary P1-P3 (power index A7 -> wind + solar, ET, gas; all controls, 2018-2024): all null, q = 0.92. Postings give the same result.
+- A7 failed validation: it loads on commercial load, not data-center jobs (X7), and correlates 0.16 with EPRI MWh. Describe it as a commercial-load index.
+- Why-no-effect families (F1-F7): nothing survives BH plus the lead rule. Pet-care and distillery placebos are significant in the same spec, so shared trends are the main threat. DML (4 learners) and Oster agree with OLS.
+- MDE (X17, post hoc, from CIs): P2 0.085, P3 0.14, P1 0.35 per A7 unit. A5 P1 0.036 per pp of EPRI share (about 0.91 log points for VA).
+
+**Prompt 11b (2026-11-26), post hoc, `EXPERIMENTS.md` §15.10 (X10-X16).** Driver `code/R/11c_followup.R`; results `results/2026-11-26/fang_focus/`; log `docs/2026-11-26/fang-focus-11b-run-log.md`; report `outputs/ECON499R_FangFocus_Report_2026-11-26.pdf`.
+- A5 (EPRI 2023 data-center share, the only measure that tracks DC power) is null for P1-P3 and only Virginia moves it. It is identified from a single post-period comparison.
+- Postings fail the lead rule again: P2 lag -0.090, lead -0.111.
+- RPS positive control on 2005-2025: our TWFE specification does not recover the known delayed wind effect (lags 3-5 negative).
+- Only signal: DML P2 on 32 states (+0.05 to +0.07, p 0.01-0.03). FD-OLS doesn't confirm it. It is post hoc, a lead, not a finding.
+- `dc_incentives_coded.csv` now lives in `data/hand_coded/`. Exports: `map_data.csv`, `national_trends.csv`.
+
+**Numbers for the paper:** `results/2026-12-02/finalize/paper_numbers.md` (built by `code/python/paper_numbers.py`) lists every cited estimate with its source file and row, including the prompt 12 post hoc rows. Cite from there. (`results/2026-11-26/fang_focus/paper_numbers.md` is the earlier 144-row snapshot.)
+
+**Diagnosis of the null:** estimator choice is the least likely reason, because results agree across TWFE, SDM, DML, distributed lags, state trends and divisions. AI proxies are weak: no measure both tracks DC power and varies over time. The design and timing limit what we can see: the build-out is mostly 2023 onward, data end in 2024, leads match lags, placebos trend with renewables, out-of-state procurement isn't captured, and the RPS check fails.
+
+---
+
+### Earlier stage (Nov 2-9): Zhang H1-H3, Fang test, extensions (`EXPERIMENTS.md` §1-§14)
 
 **Phase 4d complete.** H3 spatial analysis: Moran's I, SLX, SDM (SDPDmod), splm cross-check. renew_share shows significant spatial dependence; its spillover is negative and borderline (main spec p = 0.035).
 
@@ -119,10 +151,10 @@ Dependencies: pandas, numpy, openpyxl, pyarrow.
 **Readings (team, 2026-11-04; these override the H1 and H3 wording above):**
 - **renew_share:** next year's AI predicts this year's share (p = 0.006), and with both in one model the lag is about zero. Describe the negative association as reflecting where and when data-center jobs grow (reverse timing or selection), not AI lowering the renewable share.
 - **new_renew_mw:** positive in raw MW, not robust to scaling, and its lead is also positive. With both in one model, neither is significant. Same caution.
-- **H3:** On 2015-2023, the only years the timing test can run, the renew_share spillover isn't significant, and with border weights neighbors' future AI carries the association rather than their past AI. The full-sample estimate (-0.161, p = 0.035) can't be separated from this reverse timing. H3 is not supported.
+- **H3 (wording replaced 2026-12-02, prompt 12):** The inverse-distance SDM spillover (-0.161, p 0.035) is not robust across weight matrices and windows, and a clean timing test for it is not available; we do not interpret it. The border-weight SLX lead (-0.0406, p 0.027; 48 states, 2015-2023) is a different W and window; the inverse-distance SLX timing rows have past p 0.760, future p 0.868. H3 is not supported.
 - **RPS control and all-ownership AI:** they change no result. Holding Gavins Point in NE doesn't either.
 
-**Fang test done (2026-11-04):** `code/R/04h_fang_test.R`, `results/2026-11-04/fang/`, `notebooks/04h_fang_test.ipynb`. Fang's +0.053 doesn't reproduce on current SEDS (-0.019, p = 0.317). EIA's Oct 2023 change to how SEDS counts wind, solar, hydro and geothermal (https://www.eia.gov/state/seds/seds-change/index.php) explains the sign (approx. old basis: +0.022 to +0.034; k = 2.3-2.9 is our approximation), not the full size. Final spec: postings -0.048 (p = 0.109), data-center jobs -0.057 (p = 0.208). Data-center jobs are the more reliable extension measure.
+**Fang test done (2026-11-04):** `code/R/04h_fang_test.R`, `results/2026-11-04/fang/`, `notebooks/04h_fang_test.ipynb`. Fang's +0.053 doesn't reproduce on current SEDS (-0.019, p = 0.317). EIA's Oct 2023 change to how SEDS counts wind, solar, hydro and geothermal (https://www.eia.gov/state/seds/seds-change/index.php) explains the sign (approx. old basis: +0.022 to +0.034; k = 2.3-2.9 is our approximation), not the full size. (Superseded: the year-by-year rebuild gives 0.0137 and accounts for 61% of the current-to-June-2023 gap; see §16 and the explainer section 5.1.) Final spec: postings -0.048 (p = 0.109), data-center jobs -0.057 (p = 0.208). Data-center jobs are the more reliable extension measure.
 
 **Stretch and Georgia (2026-11-04):** shift-share IV uninformative (KP F = 2.81); no broadband or R&D interaction significant; Hansen not run (`results/2026-11-04/stretch/`). Georgia solar at 24% on IEA Stated Policies: $37.06/MWh in 2035, range $14.51-$50.40; not forecasts of ours (`results/2026-11-04/georgia_solar/`).
 
@@ -134,7 +166,7 @@ Dependencies: pandas, numpy, openpyxl, pyarrow.
 
 **Workbook links fix (2026-11-04; `docs/2026-11-04/workbook-links-fix.md`):** internal links are now true internal links, receipt links go to the private GitHub repo, and a Receipts tab covers offline use. No data changed. The repo's only collaborator is SHLEW06, so others need access for GitHub links.
 
-**Next step:** team review for Nov 17; download the Q1-Q4 2024 large-load reports by browser; draft by Nov 24.
+**Next step (as of 2026-12-02):** write the final paper in our own words from `results/2026-12-02/finalize/paper_numbers.md`, `11_summary.md` and `12_summary.md`; Georgia case box (Q1-Q2 2026 large-load reports are in `data/raw/georgia/`; Q1-Q4 2024 still need a browser download); confirm Grijalva consent before quoting; fill in the hours tracker and lab notebook for weeks 9-13. The RPS wording fix is now carried into the 11 notebook and both report builders (2026-12-02).
 
 ---
 

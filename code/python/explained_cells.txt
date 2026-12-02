@@ -5,7 +5,7 @@ if os.path.basename(os.getcwd()) == "notebooks":
     os.chdir("..")
 sys.path.insert(0, "code/python")
 from explained_helpers import *
-L = Tracer("ECON499R_explained.ipynb", "results/2026-11-09/explained")
+L = Tracer("ECON499R_explained.ipynb", "results/2026-12-02/explained")
 v, p, n, s, md, T, raw, v2 = L.v, L.p, L.n, L.s, L.md, L.table, L.raw, L.v2
 
 # result files
@@ -36,6 +36,9 @@ GPL = "results/2026-11-04/georgia_solar/projection_long.csv"; NLC = "results/202
 REG = "data/variable_registry.csv"
 GIRP = "results/2026-11-09/georgia/irp_figures.csv"; ATT = "data/georgia_large_load_attachment.csv"
 FSB = "results/2026-11-09/fang_supp/fang_supp_b.csv"; IMPL = "results/2026-11-07/extend/e1_descriptives_vs_fang_implied.csv"
+P3 = "results/2026-12-02/finalize/part3_reporting.csv"; P3S = "results/2026-12-02/finalize/part3_fang_subgroups.csv"
+P21 = "results/2026-12-02/finalize/part2_fang_col6_epu.csv"; P22 = "results/2026-12-02/finalize/part2_lagged_controls.csv"
+def q3(tag, **k): return v(P3, "value", tag=tag, **k)
 def gi(i): return s(GIRP, "value", id=i)
 def gc(i): return s(GIRP, "cite", id=i)
 
@@ -91,7 +94,7 @@ md(f"""# AI and renewable energy across U.S. states, explained
 
 This notebook explains a study of AI (artificial intelligence) and renewable energy across U.S. states.
 
-*ECON 499R, Emory University, Fall 2026. Shunji Lewandowski and Alexander Hendricks; advisor Prof. Fohlin. Written for a reader who hasn't taken econometrics. Every number in this document is read from the project's result files and logged in `results/2026-11-09/explained/number_check.csv`.*
+*ECON 499R, Emory University, Fall 2026. Shunji Lewandowski and Alexander Hendricks; advisor Prof. Fohlin. Written for a reader who hasn't taken econometrics. Every number in this document is read from the project's result files and logged in `results/2026-12-02/explained/number_check.csv`.*
 
 **Everything here is an association.** Our data and methods can show that two things move together. They can't show that one causes the other, so we never say AI "causes," "drives" or "raises" anything.""")
 
@@ -105,9 +108,11 @@ md(f"""**The five main findings.**
 1. **Electricity use and efficiency: no association.** A state's data-center jobs aren't associated with its electricity use per person ({est(H1C, tag=h1('ln_ec'))}, {p(H1C, tag=h1('ln_ec'))}) or with how much economic output it gets per unit of electricity ({est(H1C, tag=h1('ln_ee'))}, {p(H1C, tag=h1('ln_ee'))}).
 2. **Renewable share: a negative association that fails a timing test.** More data-center jobs go with a slightly lower renewable share ({v(H1C, 'estimate', scale=100, tag=h1('renew_share'))} percentage points per extra job per 1,000 workers, {p(H1C, tag=h1('renew_share'))}). But *next* year's AI jobs are associated with *this* year's share even more strongly ({v(ROB, 'estimate', scale=100, tag=lead('renew_share'))} points, {p(ROB, tag=lead('renew_share'))}). A cause can't come after its effect, so this points to where and when data-center jobs grow, rather than AI lowering the renewable share.
 3. **New renewable capacity: positive in raw megawatts, but not robust.** States add {est(H1X, tag=NRW)} MW more renewable capacity per extra job per 1,000 workers ({p(H1X, tag=NRW)}), but the result disappears once we account for the size of each state's grid ({p(H1X, tag=NRW1000)}), and future AI jobs "predict" it too.
-4. **No channel and no spillover.** AI jobs aren't associated with the share of tech jobs, the channel Zhang et al. propose ({p(H2, tag='h2a_med_ai518210_lag1_M-techshare_ctrl4_w9901_cl-state_renew_share_50s2015_2025_eq-a')}). A spillover onto neighboring states' renewable share ({v(SDMI, 'plugin', scale=100, tag=SDM, effect='indirect')} points per extra job per 1,000 workers, about {v(I1SD, 'indirect_per_1sd', scale=100, sig=2, W_version='invdist50', estimator='ML')} points for a typical within-state swing; {p(SDMI, 'p', tag=SDM, effect='indirect')}) also fails the timing test.
+4. **No channel, and no spillover we interpret.** AI jobs aren't associated with the share of tech jobs, the channel Zhang et al. propose ({p(H2, tag='h2a_med_ai518210_lag1_M-techshare_ctrl4_w9901_cl-state_renew_share_50s2015_2025_eq-a')}). The inverse-distance spatial Durbin spillover onto neighbors' renewable share ({v(SDMI, 'plugin', scale=100, tag=SDM, effect='indirect')} points per extra job per 1,000 workers, about {v(I1SD, 'indirect_per_1sd', scale=100, sig=2, W_version='invdist50', estimator='ML')} points for a typical within-state swing; {p(SDMI, 'p', tag=SDM, effect='indirect')}) is not robust across weight matrices and windows, and a clean timing test for it is not available; we do not interpret it.
 5. **Fang's positive result depends on the data version and on leaving out year effects.** On today's EIA data, Fang's main coefficient ({v(T2, 'fang_published', ai_measure='ln AI postings', term='AI', column=6)}) becomes {est(F8, tag=t2('current'))} ({p(F8, tag=t2('current'))}). On the data as published before EIA changed how it counts wind and solar, it is {est(F8, tag=t2('archived'))} ({p(F8, tag=t2('archived'))}). Once we allow for nationwide trends, it is never significantly positive; the estimates are near zero or negative.""")
-md(f"""**What they mean.** Over 2015-2025, we find no sign that data-center growth went with lower efficiency, higher electricity use or a lower renewable share once timing is taken into account. Neither the "blessing" nor the "peril" holds up in state data.
+md(f"""**How this relates to other work.** Zhang et al. (2026) find AI associated with lower energy use, higher efficiency and a cleaner energy mix across 261 Chinese cities. Iqbal, Moharrak, Ahmed and Khurshaid (2026, *Frontiers in Environmental Science* 14, "Beyond the AI energy hype? Data-center-related establishment growth, electricity demand, and emissions across U.S. states") run a 50-state two-way fixed effects model on 2010-2023 with NAICS 518210 establishments and find no significant link to electricity demand or emissions. Our null agrees with theirs. What we add is the timing and accounting diagnostics (lead tests, placebo industries, the 2023 SEDS accounting change) and a re-test of Fang, Lee and Li (2025), the one U.S. state study that reports a positive AI-renewables association.
+
+**What they mean.** Over 2015-2025, we find no sign that data-center growth went with lower efficiency, higher electricity use or a lower renewable share once timing is taken into account. Neither the "blessing" nor the "peril" holds up in state data.
 
 **What we can say:** a typical within-state swing in data-center jobs (one SD, {v(RO, 'sd_ai', sig=3, tag='rob_base_ai518210_lag1_ctrl4_w9901_cl-state_ln_ec_50s2015_2025')} jobs per 1,000 workers) isn't associated with a fall in electricity use of more than {v(RO, 'ci_lo_per_sd', sig=2, scale=-1, tag='rob_base_ai518210_lag1_ctrl4_w9901_cl-state_ln_ec_50s2015_2025')}% or a rise of more than {v(RO, 'ci_hi_per_sd', sig=2, tag='rob_base_ai518210_lag1_ctrl4_w9901_cl-state_ln_ec_50s2015_2025')}%, or with a fall in the renewable share of more than {v(RO, 'ci_lo_per_sd', sig=2, scale=-1, tag='rob_base_ai518210_lag1_ctrl4_w9901_cl-state_renew_share_50s2015_2025')} percentage points.
 
@@ -129,7 +134,7 @@ md(f"""Three ideas carry almost every result: a coefficient, a confidence interv
 
 **A coefficient is a slope.** It says how much the outcome tends to change when AI changes by one unit, holding the other things in the model fixed. Our AI unit is one extra data-center job per 1,000 workers. For the renewable share, the coefficient is {est(H1C, tag=h1('renew_share'))}: a state with one more data-center job per 1,000 workers tends to have a renewable share {v(H1C, 'estimate', scale=-100, tag=h1('renew_share'))} percentage points lower. *Analogy: it's the "price per pound" on a deli scale. It tells you how much one more unit adds, not the total bill.*
 
-**A confidence interval is the range of slopes the data can't rule out.** We report 95% intervals. For the renewable share it runs from {ci(H1C, scale=100, tag=h1('renew_share'))} percentage points. *Analogy: a weather forecast that says "between 60 and 70 degrees." The narrower the range, the more useful the forecast. If the range includes zero, "no effect" is one of the possibilities the data allow.*
+**A confidence interval is the range of slopes the data can't rule out.** We report 95% intervals. For the renewable share it runs from {ci(H1C, scale=100, tag=h1('renew_share'))} percentage points per extra data-center job per 1,000 workers. *Analogy: a weather forecast that says "between 60 and 70 degrees." The narrower the range, the more useful the forecast. If the range includes zero, "no effect" is one of the possibilities the data allow.*
 
 **A p-value measures surprise.** It's the chance of seeing a slope at least this far from zero if the true slope were zero. Small values (below 0.05 by convention) mean "this would be surprising if nothing were going on." For the renewable share, {p(H1C, tag=h1('renew_share'))}: not small enough by the usual standard. *Analogy: a friend flips a coin and gets heads 6 times out of 10. That's not surprising for a fair coin. Heads 10 times out of 10 would be. A p-value says which of those situations you're in.*
 
@@ -152,7 +157,7 @@ ideas = [
  ("Multiple testing", "Flip enough coins and some will land heads five times in a row. Run 30 tests and one or two will look significant by luck. We use the Benjamini-Hochberg correction, which raises the bar when many tests are run together, and report its q-value."),
  ("Placebo industries", "If pet-care jobs \"predict\" renewables as well as AI jobs do, the model is picking up shared growth trends, not anything specific to AI. Pet care has nothing to do with electricity."),
  ("Spatial spillovers", "Drop a stone in a pond and the ripples reach the shore. AI growth in one state might ripple into its neighbors through shared power grids and markets. Spatial models measure those ripples."),
- ("The 2023 EIA accounting change", "Imagine changing the exchange rate used to convert foreign coins into dollars. In 2023, EIA changed how SEDS converts wind and solar electricity into energy units, which made renewable energy look smaller in every year. Same wind, different yardstick."),
+ ("The 2023 EIA accounting change", f"In 2023, EIA changed how SEDS counts electricity from wind, solar, hydro and geothermal. It used to credit each kWh with the fossil fuel a power plant would have burned to make it (a fossil-fuel-equivalent heat rate of {q3('seds_hr_min', dec=0)}-{q3('seds_hr_max', dec=0)} Btu per kWh over 2015-2021, varying by year); it now credits only the energy in the electricity itself (3,412 Btu per kWh). Those sources shrank by about {q3('seds_noncomb_shrink_min', scale=100, dec=0)}-{q3('seds_noncomb_shrink_max', scale=100, dec=0)}%, while biomass and biofuels were unchanged. States differ in their mix, so each state's renewable total shrank by a different amount and its growth path changed. That is why the change can move a slope in a log model, where a uniform rescaling would drop out."),
  ("Learning curves", "TVs and solar panels get cheaper as more are made, because factories learn and scale up. A learning rate of 20% means each doubling of total production cuts the cost by 20%."),
 ]
 T(["Idea", "Analogy and why it matters"], [[f"**{a}**", b] for a, b in ideas], "Fourteen ideas used throughout.", widths=[22, 78])
@@ -161,33 +166,39 @@ T(["Idea", "Analogy and why it matters"], [[f"**{a}**", b] for a, b in ideas], "
 L.section(3, "The data")
 md("""We built a state-by-year panel from public sources. The table lists the main variables; the full list, with every source file and its checks, is in `data/variable_registry.csv`.""")
 D = [
- ("AI measure: data-center jobs", "Private jobs in data processing and hosting per 1,000 workers, last year's value", "BLS QCEW, NAICS 518210", "Core Panel", "ai_dc_per1000_lag1", "Our main AI measure"),
- ("AI job postings", "Online job ads asking for AI skills, by state", "Stanford AI Index (from vendor job-ad data)", "AI Job Postings", "postings", "Fang's AI measure"),
- ("Electricity use", "Retail electricity sales per person, in logs", "EIA sales data; BEA population", "Core Panel", "ln_ec", "Outcome: consumption"),
- ("Energy efficiency", "Real GDP per MWh of electricity, in logs", "BEA GDP; EIA sales", "Core Panel", "ln_ee", "Outcome: efficiency"),
- ("Renewable share", "Share of in-state utility-scale generation from renewables", "EIA generation by state", "Core Panel", "renew_share", "Outcome: clean power"),
- ("New renewable capacity", "Change in renewable capacity from the year before", "EIA capacity by state", "Core Panel", "new_renew_mw", "Outcome: build-out"),
- ("Renewable energy use", "Renewable energy consumed in the state", "EIA SEDS", "SEDS Renewables", "re_bbtu", "Fang's outcome"),
- ("Income", "Real GDP per person, in logs", "BEA", "Core Panel", "ln_gdp_pc", "Control"),
- ("Manufacturing", "Manufacturing share of GDP", "BEA", "Core Panel", "manuf_share", "Control"),
- ("Electricity price", "Average retail price", "EIA", "Core Panel", "price_c_kwh", "Control"),
- ("Population growth", "Growth from the year before", "BEA", "Core Panel", "pop_growth", "Control"),
- ("Tech jobs", "Computer-systems-design jobs as a share of all jobs", "BLS QCEW, NAICS 5415", "Core Panel", "tech_share", "Zhang's channel (mediator)"),
- ("Economic density", "Nonfarm GDP per square mile, in logs", "BEA; Census Bureau land area", "Core Panel", "ln_ea", "Second channel (mediator)"),
- ("Policy uncertainty", "News-based index of state economic policy uncertainty", "EPU by Baker, Davis and Levy", "EPU Annual", "epu_state", "Fang's moderator"),
- ("Renewable mandates", "Each state's RPS or CES target for the year", "LBNL RPS and CES data", "RPS Targets", "target_pct", "Control in a check"),
- ("Weather", "Heating and cooling degree days", "NOAA HDD and CDD", "NOAA Degree Days", "hdd", "Control in a check"),
- ("Federal tax credits", "Investment Tax Credit rate for solar (ITC); wind PTC similar", "CRS reports and federal law", "Drivers National", "itc_pct", "National driver"),
- ("Solar cost", "LCOE of new utility-scale solar", "LBNL Utility-Scale Solar", "Drivers National", "solar_lcoe_2025usd_mwh", "National driver; Georgia"),
- ("AI research workers", "Computer and information research scientists", "BLS OEWS", "AI Index Components", "oews_rsci", "AI index"),
+ ("AI measure: data-center jobs", "Private jobs in data processing and hosting per 1,000 workers, last year's value", "BLS QCEW, NAICS 518210", "Core Panel", "ai_dc_per1000_lag1", "No", "Our main AI measure"),
+ ("AI job postings", "Online job ads asking for AI skills, by state", "Stanford AI Index (from vendor job-ad data)", "AI Job Postings", "postings", "Yes, in Fang's model", "Fang's AI measure"),
+ ("Electricity use", "Retail electricity sales per person", "EIA sales data; BEA population", "Core Panel", "ln_ec", "Yes", "Outcome: consumption"),
+ ("Energy efficiency", "Real GDP per MWh of electricity", "BEA GDP; EIA sales", "Core Panel", "ln_ee", "Yes", "Outcome: efficiency"),
+ ("Renewable share", "Share of in-state utility-scale generation from renewables (0-1)", "EIA generation by state", "Core Panel", "renew_share", "No", "Outcome: clean power"),
+ ("New renewable capacity", "Change in renewable capacity from the year before", "EIA capacity by state", "Core Panel", "new_renew_mw", "No", "Outcome: build-out"),
+ ("Renewable energy use", "Renewable energy consumed in the state", "EIA SEDS", "SEDS Renewables", "re_bbtu", "Yes", "Fang's outcome"),
+ ("Income", "Real GDP per person (chained 2017 dollars)", "BEA", "Core Panel", "ln_gdp_pc", "Yes", "Control (H1)"),
+ ("Manufacturing", "Manufacturing share of GDP", "BEA", "Core Panel", "manuf_share", "No", "Control (H1)"),
+ ("Electricity price", "Average retail price", "EIA", "Core Panel", "price_c_kwh", "No", "Control (H1)"),
+ ("Population growth", "Growth from the year before", "BEA", "Core Panel", "pop_growth", "No", "Control (H1)"),
+ ("Energy price", "Average price of all energy, total end use (SEDS TETCD)", "EIA SEDS", "Fang Panel", "ep_tetcd", "Yes", "Fang's control"),
+ ("Education", "Bachelor's degrees conferred per 1,000 people aged 18-24", "NCSES", "Fang Panel", "edu_bach_per1000", "Yes", "Fang's control"),
+ ("Tech jobs", "Computer-systems-design jobs as a share of all jobs", "BLS QCEW, NAICS 5415", "Core Panel", "tech_share", "No", "Zhang's channel (mediator)"),
+ ("Economic density", "Nonfarm GDP per square mile", "BEA; Census Bureau land area", "Core Panel", "ln_ea", "Yes", "Second channel (mediator)"),
+ ("Policy uncertainty", "News-based index of state economic policy uncertainty", "EPU by Baker, Davis and Levy", "EPU Annual", "epu_state", "Yes, in Fang's model", "Fang's control and moderator"),
+ ("Renewable mandates", "Each state's RPS or CES target for the year", "LBNL RPS and CES data", "RPS Targets", "target_pct", "No", "Not in the H1 baseline: one robustness row (4.4) and a state-varying driver (6.3)"),
+ ("Weather", "Heating and cooling degree days", "NOAA HDD and CDD", "NOAA Degree Days", "hdd", "No", "Control in a check"),
+ ("Federal tax credits", "Investment Tax Credit rate for solar (ITC); wind PTC similar", "CRS reports and federal law", "Drivers National", "itc_pct", "No", "National driver"),
+ ("Solar cost", "LCOE of new utility-scale solar", "LBNL Utility-Scale Solar", "Drivers National", "solar_lcoe_2025usd_mwh", "No", "National driver; Georgia"),
+ ("Wind cost", "LCOE of new onshore wind", "LBNL Land-Based Wind Energy Technology Data Update", "Drivers National", "wind_lcoe_2025usd_mwh", "No", "National driver"),
+ ("Gas price", "Henry Hub natural gas spot price", "EIA", "Drivers National", "hh_usd_mmbtu", "No", "National driver"),
+ ("AI research workers", "Computer and information research scientists", "BLS OEWS", "AI Index Components", "oews_rsci", "Yes, in the index", "AI index"),
 ]
 rows = []
-for name, what, src, tab, var, why in D:
-    rows.append([name, what, src, s(REG, "years", tab=tab, variable=var), s(REG, "unit", tab=tab, variable=var), why])
-T(["Variable", "What it measures", "Source", "Years", "Units", "Why we need it"], rows,
-  "Main variables. Years and units are read from the variable registry.",
-  "Also used: BTOS, the Census Bureau's survey of the share of firms using AI, as a check on our AI index; NCSES degree data, NSF R&D, ACS broadband and Epoch AI data-center data for side analyses; and Georgia PSC filings. USPTO patent data were downloaded and not used.")
-md("""**Why so many sources?** No single agency measures AI, electricity and policy together, so each source answers one piece of the question: BLS counts the jobs, EIA measures the electricity, BEA measures the economy, and LBNL, CRS and NOAA supply the mandates, tax credits and weather that could otherwise be mistaken for AI. Each is the official or standard source for its piece.""")
+for name, what, src, tab, var, lg, why in D:
+    rows.append([name, what, src, s(REG, "years", tab=tab, variable=var), s(REG, "unit", tab=tab, variable=var), lg, why])
+T(["Variable", "What it measures", "Source", "Years", "Units", "Logged?", "Role"], rows,
+  "Main variables. Years and units are read from the variable registry; years are outcome years.",
+  "Data-center jobs enter with a one-year lag, so the QCEW series starts in 2014 to give last year's value for outcome years 2015-2025. Also used: BTOS, the Census Bureau's survey of the share of firms using AI, as a check on our AI index; NSF R&D and ACS broadband for side analyses; Epoch AI data-center data for context (below); and Georgia PSC filings. USPTO patent data were downloaded and not used.")
+md("""**Why so many sources?** No single agency measures AI, electricity and policy together, so each source answers one piece of the question: BLS counts the jobs, EIA measures the electricity, BEA measures the economy, and LBNL, CRS and NOAA supply the mandates, tax credits and weather that could otherwise be mistaken for AI. Each is the official or standard source for its piece.
+
+**Epoch AI data centers (context only).** Epoch AI's list of the largest AI data centers (updated November 1, 2026) covers {q3('epoch_sites', dec=0)} U.S. sites in {q3('epoch_states', dec=0)} states ({q3('epoch_operating', dec=0)} operating), with about {q3('epoch_current_it_mw', dec=0)} MW of current IT power and {q3('epoch_planned_it_mw', dec=0)} MW planned through 2030. Most sites start operating in 2024 or later, and Epoch estimates the list covers about 45% of global AI compute, so it can't serve as a 2015-2025 panel measure. We use it only to describe Georgia ({q3('epoch_ga_sites', dec=0)} sites, {q3('epoch_ga_it_mw', dec=0)} MW of IT power).""")
 
 %%code
 L.section(4, "The Zhang test: our main design")
@@ -234,6 +245,7 @@ $$y_{st} = c'\,AI_{s,t-1} + b\,M_{st} + \text{controls} + \alpha_s + \delta_t + 
 $$\text{indirect association} = a \times b$$""")
 T(["Symbol", "Plain meaning"], [
  ["$M_{st}$", "The proposed channel (mediator): tech-job share, the AI-tech coupling index, or economic density"],
+ ["Coupling index", "$HMA_{st} = \\sqrt{U_{st} V_{st}}$ with $U = 2\\sqrt{a h}/(a + h)$ and $V = (a + h)/2$, where $a$ and $h$ are data-center jobs per 1,000 workers and the tech-job share, each rescaled to 0-1 over 2015-2025 (Zhang et al.'s equation 2)"],
  ["$a$", "Is AI associated with the channel? (the first link)"],
  ["$b$", "Is the channel associated with the outcome, holding AI fixed? (the second link)"],
  ["$c'$", "What's left of the AI association after the channel is accounted for"],
@@ -249,34 +261,34 @@ fs = [("Tech-job share (Zhang's channel)", "h2a_med_ai518210_lag1_M-techshare_ct
       ("Economic density", "h2b_med_ai518210_lag1_M-lnea_ctrl4_w9901_cl-state_renew_share_50s2015_2025_eq-a")]
 T(["Channel", "First link: AI to channel ($a$)", "p-value", "Comment"],
   [[fs[0][0], est(H2, tag=fs[0][1]), p(H2, tag=fs[0][1]), "Fails: AI isn't associated with the tech-job share"],
-   [fs[1][0], est(H2, tag=fs[1][1]), p(H2, tag=fs[1][1]), "Positive by construction: the index is built from AI itself"],
-   [fs[2][0], est(H2, tag=fs[2][1]), p(H2, tag=fs[2][1]), "Fails: income already absorbs it"]],
+   [fs[1][0], est(H2, tag=fs[1][1]), p(H2, tag=fs[1][1]), "Positive by construction: the index is built from AI, so c′ and b can't be separated"],
+   [fs[2][0], est(H2, tag=fs[2][1]), p(H2, tag=fs[2][1]), "Absorbed: GDP per person, population and state effects pin it down by identity"]],
   "H2 first links, with the Sobel test range across all 9 channel-outcome pairs below.",
   f"Sobel p-values across the {n(MED, 'n', tag='h2_sobel_summary')} pairs run from {v(MED, 'min_p', dec=3, tag='h2_sobel_summary')} to {v(MED, 'max_p', dec=3, tag='h2_sobel_summary')}. Bootstrap: 999 cluster resamples.")
-pairs = [(m, y) for m in ["techshare", "hma"] for y in ["ln_ec", "ln_ee", "renew_share"]] + [("lnea", y) for y in ["ln_ec", "ln_ee"]]
+pairs = [(m, y) for m in ["techshare", "hma", "lnea"] for y in ["ln_ec", "ln_ee", "renew_share"]]
 lab = {"techshare": "Tech jobs", "hma": "AI-tech index", "lnea": "Density", "ln_ec": "use", "ln_ee": "efficiency", "renew_share": "renewable share"}
 def btag(m, y):
     hb = "h2b" if m == "lnea" else "h2a"; mm = {"techshare": "techshare", "hma": "hma", "lnea": "lnea"}[m]
     return f"{hb}_med_ai518210_lag1_M-{mm}_ctrl4_w9901_cl-state_{y}_50s2015_2025_indirect-bootstrap"
-fig, ax = plt.subplots(figsize=(7.0, 2.43))
+fig, ax = plt.subplots(figsize=(7.0, 2.75))
 coefplot(ax, [f"{lab[m]} to {lab[y]}" for m, y in pairs], [100 * raw(H2, "estimate", tag=btag(m, y)) for m, y in pairs],
          [100 * raw(H2, "ci_lo", tag=btag(m, y)) for m, y in pairs], [100 * raw(H2, "ci_hi", tag=btag(m, y)) for m, y in pairs],
          unit="Indirect association x 100 (percent or percentage points)")
 ax.set_title("H2: every channel's indirect association includes zero")
-L.fig(fig, "Indirect association (a times b) for each channel and outcome, with 95% cluster-bootstrap intervals.")
-md(f"""**In plain English.** Data-center jobs aren't associated with tech jobs in general ({p(H2, tag=fs[0][1])}), so Zhang's channel has nothing to carry. The coupling index looks linked only because it's built from the AI measure itself. Every indirect association has a confidence interval that includes zero.
+L.fig(fig, "Indirect association (a times b) for all nine channel-outcome pairs, with 95% cluster-bootstrap intervals.")
+md(f"""**In plain English.** Data-center jobs aren't associated with tech jobs in general ({p(H2, tag=fs[0][1])}), so Zhang's channel has nothing to carry. The AI-tech coupling index is built from AI, so entering it alongside AI in the second stage is collinear by construction, and the $c'$/$b$ split is not separately identified. Economic density is absorbed by GDP per person, population and state fixed effects by accounting identity (density is nonfarm GDP over a fixed land area). Every indirect association has a confidence interval that includes zero. Because of these limits, H2 is a secondary result: we report it here for completeness, and in the paper it belongs in an appendix line.
 
 **What we can rule out.** For the tech-job channel, the first link's interval runs from {ci(H2, sig=2, tag=fs[0][1])}: a typical swing in data-center jobs moves the tech-job share by far less than a hundredth of a percentage point.""")
 
 %%code
 md("## 4.3 H3: spatial spillovers")
 md("""**The question.** Do states cluster by renewable share, and is AI growth in *neighboring* states associated with a state's own outcomes?""")
-md(r"""**Moran's I** (do neighbors look alike?):
-$$I = \frac{N}{\sum_{i}\sum_{j} w_{ij}} \cdot \frac{\sum_i \sum_j w_{ij}(y_i-\bar y)(y_j-\bar y)}{\sum_i (y_i-\bar y)^2}$$
+md(r"""**Moran's I** (do neighbors look alike?), computed separately for each year $t$:
+$$I_t = \frac{N}{\sum_{i}\sum_{j} w_{ij}} \cdot \frac{\sum_i \sum_j w_{ij}(y_{it}-\bar y_t)(y_{jt}-\bar y_t)}{\sum_i (y_{it}-\bar y_t)^2}$$
 
-**SLX model** (neighbors' AI on the right-hand side), and **SDM** (also neighbors' outcomes):
+**SLX** (neighbors' AI on the right-hand side), and **SDM** (also neighbors' outcomes):
 $$y_{st} = \rho \sum_j w_{sj}\, y_{jt} + \beta\,AI_{s,t-1} + \theta \sum_j w_{sj}\,AI_{j,t-1} + \gamma' X_{st} + \alpha_s + \delta_t + \varepsilon_{st}$$
-The SLX model is the same equation with $\rho = 0$.""")
+The SLX is the same equation with $\rho = 0$, estimated by least squares with errors clustered by state; the SDM is estimated by maximum likelihood.""")
 T(["Symbol", "Plain meaning"], [
  ["$w_{ij}$", "How close states $i$ and $j$ are. Main version: one over the distance between state centers, all 50 states; check: shared border, 48 contiguous states. Each state's weights sum to one"],
  ["$\\sum_j w_{sj} AI_{j,t-1}$", "The average AI of state $s$'s neighbors, closer ones counting more"],
@@ -305,28 +317,33 @@ T(["Test (renewable share)", "Estimate", "95% interval or note", "p-value"], [
  ["Moran's I, highest year", f"{v(MOR, 'moran_I', variable='renew_share', year=yhi, W_version='invdist50', type='raw')} ({yhi})", "Clustering rises over time", p(MOR, 'p_value', variable='renew_share', year=yhi, W_version='invdist50', type='raw')],
  ["SLX: own AI", v(SLXF, 'b1', **slxf), "Clustered by state", p(SLXF, 'p_b1', **slxf)],
  ["SLX: neighbors' AI", v(SLXF, 'theta1', **slxf), "Clustered by state", p(SLXF, 'p_theta1', **slxf)],
- ["SDM: echo", v(SDMI, 'rho', tag=SDM, effect='direct'), "Main spec, inverse distance", ""],
+ ["SDM: own AI ($\\beta$)", q3('sdm_beta'), f"{q3('sdm_beta_ci_lo', sig=2)} to {q3('sdm_beta_ci_hi', sig=2)}", p(P3, 'value', tag='sdm_beta_p')],
+ ["SDM: neighbors' AI ($\\theta$)", q3('sdm_theta'), f"{q3('sdm_theta_ci_lo', sig=2)} to {q3('sdm_theta_ci_hi', sig=2)}", p(P3, 'value', tag='sdm_theta_p')],
+ ["SDM: echo ($\\rho$)", q3('sdm_rho'), f"{q3('sdm_rho_ci_lo', sig=2)} to {q3('sdm_rho_ci_hi', sig=2)}", ""],
  ["SDM: direct", v(SDMI, 'plugin', tag=SDM, effect='direct'), ci(SDMI, sig=2, tag=SDM, effect='direct'), p(SDMI, 'p', tag=SDM, effect='direct')],
  ["SDM: indirect (spillover)", v(SDMI, 'plugin', tag=SDM, effect='indirect'), ci(SDMI, sig=2, tag=SDM, effect='indirect'), p(SDMI, 'p', tag=SDM, effect='indirect')],
  ["SDM: total", v(SDMI, 'plugin', tag=SDM, effect='total'), ci(SDMI, sig=2, tag=SDM, effect='total'), p(SDMI, 'p', tag=SDM, effect='total')],
- ["Timing, border neighbors: past AI", v(PSLX, 'estimate', tag=B_LAG), "2015-2023, lag and lead together", p(PSLX, tag=B_LAG)],
- ["Timing, border neighbors: future AI", v(PSLX, 'estimate', tag=B_LEAD), "2015-2023, lag and lead together", p(PSLX, tag=B_LEAD)],
- ["Timing, inverse distance: past AI", v(PSLX, 'estimate', tag=I_LAG), "2015-2023, lag and lead together", p(PSLX, tag=I_LAG)],
- ["Timing, inverse distance: future AI", v(PSLX, 'estimate', tag=I_LEAD), "2015-2023, lag and lead together", p(PSLX, tag=I_LEAD)],
-], "H3 results for the renewable share (0-1 scale). SDM is the main specification (maximum likelihood, inverse-distance weights).")
-fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 2.26), gridspec_kw=dict(width_ratios=[1, 1.3]))
+ ["SDM indirect, 48 contiguous states", q3('sdm48_indirect'), "Inverse distance without Alaska and Hawaii", p(P3, 'value', tag='sdm48_indirect_p')],
+ ["SDM indirect, border weights", v(I1SD, 'indirect', W_version='border48', estimator='ML'), "48 contiguous states", p(I1SD, 'p', W_version='border48', estimator='ML')],
+ ["Timing (SLX), border: past AI", v(PSLX, 'estimate', tag=B_LAG), "2015-2023, neighbors' past and future AI together", p(PSLX, tag=B_LAG)],
+ ["Timing (SLX), border: future AI", v(PSLX, 'estimate', tag=B_LEAD), "2015-2023, neighbors' past and future AI together", p(PSLX, tag=B_LEAD)],
+ ["Timing (SLX), inverse distance: past AI", v(PSLX, 'estimate', tag=I_LAG), "2015-2023, neighbors' past and future AI together", p(PSLX, tag=I_LAG)],
+ ["Timing (SLX), inverse distance: future AI", v(PSLX, 'estimate', tag=I_LEAD), "2015-2023, neighbors' past and future AI together", p(PSLX, tag=I_LEAD)],
+], f"H3 results for the renewable share (0-1 scale). SDM is the main specification (maximum likelihood, inverse-distance weights, 50 states, {q3('sdm_N', dec=0)} state-years).",
+  f"SDM β and θ intervals use standard errors recovered from the reported maximum-likelihood p-values; ρ's interval is ρ ± 1.96 SE. The timing rows are SLX models (clustered by state), not the SDM, and don't include the state's own lead. They end in 2023 because neighbors' AI at t+1 in 2024 needs 2025 data-center jobs for Alaska, North Dakota, South Dakota and Wyoming, which BLS suppresses. The within-state SD of neighbors' AI (inverse distance) is {q3('sdm_sd_wai', sig=2)} jobs per 1,000 workers.")
+fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.4, 2.5), gridspec_kw=dict(width_ratios=[1, 1.3]))
 a1.plot(yrs, [Ivals[y] for y in yrs], "-o", color=BLUE, lw=2, ms=6, mec="white")
-a1.axhline(0, color=INK2, lw=1); a1.set_title("Neighbors look alike more each year"); a1.set_ylabel("Moran's I, renewable share"); a1.set_xlabel("Year")
+a1.axhline(0, color=INK2, lw=1); a1.set_title("Moran's I by year"); a1.set_ylabel("Moran's I"); a1.set_xlabel("Year")
 labs = ["Spillover, full sample", "Neighbors' past AI (border)", "Neighbors' future AI (border)"]
 e = [100 * raw(SDMI, "plugin", tag=SDM, effect="indirect"), 100 * raw(PSLX, "estimate", tag=B_LAG), 100 * raw(PSLX, "estimate", tag=B_LEAD)]
 lo = [100 * raw(SDMI, "ci_lo", tag=SDM, effect="indirect"), 100 * raw(PSLX, "ci_lo", tag=B_LAG), 100 * raw(PSLX, "ci_lo", tag=B_LEAD)]
 hi = [100 * raw(SDMI, "ci_hi", tag=SDM, effect="indirect"), 100 * raw(PSLX, "ci_hi", tag=B_LAG), 100 * raw(PSLX, "ci_hi", tag=B_LEAD)]
 coefplot(a2, labs, e, lo, hi, colors=[BLUE, BLUE, ORANGE], unit="Percentage points per extra job per 1,000")
-a2.set_title("The spillover fails the timing test")
-L.fig(fig, "Left: Moran's I for the renewable share each year. Right: the full-sample spillover (spatial Durbin model), and on 2015-2023 the association with neighbors' past and future AI (border weights), with 95% intervals.")
-md(f"""**In plain English.** Neighboring states do have similar renewable shares, and the similarity grows over time. The full-sample model finds a negative spillover ({p(SDMI, 'p', tag=SDM, effect='indirect')}). But when we add neighbors' *future* AI, it's the future AI that carries the association with border weights ({p(PSLX, tag=B_LEAD)}), not the past ({p(PSLX, tag=B_LAG)}). A ripple that arrives before the stone is dropped isn't a ripple, so H3 is not supported.
+a2.set_title("Spillover estimates")
+L.fig(fig, "Left: Moran's I for the renewable share each year. Right: the full-sample spillover (spatial Durbin model, inverse distance), and on 2015-2023 the SLX association with neighbors' past and future AI (border weights), with 95% intervals. The panels use different models, weights and years.")
+md(f"""**In plain English.** Neighboring states do have similar renewable shares, and the similarity grows over time. The inverse-distance SDM spillover ({v(SDMI, 'plugin', tag=SDM, effect='indirect')}, {p(SDMI, 'p', tag=SDM, effect='indirect')}) is not robust across weight matrices and windows, and a clean timing test for it is not available; we do not interpret it. With border weights the SDM spillover has {p(I1SD, 'p', W_version='border48', estimator='ML')}. The timing rows are SLX models on 2015-2023: with border weights neighbors' future AI carries the association ({p(PSLX, tag=B_LEAD)}) and their past AI doesn't ({p(PSLX, tag=B_LAG)}), while with inverse-distance weights neither does ({p(PSLX, tag=I_LAG)} past, {p(PSLX, tag=I_LEAD)} future). Neither row tests the inverse-distance SDM spillover itself. H3 is not supported.
 
-**What we can rule out.** Per typical within-state swing in neighbors' AI, the full-sample spillover is {v(I1SD, 'indirect_per_1sd', scale=100, W_version='invdist50', estimator='ML')} percentage points, with a 95% interval of {v2(I1SD, 'ci_lo', 'sd_wai', 'mul', scale=100, sig=2, W_version='invdist50', estimator='ML')} to {v2(I1SD, 'ci_hi', 'sd_wai', 'mul', scale=100, sig=2, W_version='invdist50', estimator='ML')} points. That rules out a positive spillover and a negative one much larger than the lower end. Because it can't be separated from reverse timing, we don't read it as a spillover at all.""")
+**What we can rule out.** Per typical within-state swing in neighbors' AI, the full-sample spillover is {v(I1SD, 'indirect_per_1sd', scale=100, W_version='invdist50', estimator='ML')} percentage points, with a 95% interval of {v2(I1SD, 'ci_lo', 'sd_wai', 'mul', scale=100, sig=2, W_version='invdist50', estimator='ML')} to {v2(I1SD, 'ci_hi', 'sd_wai', 'mul', scale=100, sig=2, W_version='invdist50', estimator='ML')} points. That rules out a positive spillover and a negative one much larger than the lower end. We don't read it as a spillover at all.""")
 
 %%code
 md("## 4.4 Robustness: lead, lags, long difference, state trends")
@@ -357,10 +374,13 @@ rob_rows = [
  ("Control for RPS targets", ROB, dict(tag="rob_rps_ai518210_lag1_ctrl4_w9901_cl-state_renew_share_50s2015_2025")),
  ("All-ownership AI jobs", ROB, dict(tag="rob_allown_ai518210allown_lag1_ctrl4_w9901_cl-state_renew_share_50s2015_2025")),
 ]
-rr = [[lab, v(src, "estimate", scale=100, **f), ci(src, scale=100, **f), p(src, **f)] for lab, src, f in rob_rows]
-rr.append(["With state trends", v(STR, "estimate_twfe_trend", scale=100, block="p2h1", ai_measure="ai518210", outcome=rs), "", p(STR, "pval_twfe_trend", block="p2h1", ai_measure="ai518210", outcome=rs)])
-T(["Version (renewable share)", "Coefficient (percentage points)", "95% interval", "p-value"], rr,
-  "Robustness of the renewable-share association, per extra data-center job per 1,000 workers.")
+rr = [[lab, v(src, "estimate", scale=100, **f), ci(src, scale=100, **f), p(src, **f), n(src, "N", **f)] for lab, src, f in rob_rows]
+rr.append(["With state trends", v(STR, "estimate_twfe_trend", scale=100, block="p2h1", ai_measure="ai518210", outcome=rs),
+           f"{q3('strend_h1_renew_ci_lo', scale=100, sig=2)} to {q3('strend_h1_renew_ci_hi', scale=100, sig=2)}",
+           p(STR, "pval_twfe_trend", block="p2h1", ai_measure="ai518210", outcome=rs), n(STR, "N_twfe_trend", block="p2h1", ai_measure="ai518210", outcome=rs)])
+T(["Version (renewable share)", "Coefficient (percentage points)", "95% interval", "p-value", "State-years"], rr,
+  "Robustness of the renewable-share association, per extra data-center job per 1,000 workers.",
+  "The state-trends interval is the estimate ± t(0.975, 49) times its clustered standard error (50 clusters).")
 fig, ax = plt.subplots(figsize=(7.0, 2.67))
 labs = [r[0] for r in rob_rows]
 coefplot(ax, labs, [100 * raw(src, "estimate", **f) for _, src, f in rob_rows], [100 * raw(src, "ci_lo", **f) for _, src, f in rob_rows],
@@ -378,14 +398,14 @@ Two more checks change nothing. Assigning the Gavins Point dam (on the Nebraska-
 md("## 4.5 Instrumental variable: why it was uninformative")
 md("""**The question.** Can we isolate AI growth that comes from national industry growth rather than from local conditions, to get closer to cause and effect?""")
 md(r"""$$\text{First stage: } AI_{s,t-1} = \pi\, Z_{s,t-1} + \text{controls} + \alpha_s + \delta_t + u_{st}$$
-$$Z_{s,t} = \text{share}_{s,2015} \times \text{national growth}_t$$
+$$Z_{s,t-1} = 1000 \times \text{share}_{s,2015} \times \frac{N_{-s,t-1}}{N_{-s,2015}}$$
 $$\text{Second stage: } y_{st} = \beta_{IV}\, \widehat{AI}_{s,t-1} + \text{controls} + \alpha_s + \delta_t + \varepsilon_{st}$$""")
 T(["Symbol", "Plain meaning"], [
- ["$Z_{s,t}$", "The instrument: the state's 2015 share of national data-center jobs times national data-center growth (a shift-share)"],
+ ["$Z_{s,t-1}$", "The instrument, lagged one year like AI: the state's 2015 share of national data-center jobs times national data-center jobs outside the state ($N_{-s}$, leave-one-out), indexed to 2015. It is a level index, not a growth rate"],
  ["$\\pi$", "How strongly the instrument predicts actual AI jobs"],
  ["$\\widehat{AI}$", "The part of AI that the instrument predicts"],
  ["$\\beta_{IV}$", "The association using only that predicted part"],
- ["First-stage F", "Instrument strength; the usual rule of thumb asks for at least 10"],
+ ["First-stage F", "Instrument strength: the Kleibergen-Paap F, robust to clustering by state; the usual rule of thumb asks for at least 10"],
 ], "Symbols in the IV model.")
 md("""**Analogy.** To learn whether fertilizer helps crops, you'd like fertilizer handed out by coin flip. The instrument is a stand-in coin flip. If the "coin" barely changes who gets fertilizer, it can't tell you anything.
 
@@ -394,11 +414,12 @@ md("""**Analogy.** To learn whether fertilizer helps crops, you'd like fertilize
 %%code
 IVB = "stretch_iv_base2015_ai518210_lag1_ctrl4_w9901_cl-state_"
 T(["Quantity", "Estimate", "95% interval", "p-value"], [
- ["First-stage F (instrument strength)", v(ST, "estimate", tag=IVB + "first_stage_50s2015_2025_KP_F"), "Needs 10 or more", ""],
- ["Renewable share, ordinary regression", est(ST, tag=IVB + "renew_share_50s2015_2025_ols_same_sample"), ci(ST, sig=2, tag=IVB + "renew_share_50s2015_2025_ols_same_sample"), p(ST, tag=IVB + "renew_share_50s2015_2025_ols_same_sample")],
- ["Renewable share, IV", est(ST, tag=IVB + "renew_share_50s2015_2025_iv_second_stage"), ci(ST, sig=2, tag=IVB + "renew_share_50s2015_2025_iv_second_stage"), p(ST, tag=IVB + "renew_share_50s2015_2025_iv_second_stage")],
- ["Electricity use, IV", est(ST, tag=IVB + "ln_ec_50s2015_2025_iv_second_stage"), ci(ST, sig=2, tag=IVB + "ln_ec_50s2015_2025_iv_second_stage"), p(ST, tag=IVB + "ln_ec_50s2015_2025_iv_second_stage")],
-], "Shift-share IV, 2015 base shares, clustered by state.")
+ ["First-stage F (Kleibergen-Paap, cluster-robust)", v(ST, "estimate", tag=IVB + "first_stage_50s2015_2025_KP_F"), "Needs 10 or more", ""],
+ ["Renewable share (0-1), ordinary regression", est(ST, tag=IVB + "renew_share_50s2015_2025_ols_same_sample"), ci(ST, sig=2, tag=IVB + "renew_share_50s2015_2025_ols_same_sample"), p(ST, tag=IVB + "renew_share_50s2015_2025_ols_same_sample")],
+ ["Renewable share (0-1), IV", est(ST, tag=IVB + "renew_share_50s2015_2025_iv_second_stage"), ci(ST, sig=2, tag=IVB + "renew_share_50s2015_2025_iv_second_stage"), p(ST, tag=IVB + "renew_share_50s2015_2025_iv_second_stage")],
+ ["Electricity use per person (log), ordinary regression", est(ST, tag=IVB + "ln_ec_50s2015_2025_ols_same_sample"), ci(ST, sig=2, tag=IVB + "ln_ec_50s2015_2025_ols_same_sample"), p(ST, tag=IVB + "ln_ec_50s2015_2025_ols_same_sample")],
+ ["Electricity use per person (log), IV", est(ST, tag=IVB + "ln_ec_50s2015_2025_iv_second_stage"), ci(ST, sig=2, tag=IVB + "ln_ec_50s2015_2025_iv_second_stage"), p(ST, tag=IVB + "ln_ec_50s2015_2025_iv_second_stage")],
+], f"Shift-share IV, 2015 base shares, H1 controls, clustered by state, 50 states, 2015-2025 ({n(ST, 'N', tag=IVB + 'renew_share_50s2015_2025_iv_second_stage')} state-years). Coefficients per extra data-center job per 1,000 workers.")
 fig, ax = plt.subplots(figsize=(7.0, 1.45))
 tg = [IVB + "renew_share_50s2015_2025_ols_same_sample", IVB + "renew_share_50s2015_2025_iv_second_stage"]
 coefplot(ax, ["Ordinary regression", "Instrumental variable"], [100 * raw(ST, "estimate", tag=t) for t in tg],
@@ -428,11 +449,11 @@ md("""**Analogy.** A hill has to go up on one side and down on the other. A flat
 outs8 = ["ln_ec", "ln_ee", "renew_share", "solar_share", "wind_share", "new_renew_mw", "fossil_to_renew", "coal_share"]
 nice = {"ln_ec": "Electricity use", "ln_ee": "Output per MWh", "renew_share": "Renewable share", "solar_share": "Solar share",
         "wind_share": "Wind share", "new_renew_mw": "New renewable MW", "fossil_to_renew": "Fossil to renewable ratio", "coal_share": "Coal share"}
-T(["Outcome", "Curvature $\\beta_2$", "p-value", "t at lowest AI", "t at highest AI", "Passes?"],
-  [[nice[y], v(LMP, "b2", outcome=y, controls="ctrl4"), p(LMP, "b2_pval", outcome=y, controls="ctrl4"),
+T(["Outcome", "Linear $\\beta_1$", "Curvature $\\beta_2$", "95% interval for $\\beta_2$", "p-value", "t at lowest AI", "t at highest AI", "Passes?"],
+  [[nice[y], q3(f"lm_{y}_b1"), v(LMP, "b2", outcome=y, controls="ctrl4"), f"{q3(f'lm_{y}_b2_ci_lo', sig=2)} to {q3(f'lm_{y}_b2_ci_hi', sig=2)}", p(LMP, "b2_pval", outcome=y, controls="ctrl4"),
     v(LMP, "t_slope_min", sig=2, outcome=y, controls="ctrl4"), v(LMP, "t_slope_max", sig=2, outcome=y, controls="ctrl4"),
     "Yes" if str(L.row(LMP, outcome=y, controls="ctrl4")["lm_pass"]).upper() == "TRUE" else "No"] for y in outs8],
-  "AI squared, H1 design. Read from the corrected file results/2026-11-09/h1/lm_proper.csv.")
+  f"AI squared, H1 design, {n(LMP, 'N', outcome='ln_ec', controls='ctrl4')} state-years. Slopes are tested at the lowest and highest AI in the sample, x_min = {q3('lm_ln_ec_xmin', sig=2)} and x_max = {q3('lm_ln_ec_xmax', sig=3)} jobs per 1,000 workers.")
 fig, ax = plt.subplots(figsize=(7.0, 2.43))
 yy = np.arange(len(outs8))[::-1]
 ax.axvspan(-1.645, 1.645, color=GRID, alpha=0.6, lw=0, label="Not significant (|t| below 1.645)")
@@ -460,7 +481,9 @@ T(["Symbol", "Plain meaning"], [
  ["$X_{st}$", "Fang's controls: energy price, GDP, population, education"],
  ["$\\alpha_s$", "State fixed effects. **No year fixed effects**, unlike our design"],
 ], "Symbols in Fang's model (their Table 2, column 6).")
-md("""**Analogy.** Re-running a recipe from a cookbook with the same ingredients to check you get the same cake, then trying again with today's flour, which the mill now measures differently.
+md("""**Fang et al.'s Table 2 columns.** Each column adds one control: column 1 has ln AI only; column 2 adds ln EPU; column 3 adds ln energy price; column 4 adds ln GDP; column 5 adds ln population; column 6 adds ln education (bachelor's degrees per 1,000 people aged 18-24). Every column has state fixed effects and conventional standard errors, on 2018-2021 for 50 states and DC.
+
+**Analogy.** Re-running a recipe from a cookbook with the same ingredients to check you get the same cake, then trying again with EIA's revised data.
 
 **What "yes" and "no" would look like.** A successful replication lands inside Fang's confidence interval; a failed one doesn't.""")
 
@@ -479,6 +502,8 @@ ax.set_title("Fang's number returns only on the pre-2023 data")
 L.fig(fig, "Fang's column 6 coefficient on each EIA data version, with 95% intervals; the dashed line is Fang's published value.")
 md(f"""**In plain English.** On today's data, the coefficient is negative and not significant. On the data EIA published in June 2023, before its accounting change, we get about two-thirds of Fang's number ({est(F8, tag=t2('archived'))}, {p(F8, tag=t2('archived'))}), and columns 1 and 2 come close to Fang's ({est(F8, tag=t2('archived', 1))} and {est(F8, tag=t2('archived', 2))} against {v(T2, 'fang_published', ai_measure='ln AI postings', term='AI', column=1)} and {v(T2, 'fang_published', ai_measure='ln AI postings', term='AI', column=2)}). Of the gap between today's and the June 2023 data in column 6, {v(GAP, 'share_accounting_rebuild', scale=100, sig=2, ai_measure='ln AI postings', column=6)}% comes from the accounting change and the rest from EIA's later data revisions.
 
+**How the decomposition works.** The rebuild takes today's SEDS and multiplies only the electricity from wind, solar, hydro and geothermal by $k_t$ = (EIA's fossil-fuel heat rate in year $t$) / 3,412, which runs from {q3('seds_kt_min', sig=3)} to {q3('seds_kt_max', sig=3)} over 2015-2021; biomass, geothermal direct use and solar thermal stay as they are. It gives {est(F8, tag=t2('rebuilt'))}. The rough check multiplies all wind, solar, hydro and geothermal energy by one factor, k = 2.6, and gives {est(F8, tag=t2('k26'))}. The accounting share is (rebuilt − today's) / (June 2023 − today's) = ({est(F8, tag=t2('rebuilt'))} − ({est(F8, tag=t2('current'))})) / ({est(F8, tag=t2('archived'))} − ({est(F8, tag=t2('current'))})) = {q3('seds_share_accounting', scale=100, sig=2)}%.
+
 **What we can rule out.** On today's data, an elasticity above {v(F8, 'ci_hi', sig=2, tag=t2('current'))}: a 10% rise in postings isn't associated with more than about {v(F8, 'ci_hi', sig=2, scale=10, tag=t2('current'))}% more renewable use.""")
 
 %%code
@@ -492,12 +517,18 @@ T(["Variable", "Our mean", "Fang's mean", "Difference in our SDs", "Reading"],
      "ext_a1_lnET_currentSEDS": "Today's data sit below Fang's", "ext_a1_lnET_arch_June2023SEDS": "Matches: Fang used the old data"}.get(tg, "Matches")]
    for lab, tg in a1rows],
   f"Our 2018-2021 data against Fang's Table A1, {n(A1, 'N', tag='ext_a1_lnAIp_')} state-years each.",
-  "Pending: a rerun of Fang's model with GDP in chained 2012 dollars (BEA's earlier base year). BEA's archive of earlier releases lists its files only in a web browser, so the data couldn't be fetched by script; a person needs to download them. The 0.09 log-point GDP gap is the size a base-year change would give, and a constant shift would drop out with state fixed effects, but chain revisions vary by state and year, so the rerun is still owed.")
+  "GDP in chained 2012 dollars (BEA's earlier base year): not run, file not provided. BEA's archive of earlier releases lists its files only in a web browser, and no archived file was placed in data/raw/bea_archive/. A constant base-year shift would drop out with state fixed effects, but chain revisions vary by state and year.")
 md(f"""**In plain English.** Our AI series is the same as Fang's: the means differ by {v(A1, 'diff_in_our_sd', sig=1, tag='ext_a1_lnAIp_')} SD, and the minimum and maximum match too. Renewable use matches only on the June 2023 data, which is how we know Fang used the old accounting.
 
 **EPU.** Our mean ln EPU is {v2(A1, 'mean', 'fang_mean', 'sub', sig=2, scale=-1, tag='ext_a1_lnEPU_')} below Fang's Table A1 mean. But Fang's own Table 2 constants imply a mean of about {v(IMPL, 'fang_implied_mean', sig=2, variable='lnEPU')}, close to ours ({v(A1, 'mean', sig=3, tag='ext_a1_lnEPU_')}), so Table A1 may describe a different version of the index than the regressions use. A constant ratio between the two indexes would drop out with state effects, but the gap isn't constant: our minimum is {v2(A1, 'min', 'fang_min', 'sub', sig=2, scale=-1, tag='ext_a1_lnEPU_')} below Fang's and our maximum {v2(A1, 'max', 'fang_max', 'sub', sig=2, scale=-1, tag='ext_a1_lnEPU_')} below. So we can't say the difference drops out.
 
-**Pending:** the GDP rerun in 2012 dollars, flagged in the table note.""")
+**Does EPU explain the rest of the gap? (post hoc check, EXPERIMENTS.md section 16.1).** We re-ran column 6 on the June 2023 SEDS without ln EPU and with each EPU series from the Baker-Davis-Levy file in place of the composite. None closes the gap to Fang's {v(P21, 'fang_published', design='fang6-arch', version='base')}: the share closed runs from {v(P21, 'gap_closed_share', scale=100, sig=2, design='fang6-arch', version='EPUS')}% (state EPU only, which moves away from Fang) to {v(P21, 'gap_closed_share', scale=100, sig=2, design='fang6-arch', version='EPUN')}% (national EPU only). So the EPU difference doesn't account for it, and the GDP base year remains untested.""")
+P21T = [("As run (composite EPU)", "base"), ("Without ln EPU", "noEPU"), ("State EPU in place of composite", "EPUS"), ("National EPU in place of composite", "EPUN"), ("State and national EPU together", "EPUSN")]
+T(["Column 6 version, June 2023 SEDS", "AI coefficient", "95% interval", "p-value", "State-years", "Share of gap to Fang closed"],
+  [[lab, est(P21, design="fang6-arch", version=vn), ci(P21, sig=2, design="fang6-arch", version=vn), p(P21, design="fang6-arch", version=vn), n(P21, "N", design="fang6-arch", version=vn),
+    v(P21, "gap_closed_share", scale=100, sig=2, design="fang6-arch", version=vn) + "%"] for lab, vn in P21T] + [["GDP in chained 2012 dollars", "not run: file not provided", "", "", "", ""]],
+  f"Fang's column 6 with each EPU series (post hoc). Share closed = (estimate − {est(P21, design='fang6-arch', version='base')}) / (Fang's {v(P21, 'fang_published', design='fang6-arch', version='base')} − {est(P21, design='fang6-arch', version='base')}).",
+  "State fixed effects, conventional standard errors, 2018-2021, 50 states and DC. Source: results/2026-12-02/finalize/part2_fang_col6_epu.csv.")
 
 %%code
 md("## 5.3 The bridge from Fang's design to ours")
@@ -512,9 +543,15 @@ steps = [("s0-fang", "Fang's model, today's data"), ("s1-yearfe", "+ year effect
 def btg(st, m):
     rr = tbl(FR).query("block=='bridge' and term=='AI' and outcome=='lnET' and spec==@st and ai_measure==@m")
     return rr.tag.iloc[0]
-T(["Step", "AI postings", "p-value", "Data-center jobs", "p-value"],
-  [[lab, est(FR, tag=btg(st, "aipostings")), p(FR, tag=btg(st, "aipostings")), est(FR, tag=btg(st, "dcjobs")), p(FR, tag=btg(st, "dcjobs"))] for st, lab in steps],
-  "Bridge from Fang's model to ours on today's EIA SEDS: AI coefficient (elasticity) at each step.")
+def yrs_(t):
+    a_, b_ = L.rx(FR, 'sample', r's(\d{4})_', tag=t), L.rx(FR, 'sample', r'_(\d{4})$', tag=t)
+    return f"{a_}-{b_}"
+def errs_(t): return "Clustered by state" if str(L.row(FR, tag=t)["vcov"]).startswith("cl") else "Conventional"
+T(["Step", "Years (postings; jobs)", "State-years (postings; jobs)", "Errors", "AI postings", "p-value", "Data-center jobs", "p-value"],
+  [[lab, f"{yrs_(btg(st, 'aipostings'))}; {yrs_(btg(st, 'dcjobs'))}", f"{n(FR, 'N', tag=btg(st, 'aipostings'))}; {n(FR, 'N', tag=btg(st, 'dcjobs'))}", errs_(btg(st, "aipostings")),
+    est(FR, tag=btg(st, "aipostings")), p(FR, tag=btg(st, "aipostings")), est(FR, tag=btg(st, "dcjobs")), p(FR, tag=btg(st, "dcjobs"))] for st, lab in steps],
+  "Bridge from Fang's model to ours on today's EIA SEDS: AI coefficient (elasticity) at each step.",
+  "Every step keeps Fang's column 6 controls (ln EPU, ln energy price, ln GDP, ln population, ln education) and state fixed effects; year effects enter at step 1. DC is in the sample through step 5.")
 fig, ax = plt.subplots(figsize=(7.0, 2.43))
 yy = np.arange(len(steps))[::-1]
 for k, (m, c, off, lab) in enumerate([("aipostings", BLUE, 0.15, "AI postings"), ("dcjobs", AQUA, -0.15, "Data-center jobs")]):
@@ -547,7 +584,8 @@ TT = [("Fang's model, AI postings", "ext_p2_p1trend_fang6_aipostings_lnET_arch_5
       ("Distillery jobs instead of AI", "ext_p2_p1placebo_fang6_distilleries_lnET_arch_43s2018_2021_AI")]
 T(["Version (June 2023 SEDS)", "Coefficient", "95% interval", "p-value", "State-years"],
   [[lab, est(P2, tag=tg), ci(P2, sig=2, tag=tg), p(P2, tag=tg), n(P2, "N", tag=tg)] for lab, tg in TT],
-  "Fang's column 6 on the June 2023 SEDS data that reproduce Fang: trend test and placebo industries.")
+  "Fang's column 6 on the June 2023 SEDS data that reproduce Fang: trend test and placebo industries.",
+  "Why the placebo samples are smaller: BLS QCEW suppresses pet-care employment for two state-years (DC and Hawaii, 2020). For distilleries it suppresses 63 of 204 state-years; of the 141 left, 6 states (Alabama, Alaska, Delaware, Georgia, Kansas, Rhode Island) have a single year and drop out with state fixed effects. No cell is a reported zero (EXPERIMENTS.md section 16.3).")
 fig, ax = plt.subplots(figsize=(7.0, 1.86))
 coefplot(ax, [r[0] for r in TT], [raw(P2, "estimate", tag=t) for _, t in TT], [raw(P2, "ci_lo", tag=t) for _, t in TT],
          [raw(P2, "ci_hi", tag=t) for _, t in TT], colors=[BLUE, BLUE, AQUA, AQUA], unit="Elasticity of renewable use")
@@ -559,16 +597,18 @@ md(f"""**In plain English.** A simple trend turns Fang's positive coefficient ne
 
 %%code
 md("## 5.5 EPU moderation")
-md("""**The question.** Is the AI association stronger where policy uncertainty is higher, as Fang report?""")
+md("""**The question.** Is the AI association stronger where policy uncertainty is higher, as Fang et al. report?""")
 md(r"""$$\ln RE_{st} = \beta \ln AI_{st} + \lambda \ln EPU_{st} + \phi\,(\ln AI_{st} \times \ln EPU_{st}) + \gamma' X_{st} + \alpha_s + \varepsilon_{st}$$""")
 T(["Symbol", "Plain meaning"], [["$\\phi$", "How the AI association changes as EPU rises (the moderation)"]], "Symbol added for EPU moderation; the rest is Fang's model (our version adds year effects and a lag).")
 md("""**Analogy.** Does an umbrella sell better on rainy days? The interaction asks whether AI "sells" renewables better when policy is uncertain.
 
 **What "yes" and "no" would look like.** "Yes": $\\phi$ clearly nonzero in both designs. "No": significant only without year effects.""")
 E1 = "fang_mod_fang-lnEPUS_aipostings_contemp_state_iid_lnET_51s2018_2021_AI_x_EPU"; E2 = "fang_mod_twfe-lnEPUS_aipostings_lag1_state-year_cl_lnET_50s2019_2024_AI_x_EPU"
-T(["Design", "Interaction $\\phi$", "95% interval", "p-value"],
-  [["Fang's design", est(FR, tag=E1), ci(FR, sig=2, tag=E1), p(FR, tag=E1)], ["Our design", est(FR, tag=E2), ci(FR, sig=2, tag=E2), p(FR, tag=E2)]],
-  "AI postings x state EPU, today's SEDS.")
+T(["Design", "Sample", "State-years", "Interaction term", "Errors", "Interaction $\\phi$", "95% interval", "p-value"],
+  [["Fang's design", "2018-2021, with DC", n(FR, "N", tag=E1), "ln AI(t) × ln EPU(t)", "Conventional", est(FR, tag=E1), ci(FR, sig=2, tag=E1), p(FR, tag=E1)],
+   ["Our design", "2019-2024, without DC", n(FR, "N", tag=E2), "ln AI(t−1) × ln EPU(t)", "Clustered by state", est(FR, tag=E2), ci(FR, sig=2, tag=E2), p(FR, tag=E2)]],
+  "AI postings x state EPU, today's SEDS.",
+  "Both designs keep Fang's column 6 controls; both terms are centered at their sample means before multiplying. Fang's design has state fixed effects; ours adds year fixed effects.")
 fig, ax = plt.subplots(figsize=(7.0, 1.3))
 coefplot(ax, ["Fang's design", "Our design"], [raw(FR, "estimate", tag=t) for t in (E1, E2)], [raw(FR, "ci_lo", tag=t) for t in (E1, E2)],
          [raw(FR, "ci_hi", tag=t) for t in (E1, E2)], colors=[ORANGE, BLUE], unit="Interaction coefficient")
@@ -586,24 +626,32 @@ md("""**Analogy.** If a medicine works, it should work in each age group, not on
 ty = [("Wind", "lnWind"), ("Solar", "lnSolar"), ("Hydro", "lnHydro"), ("Geothermal", "lnGeo"), ("Biomass", "lnBio")]
 def tyt(sp, y):
     return tbl(FR).query("block=='type' and ai_measure=='aipostings' and spec==@sp and outcome==@y").tag.iloc[0]
-T(["Renewable type", "Fang's design", "p-value", "Our design", "p-value"],
-  [[lab, est(FR, tag=tyt("fang", y)), p(FR, tag=tyt("fang", y)), est(FR, tag=tyt("twfe", y)), p(FR, tag=tyt("twfe", y))] for lab, y in ty],
-  "AI postings and each renewable type, today's SEDS (elasticities).")
+T(["Renewable type", "Fang's design", "p-value", "State-years", "Our design", "p-value", "State-years"],
+  [[lab, est(FR, tag=tyt("fang", y)), p(FR, tag=tyt("fang", y)), n(FR, "N", tag=tyt("fang", y)), est(FR, tag=tyt("twfe", y)), p(FR, tag=tyt("twfe", y)), n(FR, "N", tag=tyt("twfe", y))] for lab, y in ty],
+  "AI postings and each renewable type, today's SEDS (elasticities).",
+  "Fang's design: this year's ln AI, state fixed effects, conventional errors, 2018-2021 with DC. Our design: last year's ln AI, state and year fixed effects, clustered by state, 2019-2024 without DC. Both keep Fang's column 6 controls. State-years with zero use of a type are dropped (logs), so N varies by type.")
 md(f"""By type, solar is strongly positive in Fang's design ({p(FR, tag=tyt('fang', 'lnSolar'))}) and not in ours ({p(FR, tag=tyt('twfe', 'lnSolar'))}): solar grew everywhere over these years, and year effects absorb that.
 
-**Subgroups.** Fang split states into groups (Tables 3-5) and summarize the results in their Table A3. Who counts as a "net producer" depends on the definition: our rule gives {n(NPC, 'net_producer_state_years', tag='fang_netdef_gen_gt_sales_difference_aipostings_producer_minus_consumer')} producer state-years against Fang's {L.rx(SPL, 'fang_high', r"N (\d+)", group='Net producer (high = producer)', ai_measure='ln AI postings')} (their Table 3). The table below checks each Table A3 claim on the June 2023 data, the version that reproduces Fang's main result, with AI postings and Fang's mean splits.""")
+**Subgroups.** Fang et al. split states into groups (Tables 3-5) and summarize the results in their Table A3. Who counts as a "net producer" depends on the definition: our rule gives {n(NPC, 'net_producer_state_years', tag='fang_netdef_gen_gt_sales_difference_aipostings_producer_minus_consumer')} producer state-years against Fang's {L.rx(SPL, 'fang_high', r"N (\d+)", group='Net producer (high = producer)', ai_measure='ln AI postings')} (their Table 3). The table below checks each Table A3 claim on the June 2023 data, the version that reproduces Fang's main result, with AI postings and Fang's mean splits. Each row shows the group Fang et al. name and the complementary group.""")
 A3 = [("High electricity prices", "Electricity price", "mean", "high"), ("Low electricity consumption", "Electricity consumption", "mean", "low"),
       ("Net electricity importers", "Net producer (high = producer)", "binary", "low"), ("High income", "Per capita income", "mean", "high"),
       ("Low tech (low R&D funding)", "R&D funding", "mean", "low"), ("Frequent extreme weather", "Extreme weather", "mean", "high"),
       ("West", "Region: West", "region", "high"), ("Midwest", "Region: Midwest", "region", "high")]
 def a3(g, sp, side):
-    f = dict(group=g, split=sp, ai_measure="ln AI postings")
-    verdict = str(L.row(SPL, **f)["matches_fang_pattern_archived"])
-    return [s(SPL, f"fang_{side}", **f), s(SPL, f"archived_{side}", **f), "Reproduces" if verdict == "matches" else f"Doesn't ({verdict})"]
-T(["Fang's Table A3 claim: AI is associated with renewables in", "Fang's estimate for that group", "Ours, June 2023 SEDS", "Reproduces?"],
+    f = dict(group=g, split=sp)
+    r = L.row(P3S, **f); other = "low" if side == "high" else "high"
+    def fg(sd):
+        return "—" if pd.isna(r[f"fang_{sd}"]) else f"{v(P3S, f'fang_{sd}', dec=4, plus=True, **f)} (N {n(P3S, f'fang_{sd}_N', **f)})"
+    def og(sd):
+        if pd.isna(r[f"our_{sd}"]): return "—"
+        st_ = "" if pd.isna(r[f"our_{sd}_stars"]) else "\\*" * len(str(r[f"our_{sd}_stars"]))
+        return f"{v(P3S, f'our_{sd}', dec=4, plus=True, **f)}{st_} (N {n(P3S, f'our_N_{sd}', **f)})"
+    verdict = str(r["verdict"])
+    return [f"{fg(side)} / {fg(other)}", f"{og(side)} / {og(other)}", "Reproduces" if verdict == "matches" else f"Doesn't ({verdict})"]
+T(["Fang et al.'s Table A3 claim: AI is associated with renewables in", "Fang et al.: named group / other group", "Ours, June 2023 SEDS: named group / other group", "Reproduces?"],
   [[c] + a3(g, sp, side) for c, g, sp, side in A3],
-  "Fang's Table A3 subgroup claims against our estimates on SEDS as published in June 2023 (AI postings, Fang's model).",
-  "Stars: * p < 0.1, ** p < 0.05, *** p < 0.01. \"Reproduces\" means the same ordering and significance as Fang's groups. Exploratory: the June 2023 rows were added after seeing Table 2. Full results, including median splits and data-center jobs: results/2026-11-07/fang/tables/fang8_splits_table.csv.")
+  "Fang et al.'s Table A3 subgroup claims against our estimates on SEDS as published in June 2023 (AI postings, Fang's model, 2018-2021).",
+  "Stars: \\* p < 0.1, \\*\\* p < 0.05, \\*\\*\\* p < 0.01. \"Reproduces\" means the same ordering and significance as Fang's groups. Splits use each state's 2018-2021 average against the 51-area mean: retail electricity sales and average retail price (EIA), total R&D (NSF National Patterns Table 10), per capita personal income (BEA), and NOAA Storm Events heat and cold records; net producers have average in-state generation above retail sales (EIA); regions are Census regions. Regions have no complementary group. Exploratory: the June 2023 rows were added after seeing Table 2. Median splits and data-center jobs are in results/2026-11-07/fang/tables/fang8_splits_table.csv.")
 md("""**Supplement B.** Fang's supplement reports robustness checks in Tables B1 (other measures, including fossil fuels, which should *not* rise with AI) and B2 (winsorized data and extra controls). We ran each on both data versions.""")
 def fsb(tg):
     r = L.row(FSB, tag=tg)
@@ -627,7 +675,9 @@ T(["Fang's check", "Fang's AI coefficient", "Ours, June 2023 SEDS", "Ours, today
   "Fang's Supplement Tables B1 and B2 next to ours: AI coefficient (p-value), Fang's model, 2018-2021.",
   "Fang's B1 columns 1 and 2 report identical numbers in every cell (coefficients, t statistics and constants), so one is likely a duplicated column. B2 columns 3-5: our degree days cover the 48 contiguous states (192 state-years against Fang's 203). B2 column 5 on today's SEDS isn't run: today's expenditure data aren't in our files. Pre-registered in EXPERIMENTS.md section 14.7.")
 md("""**In plain English.** On the June 2023 data, our estimates are positive and Fang's values fall inside our 95% intervals in every column of B1 and B2, though the coefficient shrinks and loses significance once degree days are added for the 48 contiguous states. On today's SEDS, every comparable estimate is negative or near zero, and Fang's values fall outside our intervals. The fossil-fuel checks show no significant association on either version, in Fang's results or ours.""")
-md("""**Verdict: why Fang found a positive association and we don't.** Three things. **The data version:** EIA's 2023 change in how SEDS counts wind, solar, hydro and geothermal shrank renewable energy in a way that differs by state; on the old data we get most of Fang's number back. **Year effects:** renewables and AI postings both rose nationally in 2018-2021, so without year effects any growing series, including pet-care jobs, looks associated with renewables. **Timing and sample:** with last year's AI, clustered errors and a longer sample, neither AI measure is significant. Fang's data were accurate for the version available then (Table A1 matches ours on that version); what differs is the data version and the design.""")
+md(f"""**Verdict: why Fang et al. found a positive association and we don't.** Three things. **The data version:** EIA's 2023 change moved wind, solar, hydro and geothermal from fossil-fuel-equivalent heat rates to captured energy (3,412 Btu per kWh), shrinking those sources by about {q3('seds_noncomb_shrink_min', scale=100, dec=0)}-{q3('seds_noncomb_shrink_max', scale=100, dec=0)}% while biomass and biofuels were unchanged, so each state's growth path changed differently; on the June 2023 data we get about two-thirds of Fang's number back. **Year effects:** renewables and AI postings both rose nationally in 2018-2021, so without year effects any growing series, including pet-care jobs, looks associated with renewables. **Timing and sample:** with last year's AI, clustered errors and a longer sample, neither AI measure is significant.
+
+**What matches and what doesn't.** Our AI series matches Fang's Table A1. Two inputs do not: our ln EPU mean is {v(A1, 'mean', sig=3, tag='ext_a1_lnEPU_')} against Fang's {v(A1, 'fang_mean', sig=3, tag='ext_a1_lnEPU_')}, and the gap varies by state-year; our GDP is in chained 2017 dollars against Fang's 2012 dollars. On the June 2023 SEDS we recover {est(F8, tag=t2('archived'))} ({p(F8, tag=t2('archived'))}), about two-thirds of Fang's {v(T2, 'fang_published', ai_measure='ln AI postings', term='AI', column=6)}; columns 1 and 2 come within 0.002-0.008 of Fang's. The remaining gap is likely in these controls, but our EPU checks close none of it (section 5.2), and the 2012-dollar GDP rerun wasn't possible.""")
 
 %%code
 L.section(6, "Extensions")
@@ -639,24 +689,26 @@ GS = "ext_bytype_twfe_ai518210_lag1_ctrl4_w9901_cl-state_ln_gen_solar_50s"
 bt_rows = [("Wind generation (log), AI postings", W1), ("Wind generation (log), data-center jobs", "ext_bytype_twfe_ai518210_lag1_ctrl4_w9901_cl-state_ln_gen_wind_50s"),
            ("Solar share, data-center jobs", SS), ("Solar generation (log), data-center jobs", GS),
            ("Solar additions per 1,000 MW, data-center jobs", "ext_bytype_twfe_ai518210_lag1_ctrl4_w9901_cl-state_add_solar_per1000_50s")]
-T(["Outcome and AI measure", "Coefficient", "p-value", "q-value"], [[lab, est(BT, tag=tg), p(BT, tag=tg), v(BT, "qval", dec=3, tag=tg)] for lab, tg in bt_rows],
-  "Selected by-type rows; the full family is in results/2026-11-07/extend/s2_bytype_results.csv.")
+T(["Outcome and AI measure", "Coefficient", "95% interval", "p-value", "q-value", "State-years"], [[lab, est(BT, tag=tg), ci(BT, sig=2, tag=tg), p(BT, tag=tg), v(BT, "qval", dec=3, tag=tg), n(BT, "N", tag=tg)] for lab, tg in bt_rows],
+  f"Selected by-type rows. Benjamini-Hochberg family: m = {q3('bh_m_bytype', dec=0)} rows ({q3('bh_bytype_outcomes', dec=0)} outcomes × 2 AI measures, one family).",
+  "Outcomes: share, log generation and additions per 1,000 MW of 2015 capacity for wind, solar, hydro, geothermal and biomass, and five SEDS totals. Log geothermal generation failed for too little variation, so 18 outcomes remain. Lead-check rows are not in the family. Data-center jobs: 2015-2025; postings: 2019-2025.")
 md(f"""**In plain English.** Only {n(EXS, 'value', tag='ext_bytype_rows_q10')} by-type row passes the multiple-testing bar: AI postings and wind generation ({est(BT, tag=W1)}, q = {v(BT, 'qval', dec=3, tag=W1)}). It runs against the expected sign and loses significance with state trends, so it's exploratory. Solar shows nothing.""")
 md("## 6.2 What AI is associated with")
 imp = [("Commercial electricity sales per person (log)", "ln_sales_com_pc"), ("Industrial sales per person (log)", "ln_sales_ind_pc"), ("Residential sales per person (log)", "ln_sales_res_pc"),
        ("Commercial price (cents per kWh)", "price_com861_c_kwh"), ("Gas share of generation", "share_gas"), ("Wind added per 1,000 MW", "add_wind_per1000"),
-       ("Gas added per 1,000 MW", "add_gas_per1000"), ("Net electricity imports (share of sales)", "net_imports"), ("Power-sector CO2 (log)", "ln_co2_power")]
+       ("Gas added per 1,000 MW", "add_gas_per1000"), ("Net electricity imports (share of sales)", "net_imports"), ("Power-sector CO₂ (log)", "ln_co2_power")]
 def itg(y):
     return tbl(IMP).query("ai_measure=='ai518210' and outcome==@y").tag.iloc[0]
-T(["Outcome (data-center jobs)", "Coefficient", "p-value", "q-value"], [[lab, est(IMP, tag=itg(y)), p(IMP, tag=itg(y)), v(IMP, "qval", dec=3, tag=itg(y))] for lab, y in imp],
-  "What data-center jobs are associated with: selected outcomes from the 30-row family.")
+T(["Outcome (data-center jobs)", "Coefficient", "95% interval", "p-value", "q-value", "State-years"], [[lab, est(IMP, tag=itg(y)), ci(IMP, sig=2, tag=itg(y)), p(IMP, tag=itg(y)), v(IMP, "qval", dec=3, tag=itg(y)), n(IMP, "N", tag=itg(y))] for lab, y in imp],
+  f"What data-center jobs are associated with: selected outcomes. Benjamini-Hochberg family: m = {q3('bh_m_impact', dec=0)} rows ({q3('bh_impact_outcomes', dec=0)} outcomes × 2 AI measures).",
+  "The 15 outcomes: electricity sales per person (log) for the residential, commercial and industrial sectors; retail prices for the same three sectors; coal, gas and nuclear shares of generation; wind, solar and gas added per 1,000 MW; net electricity imports; power-sector CO₂ (log); and CO₂ per MWh.")
 md(f"""**In plain English.** None of the 30 rows (15 outcomes, two AI measures) passes the bar; the smallest q-value is {v(EXS, 'value', dec=3, tag='ext_impact_min_q')}. Per typical within-state swing in data-center jobs, commercial electricity sales per person move between {v(BND, 'per_sd_lo', scale=100, sig=2, tag='ext_impact_twfe_ai518210_lag1_ctrl4_w9901_cl-state_ln_sales_com_pc_50s')}% and {v(BND, 'per_sd_hi', scale=100, sig=2, tag='ext_impact_twfe_ai518210_lag1_ctrl4_w9901_cl-state_ln_sales_com_pc_50s')}%.""")
 
 %%code
 md("## 6.3 What drove the national renewables trend")
-md(r"""Year effects absorb everything national. To ask what's inside them, we replace $\delta_t$ with measured national drivers: RPS targets, solar and wind costs, the ITC and PTC from CRS reports and federal law, and natural gas prices:
-$$y_{st} = \beta AI_{s,t-1} + \sum_k \kappa_k D_{kt} + \text{controls} + \alpha_s + \varepsilon_{st}$$
-where $D_{kt}$ are the drivers and $\kappa_k$ their associations. **Analogy:** opening the "national weather" box to see whether it's sun, wind or rain. **"Yes" for AI** would be a coefficient that changes a lot once the drivers replace the year effects.""")
+md(r"""Year effects absorb everything national. To ask what's inside them, we replace $\delta_t$ with measured drivers:
+$$y_{st} = \beta AI_{s,t-1} + \sum_k \kappa_k D_{skt} + \text{controls} + \alpha_s + \varepsilon_{st}$$
+where $D_{skt}$ are the drivers and $\kappa_k$ their associations. Of the {q3('drivers_K_total', dec=0)} driver terms, {q3('drivers_K_national', dec=0)} are national series, the same in every state (solar and wind costs, the ITC and PTC from CRS reports and federal law, and the Henry Hub gas price), and are identified only from the 11 years. The other {q3('drivers_K_statevarying', dec=0)} vary by state: each state's RPS or CES target, and the national series times fixed state exposures (2015 gas share of generation × gas price; solar and wind capacity factors × their costs and credits). **Analogy:** opening the "national weather" box to see whether it's sun, wind or rain. **"Yes" for AI** would be a coefficient that changes a lot once the drivers replace the year effects.""")
 dm = [("State effects only", "ext_natl_statefe_ai518210_lag1_ctrl4_w9901_cl-state_renew_share_50s"), ("Measured drivers", "ext_natl_drivers_ai518210_lag1_ctrl4_w9901_cl-state_renew_share_50s"),
       ("State and year effects (H1)", "ext_natl_twfe_ai518210_lag1_ctrl4_w9901_cl-state_renew_share_50s")]
 T(["Model (renewable share)", "AI coefficient", "p-value"], [[lab, est(DRV, tag=tg), p(DRV, tag=tg)] for lab, tg in dm], "The AI coefficient barely moves across ways of handling the national trend.")
@@ -666,21 +718,22 @@ ax.plot(pth.year, 100 * pth.year_effect, "-o", color=BLUE, lw=2, ms=5, mec="whit
 ax.plot(pth.year, 100 * pth.driver_path, "-s", color=ORANGE, lw=2, ms=5, mec="white", label="Path fitted from measured drivers")
 ax.axhline(0, color=INK2, lw=1); ax.set_xlabel("Year"); ax.set_ylabel("Percentage points since 2015"); ax.legend(loc="upper left")
 ax.set_title("Measured national drivers line up with the national rise")
-L.fig(fig, "The national rise in the renewable share (year effects, relative to 2015) and the path fitted from measured national drivers.")
-md(f"""**In plain English.** The AI coefficient is nearly the same whether we use state effects only ({est(DRV, tag=dm[0][1])}), measured drivers ({est(DRV, tag=dm[1][1])}) or year effects ({est(DRV, tag=dm[2][1])}), so the national rise isn't loading on AI. The drivers' fitted path correlates with the year effects at {v(PF, 'correlation', sig=2, tag='ext_natl_pathfit_ai518210_drivers_renew_share')}. That's consistent with costs, tax credits and mandates driving the trend, but not proof: any rising series correlates with a rising trend.""")
+L.fig(fig, "The national rise in the renewable share (year effects from the H1 model with year dummies, relative to 2015) and the path fitted from the drivers: each state's fitted driver terms, averaged over the 50 states each year, relative to 2015.")
+md(f"""**In plain English.** The AI coefficient is nearly the same whether we use state effects only ({est(DRV, tag=dm[0][1])}), measured drivers ({est(DRV, tag=dm[1][1])}) or year effects ({est(DRV, tag=dm[2][1])}), so the national rise isn't loading on AI. The drivers' fitted path correlates with the year effects at {v(PF, 'correlation', sig=2, tag='ext_natl_pathfit_ai518210_drivers_renew_share')} over T = {q3('drivers_path_T', dec=0)} years (R² {q3('drivers_path_r2', sig=2)}; adjusted R² {q3('drivers_path_adjr2_k1', sig=2)} for one fitted path, {q3('drivers_path_adjr2_k5', sig=2)} if charged for the five national series). With 11 driver terms and 11 years, the fit says little on its own. It's consistent with costs, tax credits and mandates driving the trend, but not proof: any rising series correlates with a rising trend.""")
 
 %%code
 md("## 6.4 The AI index and the relevance test")
-md(f"""**A broader AI measure.** Jobs are one window on AI. We also built an "infrastructure + talent" index from QCEW data-center jobs, establishments and wages, AI postings, and OEWS research scientists (2018-2023, {n(DIA, 'value', statistic='states (main)')} states). Its parts hang together (Cronbach's alpha {v(DIA, 'value', sig=2, statistic='Cronbach alpha, 5 components')}), and it correlates at {v(XST, 'pearson_index_a_2024', sig=2, check='BTOS 2024 average share of firms using AI')} with the BTOS 2024 share of firms using AI. Across its {n(EXS, 'value', tag='ext_index_rows_per_sample')} rows per sample, none passes the bar (smallest q-value {v(EXS, 'value', dec=3, tag='ext_index_min_q_all50')}).""")
-md(r"""**The relevance test.** Before asking what AI does to renewables, we check whether our AI measure tracks electricity demand at all: $\ln \text{CommercialSales}_{st} = \beta AI_{s,t-1} + \text{controls} + \alpha_s + \delta_t + \varepsilon_{st}$, pooled and with a separate slope for each state. **Analogy:** before using a thermometer to study fevers, check that it moves when you hold it in warm water. **"Yes"** would be a clearly positive pooled slope.""")
+md(f"""**A broader AI measure.** Jobs are one window on AI. We also built an "infrastructure + talent" index from QCEW data-center jobs, establishments and wages, AI postings, and OEWS research scientists (2018-2023, {n(DIA, 'value', statistic='states (main)')} states). Its parts hang together (Cronbach's alpha {v(DIA, 'value', sig=2, statistic='Cronbach alpha, 5 components')}), and it correlates at {v(XST, 'pearson_index_a_2024', sig=2, check='BTOS 2024 average share of firms using AI')} with the BTOS 2024 share of firms using AI. Its Benjamini-Hochberg family has m = {n(EXS, 'value', tag='ext_index_rows_per_sample')} rows per sample: {q3('bh_index_n_indexes', dec=0)} index versions (two weightings of the full index, and the infrastructure and talent sub-indexes) × {q3('bh_index_n_outcomes', dec=0)} outcomes (the H1, by-type and section 6.2 outcomes). None passes the bar (smallest q-value {v(EXS, 'value', dec=3, tag='ext_index_min_q_all50')}).""")
+md(r"""**The relevance test.** Before asking what AI does to renewables, we check whether our AI measure tracks electricity demand at all: $\ln \text{CommercialSales}_{st} = \beta AI_{s,t-1} + \text{controls} + \alpha_s + \delta_t + \varepsilon_{st}$, pooled, and with a separate slope for each state, $\ln \text{CommercialSales}_{st} = \sum_j \beta_j\, AI_{s,t-1} \mathbb{1}[s = j] + \text{controls} + \alpha_s + \delta_t + \varepsilon_{st}$. Each $\beta_j$ rests on that state's T = 11 years. **Analogy:** before using a thermometer to study fevers, check that it moves when you hold it in warm water. **"Yes"** would be a clearly positive pooled slope.""")
 VAt, TXt, GAt = (f"ext_p2b_permrank_ai518210_all50_{x}" for x in ("VA", "TX", "GA"))
 POOL = "ext_p2_relevance_twfe_ai518210_lag1_ctrl4_w9901_cl-state_ln_sales_com_pc_50s_pooled"
-T(["Version", "Slope", "Rank among 50 states", "Note"], [
- ["Pooled, all states", v(REL, "slope", sig=2, tag=POOL), "", p(REL, tag=POOL)],
- ["Virginia", v(RNK, "slope", sig=2, tag=VAt), n(RNK, "rank_desc", tag=VAt), "Descriptive: one state"],
- ["Texas", v(RNK, "slope", sig=2, tag=TXt), n(RNK, "rank_desc", tag=TXt), "Descriptive: one state"],
- ["Georgia", v(RNK, "slope", sig=2, tag=GAt), n(RNK, "rank_desc", tag=GAt), "Descriptive: one state"],
-], "Commercial electricity sales per person on data-center jobs: pooled slope and per-state slopes.")
+T(["Version", "Slope", "95% interval", "Rank among 50 states", "Note"], [
+ ["Pooled, all states", v(REL, "slope", sig=3, tag=POOL), ci(REL, sig=2, tag=POOL), "", p(REL, tag=POOL)],
+ ["Virginia", v(RNK, "slope", sig=2, tag=VAt), "not reported", n(RNK, "rank_desc", tag=VAt), "Descriptive: one state, 11 years"],
+ ["Texas", v(RNK, "slope", sig=2, tag=TXt), "not reported", n(RNK, "rank_desc", tag=TXt), "Descriptive: one state, 11 years"],
+ ["Georgia", v(RNK, "slope", sig=2, tag=GAt), "not reported", n(RNK, "rank_desc", tag=GAt), "Descriptive: one state, 11 years"],
+], f"Commercial electricity sales per person (log) on data-center jobs: pooled slope and per-state slopes, {n(REL, 'N', tag=POOL)} state-years.",
+  "Per-state slopes come from one model with a slope for every state; with 11 years each they are descriptive, so we rank them rather than test them.")
 sl = tbl(SLP).sort_values("slope", ascending=False).reset_index(drop=True)
 fig, ax = plt.subplots(figsize=(7.0, 2.11))
 cols = [ORANGE if st_ in ("VA", "TX") else (AQUA if st_ == "GA" else "#b9c9e3") for st_ in sl.state]
@@ -721,7 +774,7 @@ md(f"""**In plain English.** The first step doesn't show up in our data: across 
 - **Planned, not built.** Much of the response is still in plans and interconnection queues, which our capacity data (built plants only) don't show.
 - **National effects.** If data-center demand lowers solar costs or raises solar build-out everywhere, year effects absorb it, and state comparisons can't see it.
 
-**What would test it better:** interconnection queue data by state (projects waiting to connect, such as LBNL's *Queued Up*); utility resource plans and their stated reasons; an event study around 2022 comparing states before and after large data-center announcements; and data-center megawatts by state instead of jobs.""")
+**What would test it better:** interconnection queue data by state (projects waiting to connect, such as Lawrence Berkeley National Laboratory's *Queued Up* report); utility resource plans and their stated reasons; an event study around 2022 comparing states before and after large data-center announcements; and data-center megawatts by state instead of jobs.""")
 
 %%code
 L.section(8, "Georgia")
@@ -737,7 +790,7 @@ ax.plot(g.year, 100 * g.renew_share, "-s", color=BLUE, lw=2, ms=5, mec="white", 
 ax.set_ylim(0, 1.45 * 100 * g.renew_share.max()); ax.set_xlabel("Year"); ax.set_ylabel("Share of generation (%)"); ax.legend(loc="upper left", ncol=2)
 ax.set_title("Georgia's solar share rose steadily")
 L.fig(fig, "Solar and total renewable share of Georgia's in-state utility-scale generation.")
-md(f"""**What our estimates imply for Georgia.** Taking our national solar-share association and Georgia's actual rise in data-center jobs, the association could account for at most {v(GIM, 'at_most_share_of_actual', scale=100, sig=2, tag=SS)}% of Georgia's solar-share rise, using the end of the confidence interval most favorable to AI, and the point estimate has the opposite sign. Georgia's solar boom coincides with falling costs, tax credits and the utility's procurement plans; we didn't estimate those for Georgia, and our data don't link the boom to AI.""")
+md(f"""**What our estimates imply for Georgia.** Georgia's data-center jobs per 1,000 workers rose from {v(GAI, 'jobs_per1000', sig=3, item='AI level, 2015')} in 2015 to {v(GAI, 'jobs_per1000', sig=3, item='AI level, 2024')} in 2024. Our model uses last year's value, which rose by {q3('ga_delta_ai_lag', sig=3)} over the 2015-2025 outcome window. The national solar-share coefficient is {est(BT, tag=SS)} (95% interval {ci(BT, sig=2, tag=SS)}). Multiplying the interval ends by Georgia's rise gives {q3('ga_implied_lo', sig=3)} to {q3('ga_implied_hi', sig=3)}, against an actual rise in Georgia's solar share of {q3('ga_actual_change', sig=3)}. The larger end in size, {q3('ga_implied_lo', sig=3, scale=-1)}, is {v(GIM, 'at_most_share_of_actual', scale=100, sig=2, tag=SS)}% of the actual rise, so the association could account for at most that share, and the point estimate has the opposite sign. Georgia's solar boom coincides with falling costs, tax credits and the utility's procurement plans; we didn't estimate those for Georgia, and our data don't link the boom to AI.""")
 SHORT = {"Georgia Power 2025 IRP, main document (Georgia PSC Docket 56002)": "2025 IRP", "Georgia Power 2025 IRP, one-page summary": "IRP summary",
          "Georgia Power Q2 2026 Large Load Economic Development Report (Georgia PSC Docket 55378)": "Q2 2026 report"}
 ids = ["load_irp", "load_summary", "commit_base", "commit_q2", "commit_2829", "pipeline", "rfp_all", "renew_2030", "renew_2035", "batt_ct", "batteries", "ct", "coal"]
@@ -754,7 +807,7 @@ $$C_t = C_{base} \times \left(\frac{X_t}{X_{base}}\right)^{b}, \qquad b = \log_2
 md(f"""**The base.** The starting point is Georgia's {n(GBC, 'n_projects', area='Georgia')} utility-scale solar projects that began operating in 2023-2025: $C_{{base}}$ is their capacity-weighted LCOE, {v(GBC, 'lcoe_capacity_weighted', dec=2, area='Georgia')} dollars per MWh, and $X_{{base}}$ is global solar capacity in each project's start year, weighted the same way, {v(GBC, 'x_base_gw', dec=1, area='Georgia')} GW (roughly mid-2024). The 2025 column below differs by learning rate because global capacity had already grown from that base to {v(GPL, 'global_pv_gw', dec=0, lr_label='24% (main)', path='Central', year=2025)} GW in 2025, and each learning rate turns that growth into a different cost drop.""")
 T(["Symbol", "Plain meaning"], [
  ["$C_t$, $C_{base}$", "LCOE of new utility-scale solar in Georgia in year $t$ and at the base, 2025 dollars per MWh, without tax credits"],
- ["$X_t$, $X_{base}$", "Cumulative global solar PV capacity in year $t$ (IEA WEO 2025 scenario paths) and at the base"],
+ ["$X_t$, $X_{base}$", f"Cumulative global solar PV capacity in year $t$ (IEA WEO 2025 scenario paths) and at the base. In 2035: {q3('lc_gw2035_Low', dec=0)} GW (low), {q3('lc_gw2035_Central', dec=0)} GW (central), {q3('lc_gw2035_High', dec=0)} GW (high)"],
  ["$LR$", "Learning rate: the cost drop for each doubling of cumulative capacity"],
  ["$b$", "The curve's slope, set by the learning rate"],
 ], "Symbols in the learning-curve projection.")
@@ -772,7 +825,7 @@ for lr, c in [("12%", AQUA), ("24% (main)", BLUE), ("45% (2014-2020 epoch)", ORA
 ax.set_xlabel("Year"); ax.set_ylabel("2025 dollars per MWh"); ax.set_ylim(bottom=0); ax.legend(loc="lower left", fontsize=8.5)
 ax.set_title("Projected Georgia solar cost under different learning rates")
 L.fig(fig, "Learning-curve arithmetic for Georgia solar. Solid: central capacity path; dotted: low; dashed: high.")
-md(f"""**In plain English.** Starting from Georgia's capacity-weighted LCOE of {v(GBC, 'lcoe_capacity_weighted', dec=2, area='Georgia')} dollars per MWh for {n(GBC, 'n_projects', area='Georgia')} recent projects, a 24% learning rate on the central path implies about {v(GPT, '2035', dec=2, lr_label='24% (main)', path='Central')} dollars per MWh in 2035; across all twelve combinations, the range is {v(GPT, '2035', dec=2, lr_label='45% (2014-2020 epoch)', path='High')} to {v(GPT, '2035', dec=2, lr_label='12%', path='Low')}. These aren't forecasts of ours and contain no AI variable. One warning: national solar costs actually rose from {v(NLC, 'lcoe', dec=2, year=2022)} to {v(NLC, 'lcoe', dec=2, year=2025)} dollars per MWh between 2022 and 2025, so the curve assumes costs resume falling.""")
+md(f"""**In plain English.** Starting from Georgia's capacity-weighted LCOE of {v(GBC, 'lcoe_capacity_weighted', dec=2, area='Georgia')} dollars per MWh for {n(GBC, 'n_projects', area='Georgia')} recent projects, a 24% learning rate on the central path implies about {v(GPT, '2035', dec=2, lr_label='24% (main)', path='Central')} dollars per MWh in 2035; across all twelve combinations (four learning rates × three capacity paths; the chart shows three of the rates), the range is {v(GPT, '2035', dec=2, lr_label='45% (2014-2020 epoch)', path='High')} to {v(GPT, '2035', dec=2, lr_label='12%', path='Low')}. These aren't forecasts of ours and contain no AI variable. One warning: national solar costs actually rose from {v(NLC, 'lcoe', dec=2, year=2022)} to {v(NLC, 'lcoe', dec=2, year=2025)} dollars per MWh between 2022 and 2025, so the curve assumes costs resume falling.""")
 
 %%code
 L.section(9, "Limitations")
@@ -784,7 +837,9 @@ md(f"""- **Jobs aren't megawatts.** Data-center jobs in NAICS 518210 include gen
 - **The EIA accounting change** affects every SEDS-based renewable number, and results differ by data version.
 - **Weather** enters one check only, for the 48 contiguous states.
 - **Georgia** is regulated, so its utility's behavior may not generalize to states with competitive power markets.
-- **Pending:** the rerun of Fang's model with GDP in chained 2012 dollars (section 5.2). BEA's archive of the 2012-dollar data has to be downloaded by a person.""")
+- **Not run: file not provided.** The rerun of Fang's model with GDP in chained 2012 dollars (section 5.2); BEA's archive of the 2012-dollar data has to be downloaded by a person.
+- **Interconnection queues.** We don't use Lawrence Berkeley National Laboratory's *Queued Up* data on projects waiting to connect to the grid, so planned capacity is invisible to us. Adding queue data by state is the first step for future work on the demand-to-solar chain (section 7).
+- **Controls measured in the same year.** GDP per person and energy prices could respond to data-center growth. Putting every control at t−1, or dropping GDP and energy price, changes no reading (EXPERIMENTS.md section 16.2; results/2026-12-02/finalize/part2_lagged_controls.csv).""")
 
 %%code
 L.section(10, "FAQ")
@@ -792,7 +847,7 @@ md(f"""**Is a null result a failure?** No. A precise null rules things out. Our 
 
 **Why year fixed effects?** Because 2015-2025 saw big national changes: tax credits, falling solar prices, COVID. Without year effects, any state series that rose over time would look associated with renewables. Section 5.4 shows exactly this: pet-care jobs "predict" renewables in a model without year effects.
 
-**Why didn't we get Fang's result?** Mostly the data version and the missing year effects. On the EIA data Fang used, we get most of their number back; with year effects, a lag and a longer sample, it isn't positive.
+**Why didn't we get Fang's result?** Mostly the data version and the missing year effects. On the EIA data Fang et al. used, we get about two-thirds of their number back; with year effects, a lag and a longer sample, it isn't positive.
 
 **Why so many data sources?** No agency measures AI, electricity and policy together. Each source answers one piece, and each is the standard source for its piece.
 
@@ -810,7 +865,7 @@ GDESC = {
  "CC BY": "A license that allows reuse with credit to the source.",
  "CDD": "A measure of how much cooling a year needed: degrees above 65°F, summed over days.",
  "CES": "A state mandate like an RPS that also counts other low-carbon sources such as nuclear.",
- "CO2": "The main greenhouse gas from burning fossil fuels.",
+ "CO₂": "The main greenhouse gas from burning fossil fuels.",
  "CRS": "The research arm of Congress; its reports document tax-credit rules.",
  "DC": "Washington, D.C., included in Fang's sample and dropped from ours.",
  "EIA": "The federal statistical agency for energy; source of our electricity and SEDS data.",
@@ -820,7 +875,6 @@ GDESC = {
  "GW": "A thousand megawatts.",
  "HDD": "A measure of how much heating a year needed: degrees below 65°F, summed over days.",
  "IEA": "An intergovernmental energy agency; its World Energy Outlook supplies our solar capacity paths.",
- "IRENA": "An intergovernmental agency that publishes renewable capacity statistics.",
  "IRP": "A utility's long-term plan for meeting demand, filed with its regulator.",
  "ITC": "A federal tax credit worth a share of the cost of a solar or other clean-energy project.",
  "IV": "A method that uses an outside source of variation to get closer to cause and effect.",
@@ -835,7 +889,6 @@ GDESC = {
  "NSF": "The federal agency that funds research and publishes R&D statistics.",
  "OEWS": "A BLS survey of jobs and wages by occupation; we use research scientists.",
  "OLS": "The standard regression method that fits a line by minimizing squared errors.",
- "OWID": "A website that republishes research data, including global solar capacity.",
  "PDF": "A document file format; we cite filings by their PDF page.",
  "PSC": "The state regulator that approves a utility's plans and rates.",
  "PTC": "A federal tax credit paid per MWh of electricity from wind and some other sources.",

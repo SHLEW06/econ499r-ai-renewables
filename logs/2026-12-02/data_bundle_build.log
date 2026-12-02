@@ -1,0 +1,5 @@
+bundle: release/data_bundle_2026-12-02.zip  612.6 MB zipped, 341 files, 1,142.8 MB unzipped
+receipt check: 280 match, 61 not recorded, 0 mismatch
+unused raw files left out: 1630 (data/raw_unused.csv)
+excluded: 77 entries -> logs/2026-12-02/data_bundle_exclusions.csv
+census key scan: clean

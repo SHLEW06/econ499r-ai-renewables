@@ -664,7 +664,7 @@ Request: fill in the Fang items for the explained notebook (prompt of 2026-11-09
 - **B2 col. 1 (winsorize):** every model variable winsorized at its pooled 99th percentile, upper tail only ("replacing values beyond 99% with 99%"); outcome ln renewable consumption.
 - **B2 cols. 2-5:** on the winsorized sample, controls added cumulatively as in Fang's table: CV1 + ln energy intensity (SEDS total energy consumption TETCB / real GDP); CV2 + ln HDD; CV3 + ln CDD; CV4 + ln energy expenditure per person (SEDS TETCV / population). HDD and CDD from `data/noaa_degree_days.csv` cover the 48 contiguous states, so cols. 3-5 have N = 192 against Fang's 203. **CV4 runs on June 2023 SEDS only:** current SEDS expenditures (TETCV) aren't in our raw files (`pr_all.csv` has prices only), and price x consumption doesn't reproduce TETCV (ratio 0.43-0.90 by state in the archive), so the current-basis column 5 is not run.
 - **Reported:** our AI coefficient, t, p, 95% CI and N next to Fang's coefficient, t and N; whether Fang's value is inside our CI. No multiple-testing claim; comparison only.
-- **Not run (stays pending):** Fang col. 6 with GDP in chained 2012 dollars. BEA's archive of earlier releases (apps.bea.gov/histdatacore) lists its files only in a browser, so the 2012-dollar vintage can't be fetched by script; a person must download it.
+- **Not run (closed 2026-12-02 as "not run: file not provided", §16.1 (c)):** Fang col. 6 with GDP in chained 2012 dollars. BEA's archive of earlier releases (apps.bea.gov/histdatacore) lists its files only in a browser, so the 2012-dollar vintage can't be fetched by script; a person must download it.
 
 ## §15 Fang-focused retest, Nov 2026
 
@@ -792,5 +792,12 @@ Checked 2026-12-02 from `data/raw/bls/placebo/qcew_{2018..2021}_{812910,312140}.
 - Queued Up: `data/raw/lbnl_queued_up/` doesn't exist, so the exploratory row is **not run**. Listed under limitations and future work.
 - Epoch AI: coverage only (sites, states, years), from `data/epoch_ai_campuses_by_state.csv` and its raw file. No model.
 
-### §16.5 Deviations logged during the run
-(none yet)
+### §16.5 Deviations and notes logged during the run (2026-12-02)
+- **Gate:** the "as run" rows reproduce the logged values exactly: A5 P1 +0.0096, bridge postings -0.0479 and DC jobs -0.0567, H1 -0.0016 / +0.0022 / -0.0101. Fang col. 6 base 0.0348.
+- **H1 lead:** AI(t+1) = `jobs_lead1` from `main_panel()` (09 convention: next year's data-center jobs per 1,000, winsorized 1/99 pooled), the same lead as the 09 and 11 lead rules.
+- **Sample effects:** lagged controls cost no rows in the 11b (2018-2024) or postings-bridge (2019-2024) samples, because every control exists from 2016. They cost 2015 in the DC-jobs bridge (N 500 -> 450) and in H1 (N 550 -> 500); version (i) is re-run on those samples (`i-asrun-lagsample`).
+- **Result files:** `results/2026-12-02/finalize/part2_fang_col6_epu.csv`, `part2_lagged_controls.csv`. No row changes a reading (`changes_reading` all FALSE).
+- **Sample labels:** each row's `sample` is the actual area count and year range of the data it ran on (for example H1 with lagged controls is `50s2016_2025`).
+- **16.1 outcome:** no EPU variant closes the gap to Fang's 0.0531; share closed runs from -24% (state EPU) to +12% (national EPU). (c) not run: file not provided (`data/raw/bea_archive/` absent).
+- **Part 3 (reporting only, no estimation):** `code/python/12_part3_tables.py` writes `part3_reporting.csv` and `part3_fang_subgroups.csv`. Two quantities are derived rather than read: the SDM beta and theta intervals use SEs recovered from the stored ML p-values (normal), and the H1 state-trends interval uses t(0.975, 49) times the stored clustered SE.
+- **BH family sizes as run:** by type m = 36 (18 outcomes x 2 AI measures; log geothermal generation failed), impact m = 30 (15 x 2), index m = 136 per sample (4 index versions x 34 outcomes). The review's "about 42-43" for by type counted lead-check rows, which are not in the family.

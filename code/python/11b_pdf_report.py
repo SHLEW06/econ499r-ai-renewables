@@ -2,8 +2,8 @@
 """Plain-language PDF report, version 2: prompt 11 (2026-11-25) plus the 11b follow-up (2026-11-26), with the confounding
 argument, more figures and full citations. No new estimation: every number is read from result files and asserted.
 
-Usage: python3 code/python/11b_pdf_report.py <date_11 YYYY-MM-DD> <date_11b YYYY-MM-DD>
-Writes outputs/ECON499R_FangFocus_Report_<date_11b>.{html,pdf}. Reuses the helpers of code/python/11_pdf_report.py.
+Usage: python3 code/python/11b_pdf_report.py <date_11 YYYY-MM-DD> <date_11b YYYY-MM-DD> [<output date>]
+Writes outputs/ECON499R_FangFocus_Report_<output date, default date_11b>.{html,pdf}. Reuses the helpers of code/python/11_pdf_report.py.
 """
 import importlib.util, os, subprocess, sys
 import numpy as np, pandas as pd
@@ -69,7 +69,8 @@ def zbars(rows, title):
     return png(fig)
 
 
-def main(d11, d11b):
+def main(d11, d11b, dout=None):
+    dout = dout or d11b
     T1, T2, B2 = f"results/{d11}/fang_focus/tables/", f"results/{d11b}/fang_focus/tables/", f"results/{d11b}/fang_focus/"
     R1, R2 = pd.read_csv(T1 + "ff_results.csv"), pd.read_csv(T2 + "ff11b_results.csv")
     M, NT = pd.read_csv(B2 + "map_data.csv"), pd.read_csv(B2 + "national_trends.csv")
@@ -168,10 +169,11 @@ def main(d11, d11b):
     F["event"] = png(fig)
     for k, f in [("loo", "x12_loo_dotplot.png"), ("rps", "x13_rps_lags.png")]:
         import base64; F[k] = "data:image/png;base64," + base64.b64encode(open(f"results/{d11b}/fang_focus/figures/{f}", "rb").read()).decode()
-    write(d11, d11b, F, dict(p=p, a5=a5, g1=g1, g2=g2, R1=R1, R2=R2, NT=NT, M=M, D2=D2, corr=corr, ev=ev))
+    write(d11, d11b, F, dict(p=p, a5=a5, g1=g1, g2=g2, R1=R1, R2=R2, NT=NT, M=M, D2=D2, corr=corr, ev=ev), dout)
 
 
-def write(d11, d11b, F, q):
+def write(d11, d11b, F, q, dout=None):
+    dout = dout or d11b
     p, a5, g1, g2, NT, M, D2, ev = q["p"], q["a5"], q["g1"], q["g2"], q["NT"], q["M"], q["D2"], q["ev"]
     f = lambda x, d=3: f"{x:+.{d}f}"
     n18, n25 = NT[NT.year == 2018].iloc[0], NT[NT.year == 2025].iloc[0]
@@ -187,7 +189,7 @@ def write(d11, d11b, F, q):
     badge = lambda k: f'<span class="badge {V[k][2]}"><b>{V[k][0]}</b> {V[k][1]}</span>'
     score = [
         ("Wrong ruler", "Job ads miss AI's power use; a power measure works.", f"Job ads track data-center size about as well as commercial electricity does (0.51 vs 0.60 with EPRI MWh). Our power index failed that check. The direct power measure, EPRI's data-center share, is also null (P1 {f(a5[1].estimate, 4)}, q = {a5[1].qval:.2f}) and rests mostly on Virginia.", "no"),
-        ("Delay", "An effect only after 2-3 years.", "No build-up at 2 or 3 years. But a known slow effect (state mandates raising wind) isn't recovered either, even with 2005-2025 data, so this design can't see slow channels.", "unk"),
+        ("Delay", "An effect only after 2-3 years.", "No build-up at 2 or 3 years. But our TWFE specification does not recover the known delayed wind effect of state mandates either, even on 2005-2025 data.", "unk"),
         ("AI runs on gas", "AI goes with more gas, not renewables.", f"Gas generation is null with every measure (A7 {f(p[3].estimate)}, A5 {f(a5[3].estimate, 4)}).", "no"),
         ("Tool vs power cancel out", "Opposite signs for the two kinds of AI.", "Signs split as predicted, but every range includes zero.", "unk"),
         ("Saturation", "Weaker link in renewables-rich or CAISO/ERCOT states.", "Two patterns look significant, but next year's AI shows them just as strongly. That points to where AI grows, not to an effect.", "no"),
@@ -248,7 +250,7 @@ table{{border-collapse:collapse;width:100%;font-size:8.8pt}} td,th{{border-botto
 <div class="page"><h1>Does AI help clean energy in U.S. states?</h1><p class="sub">A retest of Fang et al. (2025) [1] on 50 states and DC, 2018-2024, with a follow-up (11b). ECON 499R. Prompt 11 run {d11}, follow-up {d11b}. Main tests written down before they ran; follow-up rows marked <span class="ph">post hoc</span>.</p>
 <div class="lead"><p><b>1.</b> Once national trends, timing and the usual drivers of clean energy are accounted for, states where AI grew did not see more clean energy, or more gas, in 2018-2024. That holds for AI job ads, for a power-use index, and for EPRI's direct measure of data-center electricity.</p>
 <p><b>2.</b> Fang's positive link looks like <b>confounding</b>: AI and renewables both rose everywhere at once, driven by cheaper solar and wind, tax credits and the tech boom. With year effects, with EIA's current data, or with next year's AI as a check, it disappears or reverses.</p>
-<p><b>3.</b> None of the "why no effect" stories is clearly supported. The best reading is a real null in this period for renewable energy use. For wind and solar generation, and for slow effects, this design can't rule out a moderate effect.</p></div>
+<p><b>3.</b> None of the "why no effect" stories is clearly supported. The best reading is a real null in this period for renewable energy use. For wind and solar generation this design can't rule out a moderate effect, and our TWFE specification does not recover the known delayed wind effect of state mandates.</p></div>
 <img src="{F['p1']}"><p class="note">Our three pre-registered main tests (power index, all controls). Each dot is the estimated link with AI a year earlier, and each line its 95% range. All three sit on zero (multiple-testing adjusted q = {p[1].qval:.2f}). The follow-up repeats them with EPRI's data-center share (q = {a5[1].qval:.2f}) and AI job ads: also null.</p></div>
 
 <div class="page"><h2>The confounding problem: why a raw correlation misleads</h2>
@@ -266,7 +268,7 @@ table{{border-collapse:collapse;width:100%;font-size:8.8pt}} td,th{{border-botto
 <tr><td><b>Where things locate</b></td><td>Data centers go where land and power are cheap and tax breaks exist [18][19][20]. Several of those states (IA, NE, WY, NV) also had fast growth in wind or solar (see the maps).</td><td>State effects &alpha;<sub>s</sub> for permanent differences; timing-based tests (the tax-break event study).</td></tr>
 <tr><td><b>Reverse timing</b></td><td>AI hiring may follow places that were already growing, including in clean energy.</td><td>The lead check: if next year's AI "predicts" today's renewables, it's timing, not effect. Fang's link fails it.</td></tr>
 <tr><td><b>State policy</b></td><td>Renewable mandates [17] and tax breaks [19] shift both sectors.</td><td>RPS targets and tax breaks as controls; RPS as a positive-control test.</td></tr>
-<tr><td><b>Measurement</b></td><td>EIA changed how SEDS counts wind, solar and hydro in 2023 [11]; the postings series changes vendor and method across editions [22].</td><td>Both SEDS versions compared; year effects absorb edition shifts common to all states.</td></tr></table>
+<tr><td><b>Measurement</b></td><td>In 2023 EIA moved wind, solar, hydro and geothermal in SEDS from fossil-fuel-equivalent heat rates (about 8,800-9,300 Btu/kWh) to captured energy (3,412 Btu/kWh), shrinking them by about 61-63% and leaving biomass and biofuels unchanged; states differ in mix, so each state's growth path changed [11]; the postings series changes vendor and method across editions [22].</td><td>Both SEDS versions compared; year effects absorb edition shifts common to all states.</td></tr></table>
 </div>
 
 <div class="page"><h2>Two pictures of the confounding</h2><h3>1. The placebo test</h3>
@@ -290,7 +292,7 @@ table{{border-collapse:collapse;width:100%;font-size:8.8pt}} td,th{{border-botto
 <p class="note">Fang [1] uses AI in the same year and has no &lambda;<sub>t</sub>. Zhang et al. [2], the study this project first set out to test, use state and year effects. Uncertainty is clustered by state. A result counts only if it passes the Benjamini-Hochberg correction [9] and the lead check.</p>
 <h2 style="margin-top:14px">Fang's result, and why it fades</h2>
 <img src="{F['ladder']}">
-<p><b>Reading:</b> we reproduce Fang's number on the EIA data version he used (0.035 against his 0.053). A plain national trend erases it, and EIA's revised accounting [11] flips its sign. With seven years it is {f(q['g1'](block='A', ai='A1post', ctrlset='CF-withEDU', spec='A0-fang6').estimate)} even in Fang's setup, and {f(lag.estimate)} after year effects, a lag and clustering. Next year's AI gives {f(lead.estimate)}, just as large. AI job ads grew where renewables were already growing.</p></div>
+<p><b>Reading:</b> we reproduce Fang's number on the EIA data version Fang et al. used (0.035 against their 0.053). A plain national trend erases it, and EIA's revised accounting [11] flips its sign. With seven years it is {f(q['g1'](block='A', ai='A1post', ctrlset='CF-withEDU', spec='A0-fang6').estimate)} even in Fang's setup, and {f(lag.estimate)} after year effects, a lag and clustering. Next year's AI gives {f(lead.estimate)}, just as large. AI job ads grew where renewables were already growing.</p></div>
 
 <div class="page"><h2>Main tests, the direct power measure, and influence</h2>
 <h3>EPRI's data-center share in place of the index <span class="ph">post hoc</span></h3>
@@ -315,13 +317,13 @@ table{{border-collapse:collapse;width:100%;font-size:8.8pt}} td,th{{border-botto
 <div class="page"><h2>Two checks on the design itself</h2>
 <h3>Can the design find an effect we know exists? State renewable mandates <span class="ph">post hoc</span></h3><div class="ex">Before trusting a null, test the method on something with a known answer. Deschenes, Malloy &amp; McDonald [5] find state mandates raise wind generation with a delay.</div>
 <img src="{F['rps']}">
-<p><b>Plainly: no.</b> With LBNL targets from 2000 [17] and generation from 2005 to 2025 [12], the delayed part (lags 3-5) is <i>negative</i> for wind ({f(rps.estimate)}, p = {rps.pval:.3f}) and for wind + solar ({f(rpsws.estimate)}, p = {rpsws.pval:.3f}). Possible reasons, neither tested: LBNL's current schedule restates past targets, and a target level with state and year effects is not the comparison [5] makes. Either way, this design can't detect slow effects, so a null here doesn't rule out slow AI effects.</p>
+<p><b>Plainly: no.</b> With LBNL targets from 2000 [17] and generation from 2005 to 2025 [12], the delayed part (lags 3-5) is <i>negative</i> for wind ({f(rps.estimate)}, p = {rps.pval:.3f}) and for wind + solar ({f(rpsws.estimate)}, p = {rpsws.pval:.3f}). Possible reasons, neither tested: LBNL's current schedule restates past targets, and a target level with state and year effects is not the comparison [5] makes. Either way, our TWFE specification does not recover the known delayed wind effect, so a null here doesn't rule out delayed AI effects.</p>
 <h3>Do tax breaks move data centers? <span class="ph">post hoc</span></h3><div class="ex">If tax breaks [18][19] attract data centers, they could serve as a source of variation in AI that isn't caused by clean energy.</div>
 <img class="t" src="{F['event']}">
 <p>After a tax break takes effect, data-center jobs rise relative to other states (+{e3:.2f} log points by year 3), and there is no trend before (pre-test p = {evj.pre_p:.2f}). The joint post-test is weak (p = {evj.post_p:.3f}), so it isn't used as an instrument. The 16 states whose tax-break year we couldn't verify are excluded.</p></div>
 
 <div class="page"><h2>Why weren't the original tests significant? A scorecard</h2>
-<p><b>Can we conclude why? Partly.</b> The tests show which explanations fit the data. They can't prove a single cause, and "too early to see" remains possible, especially since the design misses even a known slow policy effect.</p>
+<p><b>Can we conclude why? Partly.</b> The tests show which explanations fit the data. They can't prove a single cause, and "too early to see" remains possible, especially since our TWFE specification does not recover the known delayed wind effect of state mandates.</p>
 <table><tr><th style="width:17%">Explanation</th><th style="width:21%">What we'd need to see</th><th>What we found</th><th style="width:13%">Verdict</th></tr>{rows}</table>
 <p class="note">A link counts only if it passes the multiple-testing correction (q &lt; 0.10) [9] and next year's AI shows a clearly smaller link than last year's. Follow-up rows are post hoc and can't change a verdict to "supported" on their own.</p></div>
 
@@ -341,7 +343,7 @@ table{{border-collapse:collapse;width:100%;font-size:8.8pt}} td,th{{border-botto
 <p class="note">Every number in this report is read from the project's result files: <code>results/{d11}/fang_focus/</code> (pre-registered, <code>EXPERIMENTS.md</code> &sect;15) and <code>results/{d11b}/fang_focus/</code> (follow-up, &sect;15.10). Notebook <code>notebooks/11_fang_focus.ipynb</code>; summary <code>results/{d11}/fang_focus/11_summary.md</code>; download log with URLs, dates and SHA-256 hashes in <code>SOURCES.md</code> and <code>data/receipts/</code>. Report built by <code>code/python/11b_pdf_report.py</code>.</p></div>
 </body></html>"""
     os.makedirs("outputs", exist_ok=True)
-    H, PDF = f"outputs/ECON499R_FangFocus_Report_{d11b}.html", f"outputs/ECON499R_FangFocus_Report_{d11b}.pdf"
+    H, PDF = f"outputs/ECON499R_FangFocus_Report_{dout}.html", f"outputs/ECON499R_FangFocus_Report_{dout}.pdf"
     open(H, "w").write(doc)
     subprocess.run(["/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "--headless", "--disable-gpu", "--no-pdf-header-footer", "--allow-file-access-from-files",
                     f"--print-to-pdf={os.path.abspath(PDF)}", "file://" + os.path.abspath(H)], check=True, capture_output=True, timeout=180)
@@ -349,6 +351,6 @@ table{{border-collapse:collapse;width:100%;font-size:8.8pt}} td,th{{border-botto
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     main(*sys.argv[1:])
