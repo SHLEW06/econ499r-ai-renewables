@@ -766,3 +766,31 @@ Prompt: `prompts/11b_followup.md`. Driver `code/R/11c_followup.R`; data `econ499
 - **X14 (item 5):** `dc_incentives_coded.csv` moved from `data/raw/dc_incentives/` to `data/hand_coded/` (not gitignored); builders read it there. New variable `dc_incentive` = the D6 coding with all years missing for the 16 `confidence = low` states (AL, IA, KS, MA, MS, NE, NY, NC, ND, OK, SC, TN, UT, WA, WV, WY). `D6_taxbreak` (original coding) is kept only for the 2026-11-25 record. Rows rerun (those that use D6): P1-P3 all-controls (all measures, under X11), G1 state trends, G2 placebos (all-controls versions), G3 DML, G4 Oster, H Georgia, F7 event study (adopters now exclude the low-confidence KS, MA, UT).
 - **X15 (item 6):** `map_data.csv` and `national_trends.csv` in `results/2026-11-26/fang_focus/`. "Latest" = 2025 except EPRI (2023 only); a suppressed 2025 value stays blank rather than falling back to 2024. Growth % = (latest / 2018 - 1) x 100; blank when the 2018 base is 0 or missing. **ISO rule (data-driven, EIA-860 2025):** each operable generator's nameplate MW is assigned to its plant's balancing authority. A state's ISO is the one among CAISO (CISO), ERCOT (ERCO), PJM, MISO, SPP (SWPP), NYISO (NYIS) and ISO-NE (ISNE) with the most capacity, if ISO capacity is at least 50% of the state's total. Otherwise "SERC-other" if SERC is the state's largest NERC region by capacity, else "none". National totals are blank in any year where a state is missing, and the number of states reporting is given.
 - **X16 (record):** `data/ff*.csv` added to `.gitignore`, as for the other derived `data/` tables; `data/hand_coded/` is tracked.
+
+## §16 Finalize: response to the replication review, Dec 2026
+
+Prompt 12 (`prompts/12_finalize.md`), answering `docs/reviews/Empirical_Replication_Review.pdf` (20 pages; local only, PDFs are gitignored). Where the prompt names "Victor", read Shunji (team instruction, 2026-12-02). Run date 2026-12-02; output `results/2026-12-02/finalize/`, tags `fin_...`. **Every model in this section is post hoc:** it was decided after seeing all earlier results and the review. Driver `code/R/12_finalize.R`. Written here before it runs.
+
+### §16.1 Part 2.1: Fang column 6 on the June 2023 SEDS, control variants (display; no BH family)
+Base: Step 0's spec (`code/R/11a_step0.R`): ln RETCB (June 2023 vintage, `RETCB_arch2021`) on ln AI postings(t) + ln EPU + ln energy price + ln real GDP + ln population (thousands) + ln EDU, state FE, conventional (iid) SEs, 51 areas, 2018-2021, N 204. Base estimate 0.0348 (p 0.057); Fang's published value is 0.0531, so the gap is 0.0183.
+- **(a)** without ln EPU.
+- **(b)** ln EPU built from each series in our raw Baker-Davis-Levy file (`data/raw/epu/State_Policy_Uncertainty.xlsx`, monthly, averaged to years in `data/epu_state_annual.csv`). Three series are present: state/local (EPU-S, `epu_state`), national-in-local (EPU-N, `epu_national`) and the composite (`epu_composite`, the base). Rows: EPU-S in place of the composite, EPU-N in place of the composite, and EPU-S and EPU-N together.
+- **(c)** GDP in chained 2012 dollars: **not run, file not provided.** `data/raw/bea_archive/` doesn't exist.
+- Reported for each row: AI coefficient, SE, p, 95% CI, N, and **share of the gap closed** = (beta_variant - 0.0348) / (0.0531 - 0.0348). Negative means the gap widens. Also shown on the current SEDS for reference.
+
+### §16.2 Part 2.2: lagged controls (over-control check; display, with BH within each block of 3)
+Three designs, each in three versions: **(i)** as run, **(ii)** every control at t-1 (lagged within state), **(iii)** as run without contemporaneous GDP and energy price. Version (i) is re-run on the (ii) sample whenever (ii) loses rows, so the comparison is like for like.
+- **11b primary (P1-P3 with A5 and with A1):** outcomes Y3 ln wind + solar, Y1 ln ET, Y5 ln gas; AI(t-1); ALL-11b controls (Fang + 09d drivers + D3 weather + dc_incentive + D7); state + year FE; clustered by state; 2018-2024. In (ii), all ALL-11b controls are lagged. D7's lag (restructured x (year - 1 - 2018)) differs from D7 only by a state constant, so state FE make it equivalent. In (iii), lnGDP and lnEP are dropped. Lead rule (09 replacement version) for every row.
+- **Fang-bridge final spec (s6-noDC):** ln ET (current SEDS) on ln AI(t-1); Fang's controls (ln EPU, ln EP, ln GDP, ln POP, ln EDU); state + year FE; clustered; no DC. Postings 2019-2024, data-center jobs 2015-2024 (`code/R/04h_fang_test.R`). In (ii), Fang's controls are at t-1. In (iii), lnGDP and lnEP are dropped.
+- **H1 baseline (added, answering review item "Simultaneity and over-controlling" directly):** ln_ec, ln_ee, renew_share on ai_dc_per1000_lag1; ctrl4 (ln_gdp_pc, manuf_share, price_c_kwh, pop_growth); state + year FE; clustered; 50 states, 2015-2025; `load_panel()` winsorizing. In (ii), ctrl4 is at t-1, which loses 2015 (N 500), and (i) is re-run on 2016-2025. In (iii), ln_gdp_pc and price_c_kwh are dropped.
+- **Reading rule:** a version changes the reading only if a row reaches q < 0.10 within its block of 3 and passes the lead rule. Otherwise it is "unchanged".
+
+### §16.3 Part 2.3: placebo sample sizes (data lookup, no model)
+Checked 2026-12-02 from `data/raw/bls/placebo/qcew_{2018..2021}_{812910,312140}.csv` (state rows, private ownership). Pet care: 2 state-years suppressed (disclosure code N: DC 2020, HI 2020) -> N 202. Distilleries: 63 of 204 suppressed -> 141 cells; 6 states then have a single usable year (AL, AK, DE, GA, KS, RI), and fixest removes those singletons under state FE -> N 135 (43 states counted before removal). No cell is a reported zero; every drop is suppression.
+
+### §16.4 Part 5: side data
+- Queued Up: `data/raw/lbnl_queued_up/` doesn't exist, so the exploratory row is **not run**. Listed under limitations and future work.
+- Epoch AI: coverage only (sites, states, years), from `data/epoch_ai_campuses_by_state.csv` and its raw file. No model.
+
+### §16.5 Deviations logged during the run
+(none yet)
