@@ -121,4 +121,6 @@ Pet care N 202 = 204 − 2 QCEW-suppressed cells (DC 2020, HI 2020). Distillery 
 - **Waiting on Shunji:** history rewrite, adding Alexander as a collaborator, making anything public, publishing the release, pushing.
 
 ## Commit and tag
-Work commit: see `git log` (message "Prompt 12: finalize ..."). Tag `v1.0-final` is on the commit that follows it and records this hash: **(filled in below at commit time)**.
+- Work commit: **570b684** ("Prompt 12: finalize after the replication review (EXPERIMENTS §16)").
+- Tag **`v1.0-final`** (annotated) is on the next commit, which only records this hash; `git show v1.0-final` gives its hash.
+- Nothing is pushed. Local `master` is ahead of `origin/main`; pushing, and pushing the tag, wait for Shunji.
