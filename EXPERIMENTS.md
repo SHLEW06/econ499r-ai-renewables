@@ -746,6 +746,16 @@ A real link = a P1-P3 row passing the decision rule, holding in (b) and (c), sur
 - **X8 (post hoc, labelled):** validation also against EPRI's 2023 data-center *share* of state electricity (%EC). A6 and A7 are scale-free (per worker, per capita, ratios) while EPRI MWh is a size measure, so the registered MWh benchmark understates how well a scale-free index could do. The registered MWh rows stay the main validation.
 - **X9 (post hoc diagnostic, labelled):** the P1 lead-check sample drops two rows (ND 2024, SD 2024: no 2025 A7 because 2025 data-center jobs are suppressed) and the P1 coefficient moves from 0.012 to 0.228. Added: leave-one-state-out for P1-P3 (a) (`g1b_leave_one_state_out.csv`). Diagnostic only; no test.
 - **G5 note:** Part A's ladder was registered for Y1; the G5 plot needs the same steps for Y3 with A7, so those rows are computed under block `G5` (same specs as §15.2 steps A0-A4 and G1).
+- **X17 (post hoc note, logged 2026-12-01; not a new regression):** minimum detectable effect (MDE) for the primary tests, computed from the reported 95% CIs. MDE ≈ 2.8 × SE (80% power, two-sided α = 0.05), with SE = (ci_hi − ci_lo) / 3.92. Units are those of the coefficient.
+
+  | Test | Source row (tag) | 95% CI | MDE |
+  |---|---|---|---|
+  | P2 A7 -> ln ET, (a) all controls | `ff_E_P2-a-all_A7power_Y1_lnET_ALL_A7_power_l1` (`results/2026-11-25/fang_focus/tables/ff_results.csv`) | -0.048, +0.071 | 0.085 log points per index unit |
+  | P3 A7 -> ln gas gen, (a) all controls | `ff_E_P3-a-all_A7power_Y5_lnGas_ALL_A7_power_l1` (same file) | -0.080, +0.112 | 0.14 |
+  | P1 A7 -> ln wind + solar gen, (a) all controls | `ff_E_P1-a-all_A7power_Y3_lnWS_ALL_A7_power_l1` (same file) | -0.230, +0.254 | 0.35 |
+  | P1 A5 (EPRI share) -> ln wind + solar gen, ALL-11b | `ff11b_E11b_P1-a_A5epri_Y3_lnWS_ALL-11b_A5_epri_l1` (`results/2026-11-26/fang_focus/tables/ff11b_results.csv`) | -0.015, +0.035 | 0.036 per percentage point; × 25.6 (Virginia's 2023 share) ≈ 0.91 log points |
+
+  The CIs use t critical values with (clusters − 1) df, so CI width / 3.92 is about 4% above the SE column. MDEs from the SE column are 0.081, 0.13, 0.33 and 0.034. **A7 failed validation (X7, Part C: Spearman 0.16 with EPRI MWh), so the A7 MDEs describe a commercial-load index, not data-center power.** The A5 MDE comes from a single post-period comparison (X10).
 
 ### §15.10 Prompt 11b follow-up, logged 2026-11-26 before any 11b model ran
 Prompt: `prompts/11b_followup.md`. Driver `code/R/11c_followup.R`; data `econ499r_starter/scripts/build_fang_focus_11b.py`; exports and plots `code/python/11b_exports.py`; DML `code/python/11_dml.py <date> 11b`. Output `results/2026-11-26/fang_focus/`. The prompt numbers its items "X8, X9, ..."; those numbers were already used in §15.9, so 11b uses X10-X16. Everything below was decided after seeing the 2026-11-25 results, so every 11b row is **post hoc** and labelled that way. The 2026-11-25 rows are not changed.

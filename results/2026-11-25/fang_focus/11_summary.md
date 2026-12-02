@@ -77,7 +77,7 @@ Postings (A1) in place of A7, all controls: P1 -0.12 (p 0.28), P2 -0.022 (0.57),
 
 **F4 batteries:** complements in sign only. New solar on last year's batteries is +0.14 (p 0.35); batteries on last year's new solar, +0.08 (p 0.27). No negative surprise, and no evidence either. A7 doesn't predict batteries (-2.3, p 0.36).
 
-**F5 policy and positive control:** AI doesn't predict stronger later mandates (postings -> RPS at t+1: -3.1 points, p 0.049, q 0.19, wrong sign for the story). **The positive control fails:** RPS lags 0-5 sum to -0.013 for ln wind (q 0.024) and -0.014 for wind + solar (n.s.). So the panel does *not* recover Deschenes, Malloy & McDonald's delayed wind effect. On 2020-2025 alone (X6), this design can't see slow policy channels, which limits what a null on AI can mean.
+**F5 policy and positive control:** AI doesn't predict stronger later mandates (postings -> RPS at t+1: -3.1 points, p 0.049, q 0.19, wrong sign for the story). **The positive control fails:** RPS lags 0-5 sum to -0.013 for ln wind (q 0.024) and -0.014 for wind + solar (n.s.). So the panel does *not* recover Deschenes, Malloy & McDonald's delayed wind effect. On 2020-2025 alone (X6), our TWFE specification does not recover the known delayed wind effect, which limits what a null on AI can mean.
 
 **F6 divisions:** pooling to 9 census divisions (out-of-state buying) gives P1 +0.14 (p 0.45) and P2 +0.04 (p 0.62), N = 63.
 
@@ -121,7 +121,7 @@ Georgia's rank among 51 areas: postings 11th (2018) and 9th (2025); commercial s
 
 **(b) Does AI link to gas or coal instead?** Not detectably. Gas generation is null in every version (+0.016 with all controls; +0.08 in DML, p 0.37). Coal retirements are smaller where the power index grew (-107 MW per index unit, p 0.084, not in a family), and delayed retirements are too rare to test (21 events).
 
-**(c) Which "why no effect" story do the data support best?** Measurement, and a window too short for slow channels. The measures that scale with data-center size (DC jobs, commercial sales) don't vary enough within states. The pre-registered power index ended up measuring commercial load intensity rather than data centers. Tax breaks move DC jobs only weakly. The RPS positive control, a known delayed effect, isn't recovered on 2020-2025, so slow channels can't be seen here. Saturation and tool-vs-power are where-and-when patterns that fail the lead rule. Out-of-state buying (divisions) and batteries show nothing.
+**(c) Which "why no effect" story do the data support best?** Measurement, and a TWFE specification that does not recover a known delayed effect. The measures that scale with data-center size (DC jobs, commercial sales) don't vary enough within states. The pre-registered power index ended up measuring commercial load intensity rather than data centers. Tax breaks move DC jobs only weakly. In the RPS positive control, our TWFE specification does not recover the known delayed wind effect on 2020-2025. Saturation and tool-vs-power are where-and-when patterns that fail the lead rule. Out-of-state buying (divisions) and batteries show nothing.
 
 **(d) What did DML and Oster add?** Confirmation, not new information. DML with four learners on first differences gives the same nulls as OLS, with tighter CIs for ET. Oster shows the P1 estimate moving toward zero as controls enter and P2 not moving at all. Neither can address reverse timing, which the lead checks show is the main problem with the earlier positive estimates.
 
@@ -181,7 +181,7 @@ LBNL targets are rebuilt for 2000-2025; they match the existing file exactly for
 | ln wind + solar | -0.022 (p 0.11) | 0.23 | **-0.042 (p 0.004)** | +0.015 (0.048) | 922 (51) |
 | ln solar (comparison) | -0.065 (p 0.004) | — | -0.050 (p 0.019) | -0.018 (0.15) | 650 (50) |
 
-**Reading, plainly: no.** With twenty years of targets, this panel does not recover a positive delayed wind effect. The delayed part (lags 3-5) is negative for wind and for wind + solar, and only the same-year wind + solar term is positive. Two possible reasons, neither tested here. First, LBNL's current schedule restates past targets, which adds error (receipt `lbnl_rps.md`). Second, a target *level* with state and year effects is not the same comparison Deschenes, Malloy & McDonald make. Either way, the lesson for the AI tests stands: a design that can't find a known slow policy effect can't rule out slow AI effects either.
+**Reading, plainly: no.** With twenty years of targets, this panel does not recover a positive delayed wind effect. The delayed part (lags 3-5) is negative for wind and for wind + solar, and only the same-year wind + solar term is positive. Two possible reasons, neither tested here. First, LBNL's current schedule restates past targets, which adds error (receipt `lbnl_rps.md`). Second, a target *level* with state and year effects is not the same comparison Deschenes, Malloy & McDonald make. Either way, the lesson for the AI tests stands: our TWFE specification does not recover the known delayed wind effect, so it can't rule out slow AI effects either.
 
 ## 5. Tax-break file and the rows that use D6 (X14)
 `data/hand_coded/dc_incentives_coded.csv` (moved; log `logs/2026-11-26/phase2_moves.csv`). Rebuilding `data/ff_panel.csv` after the move gives a byte-identical file.
@@ -216,7 +216,16 @@ N = 224 for A7 and 221 for A5 (32 areas); DML N = 224 first differences (32 stat
 | Gas generation (TWh) | 1,472 | 1,811 | +23% |
 | Battery MW | 862 | 43,643 | x51 |
 
-**Reading:** nationally, everything rose together after 2018: AI postings, data-center jobs, wind and solar, gas and batteries. That shared rise is why Fang's specification, with no year effects, finds a positive link, and why every test with year effects finds none. The postings series has a visible edition break (2022 to 2023), which year effects absorb only if it hit all states proportionally.
+**Reading:** nationally, everything rose together after 2018: AI postings, data-center jobs, wind and solar, gas and batteries. That shared rise is part of why Fang's specification finds a positive link and every test with year effects finds none. Fang's positive needs **both** no year effects **and** the 2018-2021 window on June 2023 SEDS: on current SEDS it is -0.019 (p 0.317), and extended to 2018-2024 it is -0.025 (p 0.048). The postings series has a visible edition break (2022 to 2023), which year effects absorb only if it hit all states proportionally.
 
 ## Is there a real link? (after 11b)
-**Still no.** The measure that tracks data-center power (A5, EPRI) is null in every version, and Virginia alone moves it. Postings keep failing the lead rule. The longer RPS check doesn't recover a known delayed wind effect, so this design is blind to slow channels. The only positive signal is post hoc: DML on 32 states for renewable energy use (+0.05 to +0.07, p 0.01-0.03), and OLS doesn't confirm it. It is worth one pre-registered follow-up on a larger sample, not a claim.
+**Still no.** The measure that tracks data-center power (A5, EPRI) is null in every version, and Virginia alone moves it. Postings keep failing the lead rule. On the longer RPS check, our TWFE specification does not recover the known delayed wind effect. The only positive signal is post hoc: DML on 32 states for renewable energy use (+0.05 to +0.07, p 0.01-0.03), and OLS doesn't confirm it. It is worth one pre-registered follow-up on a larger sample, not a claim.
+
+---
+
+# Corrections (2026-12-01)
+
+Wording only; no estimate changed.
+
+1. **What Fang's positive needs.** The 11b national-trends reading said Fang's positive comes from leaving out year effects. It needs both no year effects and the 2018-2021 window on June 2023 SEDS (+0.0348, p 0.057, N 204; `tables/step0_checks.csv`). On current SEDS the same spec gives -0.019 (p 0.317, `step0_checks.csv`). Extended to 2018-2024 it gives -0.025 (p 0.048; `ff_A_A0-fang6_A1post_Y1_lnET_CF-withEDU_A1_lnpost` in `tables/ff_results.csv`). Original text: "That shared rise is why Fang's specification, with no year effects, finds a positive link, and why every test with year effects finds none."
+2. **RPS positive control.** Four lines said the data or design "can't see" or "is blind to" slow channels. What the evidence shows is narrower: our TWFE specification does not recover the known delayed wind effect. The failure may come from the specification (target levels with state and year effects; restated LBNL targets), not from the data. Reworded in Part F (F5), answer (c), 11b section 4 and the 11b conclusion.
