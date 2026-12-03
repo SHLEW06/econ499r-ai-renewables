@@ -1,0 +1,159 @@
+R1 gate (expect -0.0477): -0.0477 
+R2 gate (expect 0.4735): 0.4735 
+Key: <family, test, ai>
+          family               test       ai       est     p     q     N    ns
+          <char>             <char>   <char>     <num> <num> <num> <int> <int>
+ 1:        F13-A        battery-cum       A1 -8.44e-01 0.008 0.036   246    41
+ 2:        F13-A    battery-mwadded       A1 -3.73e-01 0.400 0.523   210    35
+ 3:        F13-A        biomass-gen       A1 -1.92e-03 0.955 0.955   282    47
+ 4:        F13-A    biomass-mwadded       A1 -7.56e+00 0.018 0.061   108    18
+ 5:        F13-A      biomass-share       A1 -8.76e-03 0.098 0.208   288    48
+ 6:        F13-A     geothermal-gen       A1 -2.76e-01 0.055 0.141    36     6
+ 7:        F13-A geothermal-mwadded       A1 -1.39e+01 0.000 0.000    12     2
+ 8:        F13-A   geothermal-share       A1  2.12e-04 0.441 0.536   288    48
+ 9:        F13-A          hydro-gen       A1 -4.02e-02 0.352 0.498   276    46
+10:        F13-A      hydro-mwadded       A1  2.57e+00 0.596 0.676    84    14
+11:        F13-A        hydro-share       A1 -1.01e-02 0.178 0.337   288    48
+12:        F13-A          solar-gen       A1  5.66e-01 0.001 0.007   282    47
+13:        F13-A      solar-mwadded       A1  1.03e+00 0.000 0.000   282    47
+14:        F13-A        solar-share       A1 -4.41e-03 0.299 0.475   288    48
+15:        F13-A           wind-gen       A1 -3.94e-02 0.307 0.475   246    41
+16:        F13-A       wind-mwadded       A1  7.09e-01 0.058 0.141   198    33
+17:        F13-A         wind-share       A1 -3.71e-03 0.660 0.701   288    48
+18:    F13-A-A2b        battery-cum      A2b -1.12e+00 0.233 0.565   287    41
+19:    F13-A-A2b    battery-mwadded      A2b -1.38e+00 0.444 0.755   252    36
+20:    F13-A-A2b        biomass-gen      A2b  8.09e-02 0.579 0.755   329    47
+21:    F13-A-A2b    biomass-mwadded      A2b -3.65e+00 0.133 0.376   140    20
+22:    F13-A-A2b      biomass-share      A2b -1.64e-03 0.616 0.755   336    48
+23:    F13-A-A2b     geothermal-gen      A2b  3.74e-01 0.000 0.000    42     6
+24:    F13-A-A2b geothermal-mwadded      A2b -7.49e+01 0.004 0.021    21     3
+25:    F13-A-A2b   geothermal-share      A2b  2.51e-04 0.526 0.755   336    48
+26:    F13-A-A2b          hydro-gen      A2b -2.50e-02 0.777 0.777   322    46
+27:    F13-A-A2b      hydro-mwadded      A2b  4.24e+00 0.666 0.755    98    14
+28:    F13-A-A2b        hydro-share      A2b -5.57e-02 0.126 0.376   336    48
+29:    F13-A-A2b          solar-gen      A2b  1.11e+00 0.001 0.004   329    47
+30:    F13-A-A2b      solar-mwadded      A2b  1.86e+00 0.049 0.209   329    47
+31:    F13-A-A2b        solar-share      A2b  2.30e-03 0.712 0.756   336    48
+32:    F13-A-A2b           wind-gen      A2b  1.86e-01 0.313 0.664   287    41
+33:    F13-A-A2b       wind-mwadded      A2b -4.13e-01 0.533 0.755   231    33
+34:    F13-A-A2b         wind-share      A2b  1.96e-02 0.636 0.755   336    48
+35:     F13-A-A5        battery-cum       A5  1.06e-01 0.115 0.391   283    41
+36:     F13-A-A5    battery-mwadded       A5  1.06e-01 0.202 0.429   249    36
+37:     F13-A-A5        biomass-gen       A5  5.64e-03 0.025 0.144   324    47
+38:     F13-A-A5    biomass-mwadded       A5  3.54e-01 0.195 0.429   139    20
+39:     F13-A-A5      biomass-share       A5  2.74e-04 0.330 0.555   331    48
+40:     F13-A-A5     geothermal-gen       A5 -4.90e-03 0.454 0.555    42     6
+41:     F13-A-A5 geothermal-mwadded       A5  3.88e+01 0.000 0.000    21     3
+42:     F13-A-A5   geothermal-share       A5 -3.72e-05 0.419 0.555   331    48
+43:     F13-A-A5          hydro-gen       A5 -5.92e-03 0.193 0.429   319    46
+44:     F13-A-A5      hydro-mwadded       A5 -4.20e-01 0.014 0.122    98    14
+45:     F13-A-A5        hydro-share       A5  8.13e-04 0.424 0.555   331    48
+46:     F13-A-A5          solar-gen       A5  3.51e-03 0.749 0.752   318    46
+47:     F13-A-A5      solar-mwadded       A5 -1.04e-02 0.566 0.641   318    46
+48:     F13-A-A5        solar-share       A5  1.38e-04 0.752 0.752   331    48
+49:     F13-A-A5           wind-gen       A5 -9.21e-03 0.055 0.234   277    40
+50:     F13-A-A5       wind-mwadded       A5  4.68e-02 0.457 0.555   223    32
+51:     F13-A-A5         wind-share       A5 -8.51e-04 0.442 0.555   331    48
+52:     F13-A-A7        battery-cum       A7  1.62e+00 0.000 0.001   287    41
+53:     F13-A-A7    battery-mwadded       A7  1.43e+00 0.043 0.184   252    36
+54:     F13-A-A7        biomass-gen       A7  1.07e-01 0.000 0.002   329    47
+55:     F13-A-A7    biomass-mwadded       A7 -1.41e+01 0.063 0.216   140    20
+56:     F13-A-A7      biomass-share       A7  1.47e-03 0.238 0.386   336    48
+57:     F13-A-A7     geothermal-gen       A7 -1.05e-01 0.246 0.386    42     6
+58:     F13-A-A7 geothermal-mwadded       A7  1.09e+02 0.202 0.386    21     3
+59:     F13-A-A7   geothermal-share       A7 -5.53e-05 0.802 0.802   336    48
+60:     F13-A-A7          hydro-gen       A7 -3.10e-02 0.143 0.374   322    46
+61:     F13-A-A7      hydro-mwadded       A7 -4.68e+00 0.499 0.606    98    14
+62:     F13-A-A7        hydro-share       A7  3.76e-03 0.557 0.631   336    48
+63:     F13-A-A7          solar-gen       A7  1.82e-01 0.305 0.432   329    47
+64:     F13-A-A7      solar-mwadded       A7 -1.72e-01 0.603 0.641   329    47
+65:     F13-A-A7        solar-share       A7 -2.13e-03 0.360 0.470   336    48
+66:     F13-A-A7           wind-gen       A7 -8.35e-02 0.000 0.001   287    41
+67:     F13-A-A7       wind-mwadded       A7  2.97e-01 0.154 0.374   231    33
+68:     F13-A-A7         wind-share       A7 -8.08e-03 0.250 0.386   336    48
+69: F13-A-retest    R1a-statetrends post1000 -1.77e-02 0.135 0.226   293    43
+70: F13-A-retest     R1b-campusjobs      A2c -1.60e-01 0.759 0.759    97    11
+71: F13-A-retest             R2-A2a      A2a  5.16e-01 0.025 0.062   305    51
+72: F13-A-retest             R2-A2b      A2b  6.56e-01 0.006 0.028   356    51
+73: F13-A-retest             R2-A2c      A2c -2.76e-01 0.377 0.472    77    12
+          family               test       ai       est     p     q     N    ns
+          <char>             <char>   <char>     <num> <num> <num> <int> <int>
+         lead lead_p   pass finding status
+        <num>  <num> <lgcl>  <lgcl> <char>
+ 1: -1.46e+00  0.000  FALSE   FALSE     ok
+ 2: -1.69e+00  0.046  FALSE   FALSE     ok
+ 3: -3.69e-02  0.423  FALSE   FALSE     ok
+ 4: -6.34e+00  0.100  FALSE   FALSE     ok
+ 5: -6.73e-03  0.180  FALSE   FALSE     ok
+ 6: -1.91e-01  0.000  FALSE   FALSE     ok
+ 7:  4.27e+01  0.000  FALSE   FALSE     ok
+ 8:  2.03e-06  0.987   TRUE   FALSE     ok
+ 9:  3.79e-02  0.344  FALSE   FALSE     ok
+10:  3.57e+00  0.038  FALSE   FALSE     ok
+11: -1.49e-02  0.158  FALSE   FALSE     ok
+12:  3.72e-01  0.097  FALSE   FALSE     ok
+13:  1.06e+00  0.002  FALSE   FALSE     ok
+14: -4.95e-03  0.133  FALSE   FALSE     ok
+15:  6.74e-02  0.119  FALSE   FALSE     ok
+16: -3.02e-01  0.443   TRUE   FALSE     ok
+17:  1.28e-02  0.260  FALSE   FALSE     ok
+18:  1.62e+00  0.242  FALSE   FALSE     ok
+19:  6.15e+00  0.009  FALSE   FALSE     ok
+20:  1.71e-01  0.293  FALSE   FALSE     ok
+21: -2.19e+01  0.003  FALSE   FALSE     ok
+22: -3.71e-03  0.318  FALSE   FALSE     ok
+23: -1.71e-01  0.849   TRUE    TRUE     ok
+24: -2.28e+02  0.000  FALSE   FALSE     ok
+25: -5.17e-04  0.298  FALSE   FALSE     ok
+26: -1.95e-02  0.867  FALSE   FALSE     ok
+27:  1.80e+01  0.117  FALSE   FALSE     ok
+28: -4.76e-02  0.212  FALSE   FALSE     ok
+29: -4.66e-01  0.283   TRUE    TRUE     ok
+30: -1.28e-01  0.865   TRUE   FALSE     ok
+31: -7.83e-04  0.926   TRUE   FALSE     ok
+32:  3.02e-01  0.093  FALSE   FALSE     ok
+33:  9.80e-01  0.211  FALSE   FALSE     ok
+34:  1.84e-02  0.689  FALSE   FALSE     ok
+35:  1.27e-01  0.132  FALSE   FALSE     ok
+36:  2.01e-01  0.128  FALSE   FALSE     ok
+37:  6.67e-03  0.011  FALSE   FALSE     ok
+38:  4.99e-01  0.433  FALSE   FALSE     ok
+39:  5.57e-04  0.160  FALSE   FALSE     ok
+40: -3.71e-02  0.617  FALSE   FALSE     ok
+41: -4.79e+00  0.823   TRUE    TRUE     ok
+42:  6.06e-07  0.973   TRUE   FALSE     ok
+43: -2.63e-03  0.599   TRUE   FALSE     ok
+44: -2.85e-01  0.402  FALSE   FALSE     ok
+45:  1.18e-03  0.264  FALSE   FALSE     ok
+46:  2.65e-02  0.190  FALSE   FALSE     ok
+47: -2.42e-02  0.412  FALSE   FALSE     ok
+48:  2.58e-04  0.499  FALSE   FALSE     ok
+49: -6.40e-03  0.299  FALSE   FALSE     ok
+50:  1.11e-03  0.966   TRUE   FALSE     ok
+51: -3.60e-04  0.804   TRUE   FALSE     ok
+52:  1.50e+00  0.000  FALSE   FALSE     ok
+53:  1.88e+00  0.000  FALSE   FALSE     ok
+54:  7.13e-02  0.025  FALSE   FALSE     ok
+55: -2.92e+00  0.098  FALSE   FALSE     ok
+56:  3.09e-03  0.042  FALSE   FALSE     ok
+57:  1.04e-01  0.138  FALSE   FALSE     ok
+58:  4.49e+01  0.482   TRUE   FALSE     ok
+59: -8.90e-05  0.205  FALSE   FALSE     ok
+60: -7.10e-02  0.028  FALSE   FALSE     ok
+61:  4.27e+00  0.006  FALSE   FALSE     ok
+62: -6.23e-04  0.928   TRUE   FALSE     ok
+63:  2.86e-01  0.163  FALSE   FALSE     ok
+64:  1.84e-01  0.617  FALSE   FALSE     ok
+65: -9.59e-04  0.667  FALSE   FALSE     ok
+66: -4.18e-02  0.110   TRUE    TRUE     ok
+67: -4.73e-01  0.041  FALSE   FALSE     ok
+68:  6.61e-04  0.929   TRUE   FALSE     ok
+69:  1.69e-02  0.197  FALSE   FALSE     ok
+70: -6.25e-01  0.084  FALSE   FALSE     ok
+71:  2.38e-01  0.181   TRUE    TRUE     ok
+72:  3.93e-01  0.061  FALSE   FALSE     ok
+73:  3.23e-01  0.249  FALSE   FALSE     ok
+         lead lead_p   pass finding status
+        <num>  <num> <lgcl>  <lgcl> <char>
+There were 25 warnings (use warnings() to see them)
+done 13b part A 

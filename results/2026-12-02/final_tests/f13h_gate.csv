@@ -1,0 +1,11 @@
+check,expected,observed,match,stop_item,method
+row22 A1 est,-0.0496,-0.0496,TRUE,TRUE,f13_H_gate
+row22 A1 p,0.094,0.094,TRUE,TRUE,f13_H_gate
+row22 A1 N,306,306,TRUE,TRUE,f13_H_gate
+row26 A2 est,-0.0259,-0.0259,TRUE,TRUE,f13_H_gate
+row26 A2 p,0.664,0.664,TRUE,TRUE,f13_H_gate
+row26 A2 N,357,357,TRUE,TRUE,f13_H_gate
+A1 rstar share,0.134,0.134,TRUE,TRUE,f13_H_gate
+A2 rstar share,0.51,0.51,TRUE,TRUE,f13_H_gate
+A2 lambda10,0.804,0.804,TRUE,TRUE,f13_H_gate
+A2 NAICS-step lambda,0.892,0.894,FALSE,FALSE,f13_H_gate

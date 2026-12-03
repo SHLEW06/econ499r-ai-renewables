@@ -95,3 +95,9 @@ notes/*transcript*
 
 # Prompt 11 derived tables (rebuilt by econ499r_starter/scripts/build_fang_focus_*.py)
 data/ff*.csv
+
+# Prompt 13 derived tables (rebuilt by econ499r_starter/scripts/build_final_tests_data.py)
+data/f13_*.csv
+
+# Local-only files (prompt 13b): Nasdaq index levels (copyright) and interview content (no consent yet). Never commit.
+data/local_only/

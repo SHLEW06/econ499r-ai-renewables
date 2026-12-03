@@ -1,0 +1,18 @@
+There were 15 warnings (use warnings() to see them)
+                 family         test    role      est     p     N n_states
+                 <char>       <char>  <char>    <num> <num> <int>    <int>
+1: F13-F-brms (display)   F9-brms_P1 display  0.10800    NA   288       48
+2: F13-F-brms (display)   F9-brms_P2 display -0.03270    NA   288       48
+3: F13-F-brms (display)   F9-brms_P3 display  0.07760    NA   288       48
+4: F13-F-brms (display) F9-brms_H_ec display  0.01660    NA   550       50
+5: F13-F-brms (display) F9-brms_H_ee display -0.00747    NA   550       50
+6: F13-F-brms (display) F9-brms_H_rs display -0.00626    NA   550       50
+   status
+   <char>
+1:     ok
+2:     ok
+3:     ok
+4:     ok
+5:     ok
+6:     ok
+done 13c part F9 

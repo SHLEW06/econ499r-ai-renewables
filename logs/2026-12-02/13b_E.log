@@ -1,0 +1,53 @@
+Key: <family, test, ai>
+                    family                test         ai      est     p     q
+                    <char>              <char>     <char>    <num> <num> <num>
+ 1:                  F13-E add_battery_per1000 epoch100mw  9.63000 0.043 0.150
+ 2:                  F13-E     add_gas_per1000 epoch100mw  8.07000 0.407 0.651
+ 3:                  F13-E   add_solar_per1000 epoch100mw -2.99000 0.755 0.755
+ 4:                  F13-E    add_wind_per1000 epoch100mw -2.38000 0.545 0.651
+ 5:                  F13-E              sh_gas epoch100mw -0.00675 0.558 0.651
+ 6:                  F13-E            sh_solar epoch100mw  0.00807 0.298 0.651
+ 7:                  F13-E             sh_wind epoch100mw -0.00782 0.029 0.150
+ 8:               F13-E-SA add_battery_per1000 epoch100mw  9.63000 0.039 0.138
+ 9:               F13-E-SA     add_gas_per1000 epoch100mw  8.07000 0.384 0.597
+10:               F13-E-SA   add_solar_per1000 epoch100mw -2.99000 0.714 0.714
+11:               F13-E-SA    add_wind_per1000 epoch100mw -2.38000 0.499 0.597
+12:               F13-E-SA              sh_gas epoch100mw -0.00675 0.511 0.597
+13:               F13-E-SA            sh_solar epoch100mw  0.00807 0.236 0.551
+14:               F13-E-SA             sh_wind epoch100mw -0.00782 0.030 0.138
+15: F13-E-notyet (display) add_battery_per1000 epoch100mw  7.31000 0.131    NA
+16: F13-E-notyet (display)     add_gas_per1000 epoch100mw  6.85000 0.496    NA
+17: F13-E-notyet (display)   add_solar_per1000 epoch100mw -3.18000 0.605    NA
+18: F13-E-notyet (display)    add_wind_per1000 epoch100mw -4.24000 0.245    NA
+19: F13-E-notyet (display)              sh_gas epoch100mw -0.00649 0.578    NA
+20: F13-E-notyet (display)            sh_solar epoch100mw  0.00778 0.319    NA
+21: F13-E-notyet (display)             sh_wind epoch100mw -0.00756 0.043    NA
+                    family                test         ai      est     p     q
+                    <char>              <char>     <char>    <num> <num> <num>
+        N    ns      lead lead_p   pass finding status
+    <int> <int>     <num>  <num> <lgcl>  <lgcl> <char>
+ 1:   407    37  -2.01000  0.443   TRUE   FALSE     ok
+ 2:   407    37  -1.94000  0.560   TRUE   FALSE     ok
+ 3:   407    37 -13.30000  0.002  FALSE   FALSE     ok
+ 4:   407    37   1.08000  0.830   TRUE   FALSE     ok
+ 5:   407    37  -0.00173  0.888   TRUE   FALSE     ok
+ 6:   407    37  -0.00833  0.102  FALSE   FALSE     ok
+ 7:   407    37  -0.00533  0.308  FALSE   FALSE     ok
+ 8:   407    37  -2.01000  0.353   TRUE   FALSE     ok
+ 9:   407    37  -1.94000  0.561   TRUE   FALSE     ok
+10:   407    37 -13.30000  0.005  FALSE   FALSE     ok
+11:   407    37   1.08000  0.821   TRUE   FALSE     ok
+12:   407    37  -0.00173  0.887   TRUE   FALSE     ok
+13:   407    37  -0.00833  0.089  FALSE   FALSE     ok
+14:   407    37  -0.00533  0.287  FALSE   FALSE     ok
+15:   561    51  -1.67000  0.454   TRUE   FALSE     ok
+16:   561    51  -2.25000  0.495   TRUE   FALSE     ok
+17:   561    51 -11.50000  0.010  FALSE   FALSE     ok
+18:   561    51   1.09000  0.812   TRUE   FALSE     ok
+19:   561    51   0.00711  0.529  FALSE   FALSE     ok
+20:   561    51  -0.00903  0.066  FALSE   FALSE     ok
+21:   561    51  -0.00430  0.349  FALSE   FALSE     ok
+        N    ns      lead lead_p   pass finding status
+    <int> <int>     <num>  <num> <lgcl>  <lgcl> <char>
+There were 28 warnings (use warnings() to see them)
+done 13b part E 

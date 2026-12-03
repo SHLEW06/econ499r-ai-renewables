@@ -1,0 +1,167 @@
+table,item,expected,observed,match,method
+ai_news_event_days,ChatGPT launch NASDAQNQUSB10,2.32,2.32,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQSOX,2.73,2.73,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB10102010,3.13,3.13,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB101010,2.46,2.46,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB10101010,0.3,0.3,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB65,-0.66,-0.66,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB651010,-0.51,-0.51,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB65101015,-0.54,-0.54,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB65101010,0.86,0.86,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB651020,-0.85,-0.85,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB65102020,-1.29,-1.29,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQCELS,2.26,2.26,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB60,-2.2,-2.2,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB601010,-2.41,-2.41,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB60101035,-1.5,-1.5,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB60101040,-1.48,-1.48,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB60101030,-1.65,-1.65,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB502020,-0.36,-0.36,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB50202010,-0.31,-0.31,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB50204000,-0.94,-0.94,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,ChatGPT launch NASDAQNQUSB35102025,-1.3,-1.3,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB10,3.04,3.04,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQSOX,6.12,6.12,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB10102010,11.06,11.06,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB101010,1.85,1.85,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB10101010,-2.58,-2.58,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB65,-1.96,-1.96,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB651010,-2.07,-2.07,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB65101015,-2.08,-2.08,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB65101010,-1.31,-1.31,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB651020,-1.93,-1.93,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB65102020,-1.74,-1.74,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQCELS,-0.35,-0.35,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB60,-2.59,-2.59,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB601010,-2.67,-2.67,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB60101035,-2.05,-2.05,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB60101040,-2.61,-2.61,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB60101030,-3.08,-3.08,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB502020,0.17,0.17,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB50202010,3.79,3.79,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB50204000,-0.05,-0.05,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Nvidia raises data-center revenue guidance NASDAQNQUSB35102025,-0.79,-0.79,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB10,-0.08,-0.08,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQSOX,-1.07,-1.07,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB10102010,-0.72,-0.72,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB101010,0.28,0.28,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB10101010,0.72,0.72,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB65,2.24,2.24,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB651010,3.1,3.1,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB65101015,3.14,3.14,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB65101010,0.43,0.43,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB651020,0.7,0.7,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB65102020,0.22,0.22,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQCELS,-1.85,-1.85,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB60,-0.07,-0.07,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB601010,-0.05,-0.05,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB60101035,0.67,0.67,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB60101040,0.81,0.81,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB60101030,-0.22,-0.22,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB502020,-0.71,-0.71,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB50202010,-0.15,-0.15,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB50204000,-0.86,-0.86,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,Microsoft-Constellation nuclear restart deal NASDAQNQUSB35102025,0.99,0.99,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB10,-3.43,-3.43,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQSOX,-7.69,-7.69,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB10102010,-13.25,-13.25,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB101010,-0.34,-0.34,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB10101010,0.81,0.81,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB65,-0.32,-0.32,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB651010,-2,-2,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB65101015,-2.03,-2.03,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB65101010,0.77,0.77,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB651020,3.28,3.28,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB65102020,1.9,1.9,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQCELS,-1.38,-1.38,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB60,0.25,0.25,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB601010,0.29,0.29,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB60101035,-4.86,-4.86,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB60101040,-2.83,-2.83,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB60101030,-0.85,-0.85,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB502020,-0.8,-0.8,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB50202010,-5.08,-5.08,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB50204000,1.16,1.16,TRUE,f13_G_reproduce_ai_news_event_days
+ai_news_event_days,DeepSeek low-cost model news NASDAQNQUSB35102025,5.56,5.56,TRUE,f13_G_reproduce_ai_news_event_days
+index_change,NASDAQNQUSB10102010,411.8,411.8,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB10102010,86,86,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQSOX,249.6,249.6,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQSOX,119.5,119.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB10,180.4,180.4,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB10,97.9,97.9,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB101010,123.5,123.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB101010,75.4,75.4,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60101035,93,93,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60101035,34.1,34.1,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB50202010,81.4,81.4,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB50202010,,71.3,FALSE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB,80.5,80.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB,47.5,47.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB10101010,60.7,60.7,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB10101010,25.3,25.3,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB502020,58.9,58.9,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB502020,61.5,61.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB50204000,45.7,45.7,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB50204000,50,50,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB601010,37,37,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB601010,31.5,31.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60,31.8,31.8,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60,28.9,28.9,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65102020,26,26,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65102020,19.2,19.2,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65101015,24.3,24.3,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65101015,36.4,36.4,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65,24.2,24.2,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65,39.5,39.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB651010,22.8,22.8,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB651010,37.6,37.6,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB651020,16.9,16.9,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB651020,36.5,36.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60101030,12.7,12.7,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60101030,-32.9,-32.9,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60101040,-3,-3,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB60101040,29.5,29.5,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQCELS,-25.1,-25.1,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQCELS,183.8,183.8,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB35102025,-30.2,-30.2,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB35102025,,-9.4,FALSE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65101010,-43.2,-43.2,TRUE,f13_G_reproduce_index_change
+index_change,NASDAQNQUSB65101010,183.8,183.8,TRUE,f13_G_reproduce_index_change
+ai_factor_loadings,NASDAQNQUSB10,0.341,0.343,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB10,0.293,0.293,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB50202010,-0.01,-0.009,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB50202010,0.177,0.184,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQCELS,0.458,0.461,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQCELS,0.124,0.129,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60101040,-0.118,-0.128,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60101040,0.026,0.031,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB101010,0.204,0.206,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB101010,0.001,0.001,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB502020,0.046,0.045,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB502020,-0.005,-0.002,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB10101010,0.097,0.097,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB10101010,-0.045,-0.045,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60101035,-0.308,-0.312,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60101035,-0.083,-0.079,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60101030,-0.314,-0.323,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60101030,-0.11,-0.107,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB50204000,-0.093,-0.093,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB50204000,-0.134,-0.134,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65101015,-0.319,-0.323,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65101015,-0.137,-0.136,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB651010,-0.309,-0.312,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB651010,-0.138,-0.137,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60,-0.271,-0.274,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB60,-0.14,-0.138,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB601010,-0.299,-0.302,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB601010,-0.146,-0.144,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65,-0.32,-0.324,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65,-0.169,-0.169,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65101010,0.229,0.229,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65101010,-0.2,-0.195,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65102020,-0.373,-0.38,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB65102020,-0.235,-0.235,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB651020,-0.353,-0.358,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB651020,-0.249,-0.25,TRUE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB35102025,-0.133,-0.136,FALSE,f13_G_reproduce_ai_factor_loadings
+ai_factor_loadings,NASDAQNQUSB35102025,-0.338,-0.339,TRUE,f13_G_reproduce_ai_factor_loadings

@@ -1,0 +1,30 @@
+        family         test      est     p     q     N n_states    lead lead_p
+        <char>       <char>    <num> <num> <num> <int>    <int>   <num>  <num>
+  1:     F13-F F1-fect_H_ec -0.00597 0.818 0.969   484       44  0.0114  0.477
+  2:     F13-F F1-fect_H_ee -0.00138 0.945 0.969   484       44 -0.0149  0.368
+  3:     F13-F F1-fect_H_rs -0.00461 0.751 0.969   484       44  0.0409  0.445
+  4:     F13-F   F1-fect_P1       NA    NA    NA    NA       NA      NA     NA
+  5:     F13-F   F1-fect_P2       NA    NA    NA    NA       NA      NA     NA
+ ---                                                                          
+104: F13-F-ref    base_H_ee  0.00221 0.707    NA   550       50      NA     NA
+105: F13-F-ref    base_H_rs -0.01010 0.100    NA   550       50      NA     NA
+106: F13-F-ref      base_P1  0.14300 0.156    NA   288       48      NA     NA
+107: F13-F-ref      base_P2 -0.04690 0.107    NA   288       48      NA     NA
+108: F13-F-ref      base_P3  0.11400 0.136    NA   288       48      NA     NA
+       pass finding status
+     <lgcl>  <lgcl> <char>
+  1:  FALSE   FALSE     ok
+  2:  FALSE   FALSE     ok
+  3:  FALSE   FALSE     ok
+  4:     NA   FALSE FAILED
+  5:     NA   FALSE FAILED
+ ---                      
+104:     NA   FALSE     ok
+105:     NA   FALSE     ok
+106:     NA   FALSE     ok
+107:     NA   FALSE     ok
+108:     NA   FALSE     ok
+   status     N
+   <char> <int>
+1:     ok   195
+2: FAILED     3

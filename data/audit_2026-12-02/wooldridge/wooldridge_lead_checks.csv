@@ -1,0 +1,12 @@
+result,ai,outcome,lag_same_sample,lag_p,lead,lead_p,timing
+B0 / CRE within: jobs -> ln wind+solar,A2_lnjobs,Y3_lnWS,0.4686,0.033,0.2161,0.192,passes
+B0: postings -> ln total renewable use,A1_lnpost,Y1_lnET,-0.0496,0.094,-0.0601,0.158,fails
+W4 PPML: postings -> solar MWh,A1_lnpost,gen_solar_mwh,0.3844,0.005,0.2587,0.204,fails
+W3 moderator: postings x solar_cf,A1_lnpost,Y1_lnET,0.3427,0.002,0.4955,0.007,fails
+W3 moderator: postings x wind_cf,A1_lnpost,Y1_lnET,0.0861,0.071,0.1337,0.043,fails
+W3 moderator: postings x wind_cf,A1_lnpost,Y3_lnWS,-1.6528,0.014,-1.9299,0.03,fails
+W3 moderator: postings x gas_share_2015,A1_lnpost,Y3_lnWS,0.5645,0.09,0.6082,0.136,fails
+W3 moderator: postings x epri_dc_pct_ec_2023,A1_lnpost,Y1_lnET,0.0043,0.077,0.0063,0.076,fails
+W3 moderator: postings x rps_target_2018,A1_lnpost,Y1_lnET,-0.0019,0.004,-0.0028,0.001,fails
+W3 moderator: postings x rps_target_2018,A1_lnpost,Y3_lnWS,-0.0084,0.017,-0.0086,0.011,fails
+W5 quantile tau=0.25: d postings -> d ln wind+solar,A1_lnpost,d Y3_lnWS,-0.0867,0.028,0.0142,0.601,passes

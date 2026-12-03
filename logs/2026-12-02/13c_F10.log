@@ -1,0 +1,65 @@
+Too guarantee reproducibility, don't forget to set a global random seed
+**both** via `set.seed()` and `dqrng::dqset.seed()`.
+This message is displayed once every 8 hours.
+Warning messages:
+1: Please note that the seeding behavior for random number generation for
+`boottest()` has changed with `fwildclusterboot` version 0.13.
+
+It will no longer be possible to exactly reproduce results produced by versions
+lower than 0.13.
+
+If your prior results were produced under sufficiently many bootstrap
+iterations, none of your conclusions will change. For more details about this
+change, please read the notes in
+[news.md](https://cran.r-project.org/web/packages/fwildclusterboot/news/news.html).
+This warning is displayed once per session. 
+2: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+3: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+4: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+5: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+6: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+7: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+8: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+9: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+10: The VCOV matrix is not positive definite and was 'fixed' (see ?vcov). 
+                       family                test    role      est     p     N
+                       <char>              <char>  <char>    <num> <num> <int>
+ 1: F13-F-inference (display)          F10-wcb_P1 display  0.14300 0.167   288
+ 2: F13-F-inference (display)    F10-conley500_P1 display  0.14300 0.215   288
+ 3: F13-F-inference (display)   F10-conley1000_P1 display  0.14300 0.127   288
+ 4: F13-F-inference (display)          F10-wcb_P2 display -0.04690 0.148   288
+ 5: F13-F-inference (display)    F10-conley500_P2 display -0.04690 0.153   288
+ 6: F13-F-inference (display)   F10-conley1000_P2 display -0.04690 0.215   288
+ 7: F13-F-inference (display)          F10-wcb_P3 display  0.11400 0.226   288
+ 8: F13-F-inference (display)    F10-conley500_P3 display  0.11400 0.097   288
+ 9: F13-F-inference (display)   F10-conley1000_P3 display  0.11400 0.216   288
+10: F13-F-inference (display)        F10-wcb_H_ec display -0.00157 0.814   550
+11: F13-F-inference (display)  F10-conley500_H_ec display -0.00157 0.807   550
+12: F13-F-inference (display) F10-conley1000_H_ec display -0.00157 0.845   550
+13: F13-F-inference (display)        F10-wcb_H_ee display  0.00221 0.723   550
+14: F13-F-inference (display)  F10-conley500_H_ee display  0.00221 0.722   550
+15: F13-F-inference (display) F10-conley1000_H_ee display  0.00221 0.820   550
+16: F13-F-inference (display)        F10-wcb_H_rs display -0.01010 0.128   550
+17: F13-F-inference (display)  F10-conley500_H_rs display -0.01010 0.097   550
+18: F13-F-inference (display) F10-conley1000_H_rs display -0.01010 0.235   550
+    n_states status
+       <int> <char>
+ 1:       48     ok
+ 2:       48     ok
+ 3:       48     ok
+ 4:       48     ok
+ 5:       48     ok
+ 6:       48     ok
+ 7:       48     ok
+ 8:       48     ok
+ 9:       48     ok
+10:       50     ok
+11:       50     ok
+12:       50     ok
+13:       50     ok
+14:       50     ok
+15:       50     ok
+16:       50     ok
+17:       50     ok
+18:       50     ok
+done 13c part F10 

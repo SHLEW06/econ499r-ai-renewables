@@ -1,0 +1,6 @@
+                             term    est    se     p     N n_states
+                           <char>  <num> <num> <num> <int>    <int>
+1:       AI(t-1), 2019-2021 slope  0.901 0.446 0.043   210       35
+2:      AI(t-1) x 1[year >= 2022] -0.227 0.192 0.237   210       35
+3: AI(t-1), 2022-2024 slope (sum)  0.674 0.489 0.178   210       35
+done 13b part C-timing 

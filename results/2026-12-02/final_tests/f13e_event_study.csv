@@ -1,0 +1,267 @@
+family,outcome,estimator,control,e,estimate,se
+F13-E,add_solar_per1000,cs,nevertreated,-10,-16.13758796946,13.3247657721731
+F13-E,add_solar_per1000,cs,nevertreated,-9,-6.1336280191371,9.66587245189046
+F13-E,add_solar_per1000,cs,nevertreated,-8,-10.8296525439102,8.00670789519221
+F13-E,add_solar_per1000,cs,nevertreated,-7,-9.97247982387717,8.43402550247329
+F13-E,add_solar_per1000,cs,nevertreated,-6,-18.1944864443182,6.80723749094864
+F13-E,add_solar_per1000,cs,nevertreated,-5,-17.1711176470607,5.36772632086483
+F13-E,add_solar_per1000,cs,nevertreated,-4,-15.1274597874874,7.96874343206667
+F13-E,add_solar_per1000,cs,nevertreated,-3,-16.7333518515139,4.92361524645061
+F13-E,add_solar_per1000,cs,nevertreated,-2,-9.88898304725469,5.11318233620704
+F13-E,add_solar_per1000,cs,nevertreated,-1,0,
+F13-E,add_solar_per1000,cs,nevertreated,0,0.107413098971883,7.40413795195702
+F13-E,add_solar_per1000,cs,nevertreated,1,-2.78647146464731,13.8351933285659
+F13-E,add_solar_per1000,cs,nevertreated,2,-23.8158029910915,14.6193526661564
+F13-E-SA,add_solar_per1000,sunab,never,-10,-16.1375879694597,12.140624506684
+F13-E-SA,add_solar_per1000,sunab,never,-9,-6.13362801913663,9.79354923246796
+F13-E-SA,add_solar_per1000,sunab,never,-8,-10.8296525439098,7.55063938712032
+F13-E-SA,add_solar_per1000,sunab,never,-7,-9.9724798238768,7.78942598848791
+F13-E-SA,add_solar_per1000,sunab,never,-6,-18.1944864443179,5.66170469319745
+F13-E-SA,add_solar_per1000,sunab,never,-5,-17.1711176470603,5.47910519514193
+F13-E-SA,add_solar_per1000,sunab,never,-4,-15.127459787487,7.70539507339487
+F13-E-SA,add_solar_per1000,sunab,never,-3,-16.7333518515135,5.01848792464944
+F13-E-SA,add_solar_per1000,sunab,never,-2,-9.88898304725435,5.22435927967085
+F13-E-SA,add_solar_per1000,sunab,never,0,0.107413098972265,6.65459628937297
+F13-E-SA,add_solar_per1000,sunab,never,1,-2.78647146464691,12.0906292023484
+F13-E-SA,add_solar_per1000,sunab,never,2,-23.8158029910915,11.2150158467372
+F13-E,add_wind_per1000,cs,nevertreated,-10,-6.62195212494483,5.02977225201566
+F13-E,add_wind_per1000,cs,nevertreated,-9,-2.04933500229255,3.56297420041814
+F13-E,add_wind_per1000,cs,nevertreated,-8,1.68941329355129,5.62114049051788
+F13-E,add_wind_per1000,cs,nevertreated,-7,-0.507814341395876,3.31338276898588
+F13-E,add_wind_per1000,cs,nevertreated,-6,1.26465614147315,6.87007906520407
+F13-E,add_wind_per1000,cs,nevertreated,-5,-0.0718950034146761,5.81545470817506
+F13-E,add_wind_per1000,cs,nevertreated,-4,1.70767936523582,7.06696101310311
+F13-E,add_wind_per1000,cs,nevertreated,-3,2.03297335479646,5.72059778564301
+F13-E,add_wind_per1000,cs,nevertreated,-2,0.135358732105301,7.47733116087962
+F13-E,add_wind_per1000,cs,nevertreated,-1,0,
+F13-E,add_wind_per1000,cs,nevertreated,0,-2.59998779278989,2.82269786627844
+F13-E,add_wind_per1000,cs,nevertreated,1,-0.553515914968119,6.73167186871446
+F13-E,add_wind_per1000,cs,nevertreated,2,-7.33208395353272,7.08493141926569
+F13-E-SA,add_wind_per1000,sunab,never,-10,-6.62195212494465,5.026744453541
+F13-E-SA,add_wind_per1000,sunab,never,-9,-2.04933500229266,3.53369031474806
+F13-E-SA,add_wind_per1000,sunab,never,-8,1.68941329355123,4.72889017523193
+F13-E-SA,add_wind_per1000,sunab,never,-7,-0.507814341395949,2.90273345393615
+F13-E-SA,add_wind_per1000,sunab,never,-6,1.26465614147308,5.25697942429537
+F13-E-SA,add_wind_per1000,sunab,never,-5,-0.0718950034147463,4.84438749515563
+F13-E-SA,add_wind_per1000,sunab,never,-4,1.70767936523576,6.529894517744
+F13-E-SA,add_wind_per1000,sunab,never,-3,2.03297335479639,5.45255601033707
+F13-E-SA,add_wind_per1000,sunab,never,-2,0.135358732105257,5.19401226294207
+F13-E-SA,add_wind_per1000,sunab,never,0,-2.59998779278996,2.08484052409291
+F13-E-SA,add_wind_per1000,sunab,never,1,-0.553515914968397,5.80546038108403
+F13-E-SA,add_wind_per1000,sunab,never,2,-7.33208395353255,7.31166230150475
+F13-E,add_battery_per1000,cs,nevertreated,-10,-8.71422735534309,7.35068440637864
+F13-E,add_battery_per1000,cs,nevertreated,-9,-1.82849350746731,4.91498546032937
+F13-E,add_battery_per1000,cs,nevertreated,-8,-1.50443293909841,4.24323269659716
+F13-E,add_battery_per1000,cs,nevertreated,-7,-1.66921770507549,4.42736801067407
+F13-E,add_battery_per1000,cs,nevertreated,-6,-1.85455909196243,4.49366075085264
+F13-E,add_battery_per1000,cs,nevertreated,-5,-1.81965071131605,4.21310509619964
+F13-E,add_battery_per1000,cs,nevertreated,-4,-1.9446055742446,3.82004626980442
+F13-E,add_battery_per1000,cs,nevertreated,-3,-2.62420490230383,4.06753962816174
+F13-E,add_battery_per1000,cs,nevertreated,-2,-1.39119161627587,2.28651730481
+F13-E,add_battery_per1000,cs,nevertreated,-1,0,
+F13-E,add_battery_per1000,cs,nevertreated,0,9.78743181354277,4.83563716328572
+F13-E,add_battery_per1000,cs,nevertreated,1,7.29108249430652,6.52361961378061
+F13-E,add_battery_per1000,cs,nevertreated,2,16.835811292087,4.98959330383919
+F13-E-SA,add_battery_per1000,sunab,never,-10,-8.71422735534293,7.17756195899568
+F13-E-SA,add_battery_per1000,sunab,never,-9,-1.82849350746735,4.67393868366937
+F13-E-SA,add_battery_per1000,sunab,never,-8,-1.5044329390984,4.00392450255015
+F13-E-SA,add_battery_per1000,sunab,never,-7,-1.66921770507548,3.96913255662396
+F13-E-SA,add_battery_per1000,sunab,never,-6,-1.85455909196242,4.02182198350471
+F13-E-SA,add_battery_per1000,sunab,never,-5,-1.81965071131604,4.03530674101614
+F13-E-SA,add_battery_per1000,sunab,never,-4,-1.94460557424458,3.66960354109151
+F13-E-SA,add_battery_per1000,sunab,never,-3,-2.62420490230383,3.35217523362297
+F13-E-SA,add_battery_per1000,sunab,never,-2,-1.39119161627584,1.24826831850309
+F13-E-SA,add_battery_per1000,sunab,never,0,9.78743181354282,4.27261899088415
+F13-E-SA,add_battery_per1000,sunab,never,1,7.29108249430641,4.99292631820047
+F13-E-SA,add_battery_per1000,sunab,never,2,16.8358112920873,15.2338880749272
+F13-E,add_gas_per1000,cs,nevertreated,-10,-11.0613486166084,6.86245594041818
+F13-E,add_gas_per1000,cs,nevertreated,-9,-15.1625158183857,8.55404140580792
+F13-E,add_gas_per1000,cs,nevertreated,-8,-3.90309779752583,8.32013656467434
+F13-E,add_gas_per1000,cs,nevertreated,-7,-9.17759201672014,10.489699907156
+F13-E,add_gas_per1000,cs,nevertreated,-6,1.28535905865725,9.29691497698633
+F13-E,add_gas_per1000,cs,nevertreated,-5,-9.44568924465591,7.01213073125858
+F13-E,add_gas_per1000,cs,nevertreated,-4,-4.97592937304849,6.50711846154406
+F13-E,add_gas_per1000,cs,nevertreated,-3,-0.620313363802806,2.20010828843557
+F13-E,add_gas_per1000,cs,nevertreated,-2,-3.26393076202774,6.43275306566595
+F13-E,add_gas_per1000,cs,nevertreated,-1,0,
+F13-E,add_gas_per1000,cs,nevertreated,0,6.41683068317255,11.592973835883
+F13-E,add_gas_per1000,cs,nevertreated,1,12.9250808429999,16.8783473163412
+F13-E,add_gas_per1000,cs,nevertreated,2,1.80209689784816,1.66190432126658
+F13-E-SA,add_gas_per1000,sunab,never,-10,-11.0613486166083,6.49467323860737
+F13-E-SA,add_gas_per1000,sunab,never,-9,-15.1625158183855,7.63401189994152
+F13-E-SA,add_gas_per1000,sunab,never,-8,-3.90309779752569,8.38564540914905
+F13-E-SA,add_gas_per1000,sunab,never,-7,-9.17759201672004,9.33263409214501
+F13-E-SA,add_gas_per1000,sunab,never,-6,1.2853590586574,9.71735755377723
+F13-E-SA,add_gas_per1000,sunab,never,-5,-9.44568924465577,5.72598554670108
+F13-E-SA,add_gas_per1000,sunab,never,-4,-4.97592937304834,5.25112224809483
+F13-E-SA,add_gas_per1000,sunab,never,-3,-0.620313363802654,2.04744879572253
+F13-E-SA,add_gas_per1000,sunab,never,-2,-3.26393076202761,5.44635816439967
+F13-E-SA,add_gas_per1000,sunab,never,0,6.41683068317273,9.98113116084704
+F13-E-SA,add_gas_per1000,sunab,never,1,12.9250808430001,16.0345231256113
+F13-E-SA,add_gas_per1000,sunab,never,2,1.80209689784804,1.58765469413597
+F13-E,sh_wind,cs,nevertreated,-10,0.0113678169523654,0.0268829666240964
+F13-E,sh_wind,cs,nevertreated,-9,-0.00138921859523921,0.0274954683677196
+F13-E,sh_wind,cs,nevertreated,-8,-0.0188148660244855,0.0324819669252951
+F13-E,sh_wind,cs,nevertreated,-7,-0.015416304375824,0.0266056666281724
+F13-E,sh_wind,cs,nevertreated,-6,-0.0134257978465053,0.026844991438082
+F13-E,sh_wind,cs,nevertreated,-5,-0.0196805654730969,0.0272126473847553
+F13-E,sh_wind,cs,nevertreated,-4,-0.0141825252585775,0.0182896004687117
+F13-E,sh_wind,cs,nevertreated,-3,-0.00581359665607762,0.0065758892504222
+F13-E,sh_wind,cs,nevertreated,-2,-0.00484815949590747,0.00755629360668107
+F13-E,sh_wind,cs,nevertreated,-1,0,
+F13-E,sh_wind,cs,nevertreated,0,-0.00445514932732456,0.00311530975553237
+F13-E,sh_wind,cs,nevertreated,1,-0.00925995880709795,0.00382452179546358
+F13-E,sh_wind,cs,nevertreated,2,-0.0246540404063812,0.0161294714522835
+F13-E-SA,sh_wind,sunab,never,-10,0.0113678169523655,0.0267968002730992
+F13-E-SA,sh_wind,sunab,never,-9,-0.00138921859523895,0.0256420982539417
+F13-E-SA,sh_wind,sunab,never,-8,-0.0188148660244858,0.0277380595983123
+F13-E-SA,sh_wind,sunab,never,-7,-0.0154163043758243,0.0246943593588744
+F13-E-SA,sh_wind,sunab,never,-6,-0.0134257978465057,0.0250681857471886
+F13-E-SA,sh_wind,sunab,never,-5,-0.0196805654730973,0.0228799241077377
+F13-E-SA,sh_wind,sunab,never,-4,-0.0141825252585779,0.0147230572462322
+F13-E-SA,sh_wind,sunab,never,-3,-0.00581359665607786,0.00605247210257361
+F13-E-SA,sh_wind,sunab,never,-2,-0.00484815949590776,0.00506595202635037
+F13-E-SA,sh_wind,sunab,never,0,-0.00445514932732495,0.00297905574453486
+F13-E-SA,sh_wind,sunab,never,1,-0.00925995880709871,0.00347248237954693
+F13-E-SA,sh_wind,sunab,never,2,-0.0246540404063849,0.0165160524524102
+F13-E,sh_solar,cs,nevertreated,-10,-0.0217040241786002,0.0215077627223403
+F13-E,sh_solar,cs,nevertreated,-9,-0.003926790657513,0.0135533932006583
+F13-E,sh_solar,cs,nevertreated,-8,-0.010010222916806,0.0164489027031969
+F13-E,sh_solar,cs,nevertreated,-7,-0.00945419782992317,0.013731796764079
+F13-E,sh_solar,cs,nevertreated,-6,-0.00989582309918996,0.0112295172186322
+F13-E,sh_solar,cs,nevertreated,-5,-0.0104303661174822,0.00938086777920069
+F13-E,sh_solar,cs,nevertreated,-4,-0.0114375506433601,0.00821257598911585
+F13-E,sh_solar,cs,nevertreated,-3,-0.00920040284242883,0.00689348873568843
+F13-E,sh_solar,cs,nevertreated,-2,-0.0074586444355084,0.00452843282304444
+F13-E,sh_solar,cs,nevertreated,-1,0,
+F13-E,sh_solar,cs,nevertreated,0,0.00694850789614824,0.00390940702487897
+F13-E,sh_solar,cs,nevertreated,1,0.00391210856225356,0.0107485419013232
+F13-E,sh_solar,cs,nevertreated,2,0.029871014752695,0.0327158942870744
+F13-E-SA,sh_solar,sunab,never,-10,-0.0217040241785998,0.0206402431285795
+F13-E-SA,sh_solar,sunab,never,-9,-0.00392679065751294,0.012627762977822
+F13-E-SA,sh_solar,sunab,never,-8,-0.0100102229168061,0.0139668639368067
+F13-E-SA,sh_solar,sunab,never,-7,-0.00945419782992326,0.0123433614742361
+F13-E-SA,sh_solar,sunab,never,-6,-0.00989582309919006,0.01055027814237
+F13-E-SA,sh_solar,sunab,never,-5,-0.0104303661174823,0.00906809837181608
+F13-E-SA,sh_solar,sunab,never,-4,-0.0114375506433602,0.0079189450257
+F13-E-SA,sh_solar,sunab,never,-3,-0.00920040284242889,0.00578618046468406
+F13-E-SA,sh_solar,sunab,never,-2,-0.00745864443550842,0.00386216952547895
+F13-E-SA,sh_solar,sunab,never,0,0.00694850789614819,0.0033575427247194
+F13-E-SA,sh_solar,sunab,never,1,0.00391210856225308,0.00904883482583296
+F13-E-SA,sh_solar,sunab,never,2,0.0298710147526941,0.0320575958239798
+F13-E,sh_gas,cs,nevertreated,-10,-0.0463707730603084,0.0425107817925016
+F13-E,sh_gas,cs,nevertreated,-9,-0.0478982086425552,0.0359439874810077
+F13-E,sh_gas,cs,nevertreated,-8,-0.0313238073101592,0.0381103675358145
+F13-E,sh_gas,cs,nevertreated,-7,-0.0164228265056493,0.0339257380534067
+F13-E,sh_gas,cs,nevertreated,-6,-0.000531446452897251,0.0264829513419018
+F13-E,sh_gas,cs,nevertreated,-5,0.0191321145738698,0.0217937507632976
+F13-E,sh_gas,cs,nevertreated,-4,-0.0121210351705812,0.0208266227822405
+F13-E,sh_gas,cs,nevertreated,-3,-0.00376806408424011,0.0159704145271353
+F13-E,sh_gas,cs,nevertreated,-2,0.000303351722091632,0.0103798799432819
+F13-E,sh_gas,cs,nevertreated,-1,0,
+F13-E,sh_gas,cs,nevertreated,0,-0.00590777443468296,0.00792753653057325
+F13-E,sh_gas,cs,nevertreated,1,0.000382854860567343,0.0151466160638393
+F13-E,sh_gas,cs,nevertreated,2,-0.0371675695804018,0.0394829000424556
+F13-E-SA,sh_gas,sunab,never,-10,-0.0463707730603081,0.0447972229617764
+F13-E-SA,sh_gas,sunab,never,-9,-0.0478982086425542,0.0366951196099438
+F13-E-SA,sh_gas,sunab,never,-8,-0.031323807310158,0.0344557940195728
+F13-E-SA,sh_gas,sunab,never,-7,-0.0164228265056481,0.0311000425368131
+F13-E-SA,sh_gas,sunab,never,-6,-0.000531446452896068,0.0226228959448252
+F13-E-SA,sh_gas,sunab,never,-5,0.019132114573871,0.0202405205863382
+F13-E-SA,sh_gas,sunab,never,-4,-0.0121210351705801,0.0195469263687474
+F13-E-SA,sh_gas,sunab,never,-3,-0.00376806408423904,0.0155969595799414
+F13-E-SA,sh_gas,sunab,never,-2,0.000303351722092627,0.0100530190611941
+F13-E-SA,sh_gas,sunab,never,0,-0.00590777443468191,0.00550252059055582
+F13-E-SA,sh_gas,sunab,never,1,0.000382854860569129,0.0153428387602894
+F13-E-SA,sh_gas,sunab,never,2,-0.037167569580399,0.0384151581298261
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-10,-17.0561420702465,8.79691770825147
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-9,-7.17132359900447,7.65591087837929
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-8,-12.8148257991992,6.62663631625012
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-7,-11.03000825536,6.95082290739658
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-6,-16.1336676528929,6.00998292264901
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-5,-14.4189843561986,4.77058482425265
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-4,-11.2460896960802,5.70791542398441
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-3,-14.3533292616857,4.65152241182512
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-2,-8.68173728674378,5.39090942886751
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,-1,0,
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,0,-0.363107968657951,6.2156573529753
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,1,-2.83297438975783,11.8758198135889
+F13-E-notyet (display),add_solar_per1000,cs,notyettreated,2,-22.7428324976368,9.3217914469277
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-10,-5.06870248762048,4.52558509474628
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-9,-2.79295528549401,2.95813975095513
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-8,0.498290163170382,5.23073164602366
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-7,-0.729591520285974,2.45304002601899
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-6,2.19730177526468,7.00025567861678
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-5,-0.799757774624943,5.0805569736558
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-4,-0.877658253423516,6.90472318227024
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-3,1.08709924793274,5.4132381241328
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-2,1.09413710291587,7.19596020504429
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,-1,0,
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,0,-3.59231935019066,2.13914702244482
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,1,-3.85383316258509,6.58320259827527
+F13-E-notyet (display),add_wind_per1000,cs,notyettreated,2,-9.80204726215634,7.21422750365864
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-10,-8.51242085563596,6.72501485101523
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-9,-2.33187181783487,4.59494162217718
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-8,-2.10102676818561,3.79483258147742
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-7,-2.25764578362595,3.52286897588185
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-6,-2.36657439050964,3.775930281481
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-5,-2.30878381039245,3.78978750920791
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-4,-2.21467405267011,3.62020054389713
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-3,-2.57591104230328,3.51621807672579
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-2,-0.767785816741099,1.84900008637654
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,-1,0,
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,0,8.04871621502259,4.61417956455092
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,1,4.03217956324735,6.74225227832924
+F13-E-notyet (display),add_battery_per1000,cs,notyettreated,2,13.9262879635872,6.74308297464198
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-10,-6.94684675693948,4.27800415921516
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-9,-11.2277304005111,7.67494305713633
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-8,-1.1421919261629,8.56024849357004
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-7,-5.49084947865207,7.21410231842751
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-6,4.01717222594576,8.11977675301535
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-5,-10.0149902908489,6.74655780085442
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-4,-5.3856812198378,6.75515353876339
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-3,-0.887926484430534,1.59505602676735
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-2,-3.61316634900306,5.94835567877459
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,-1,0,
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,0,5.26492418322635,11.0583021019164
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,1,11.7067130992371,16.3128441186082
+F13-E-notyet (display),add_gas_per1000,cs,notyettreated,2,0.167901993761784,3.85829774993025
+F13-E-notyet (display),sh_wind,cs,notyettreated,-10,0.0228225993469632,0.0248046434601302
+F13-E-notyet (display),sh_wind,cs,notyettreated,-9,0.00855860975691759,0.026158778555296
+F13-E-notyet (display),sh_wind,cs,notyettreated,-8,-0.0110621222281936,0.0297496167766544
+F13-E-notyet (display),sh_wind,cs,notyettreated,-7,-0.0090005864537546,0.0254914400621195
+F13-E-notyet (display),sh_wind,cs,notyettreated,-6,-0.00791386946387275,0.0261668496440258
+F13-E-notyet (display),sh_wind,cs,notyettreated,-5,-0.0140497078773582,0.0280445517822949
+F13-E-notyet (display),sh_wind,cs,notyettreated,-4,-0.00970780071275566,0.0193675058135956
+F13-E-notyet (display),sh_wind,cs,notyettreated,-3,-0.00389608377109108,0.00508359098227762
+F13-E-notyet (display),sh_wind,cs,notyettreated,-2,-0.00470285100416164,0.00732090727148655
+F13-E-notyet (display),sh_wind,cs,notyettreated,-1,0,
+F13-E-notyet (display),sh_wind,cs,notyettreated,0,-0.00439065906419739,0.00302077042410453
+F13-E-notyet (display),sh_wind,cs,notyettreated,1,-0.00860014498370299,0.00299670910027489
+F13-E-notyet (display),sh_wind,cs,notyettreated,2,-0.0245095144760715,0.00879279186079689
+F13-E-notyet (display),sh_solar,cs,notyettreated,-10,-0.0295721171876807,0.021519886639193
+F13-E-notyet (display),sh_solar,cs,notyettreated,-9,-0.00981297495467626,0.0112315872451697
+F13-E-notyet (display),sh_solar,cs,notyettreated,-8,-0.0158407630669211,0.0146526251280795
+F13-E-notyet (display),sh_solar,cs,notyettreated,-7,-0.0154517298024083,0.0116358319885521
+F13-E-notyet (display),sh_solar,cs,notyettreated,-6,-0.0150087815460452,0.0100463254002692
+F13-E-notyet (display),sh_solar,cs,notyettreated,-5,-0.0140071067793383,0.00862435083399267
+F13-E-notyet (display),sh_solar,cs,notyettreated,-4,-0.013774902641591,0.00774218629893632
+F13-E-notyet (display),sh_solar,cs,notyettreated,-3,-0.0101872828149106,0.0064796716626474
+F13-E-notyet (display),sh_solar,cs,notyettreated,-2,-0.00788075656408133,0.00465763298928751
+F13-E-notyet (display),sh_solar,cs,notyettreated,-1,0,
+F13-E-notyet (display),sh_solar,cs,notyettreated,0,0.00645358008828291,0.00375248171457499
+F13-E-notyet (display),sh_solar,cs,notyettreated,1,0.00384813254832658,0.00902789456119995
+F13-E-notyet (display),sh_solar,cs,notyettreated,2,0.0301295639803793,0.0309312658884839
+F13-E-notyet (display),sh_gas,cs,notyettreated,-10,-0.0255916395543669,0.0405933860558733
+F13-E-notyet (display),sh_gas,cs,notyettreated,-9,-0.0288971183491535,0.03440100928691
+F13-E-notyet (display),sh_gas,cs,notyettreated,-8,-0.0137905244902957,0.0352375048946361
+F13-E-notyet (display),sh_gas,cs,notyettreated,-7,-4.71917493584297e-06,0.0306674981647897
+F13-E-notyet (display),sh_gas,cs,notyettreated,-6,0.0133359905569348,0.0230957127547137
+F13-E-notyet (display),sh_gas,cs,notyettreated,-5,0.0290414626814602,0.0196926056511587
+F13-E-notyet (display),sh_gas,cs,notyettreated,-4,-0.00209632964364284,0.0183378755696115
+F13-E-notyet (display),sh_gas,cs,notyettreated,-3,0.00806732138417992,0.0151948612782271
+F13-E-notyet (display),sh_gas,cs,notyettreated,-2,0.00614377462554601,0.0101064457116162
+F13-E-notyet (display),sh_gas,cs,notyettreated,-1,0,
+F13-E-notyet (display),sh_gas,cs,notyettreated,0,-0.00485786156268566,0.0071717219662072
+F13-E-notyet (display),sh_gas,cs,notyettreated,1,0.000896301106267814,0.0166480276997348
+F13-E-notyet (display),sh_gas,cs,notyettreated,2,-0.0429300943795709,0.0192555106512139

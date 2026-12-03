@@ -1,0 +1,6 @@
+# Prompt 13 explorer exports (2026-12-02)
+Built by `code/python/13_report.py` from the files in `results/2026-12-02/final_tests/`. Every row is post hoc (13).
+- `final_tests_scorecard.csv`: one row per registered test (role = main) in every family, plus the F13-G Chow rows. `finding` = q < 0.10 and lead rule pass. Columns: family, test, ai, outcome, estimator, estimate, ci_lo, ci_hi, p, q, lead, lead_p, lead_rule_pass, N, states, mde, mde_over_lambda, finding, status, method.
+- `capacity_and_queue_by_state.csv`: MW added by fuel (EIA-860M Operating + Retired sheets), cumulative battery MW, MW per 1,000 MW of 2015 capacity, and EIA-860M planned-generator flows by fuel (new planned, new cancellations, December planned stock; 2018 flows are Feb-Dec). **Interconnection-queue columns are absent: LBNL Queued Up was not obtained** (receipt `data/receipts/lbnl_queued_up.md`).
+- `market_event_study.csv`: abnormal returns (%) for 21 series (19 sectors, Clean Edge, PHLX Semiconductor) x 4 events x 3 windows, market model on Nasdaq US Benchmark. Index data are not redistributed; only derived returns.
+- `ddd_by_fuel.csv`: F13-D theta (kind = theta; PPML main and OLS per-1,000 beside) and event-study coefficients by year (kind = event_study; reference 2022).

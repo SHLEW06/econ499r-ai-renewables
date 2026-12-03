@@ -1,0 +1,67 @@
+EPRI listed states: 44 | 75th pct: 5.435 | treated (>= 5.435): AZ IA IL ND NE NV OR UT VA WA WY 
+Cross-validating ...
+
+Criterion: Mean Squared Prediction Error
+
+fit error: .build_cv_mask_rolling: no eligible units have enough observations (need >= min.T0 + cv.nobs = 8).
+Cross-validating ...
+
+Criterion: Mean Squared Prediction Error
+
+fit error: .build_cv_mask_rolling: no eligible units have enough observations (need >= min.T0 + cv.nobs = 8).
+Cross-validating ...
+
+Criterion: Mean Squared Prediction Error
+
+fit error: .build_cv_mask_rolling: no eligible units have enough observations (need >= min.T0 + cv.nobs = 8).
+Cross-validating ...
+
+Criterion: Mean Squared Prediction Error
+
+Interactive fixed effects model...
+
+r = 1; sigma2 = 0.00021; IC = -6.96477; PC = 0.00058; MSPE = 0.00127
+*
+r = 2; sigma2 = 0.00016; IC = -6.58459; PC = 0.00073; MSPE = 0.00336
+r = 3; sigma2 = 0.00011; IC = -6.31702; PC = 0.00070; MSPE = 0.00224
+
+ r* = 1
+Cross-validating ...
+
+Criterion: Mean Squared Prediction Error
+
+Interactive fixed effects model...
+
+r = 1; sigma2 = 0.00021; IC = -6.97706; PC = 0.00057; MSPE = 0.00135
+*
+r = 2; sigma2 = 0.00014; IC = -6.68201; PC = 0.00066; MSPE = 0.00389
+r = 3; sigma2 = 0.00010; IC = -6.35855; PC = 0.00067; MSPE = 0.00240
+
+ r* = 1
+Cross-validating ...
+
+Criterion: Mean Squared Prediction Error
+
+Interactive fixed effects model...
+
+r = 1; sigma2 = 0.00046; IC = -6.19744; PC = 0.00125; MSPE = 0.00539
+*
+r = 2; sigma2 = 0.00031; IC = -5.89483; PC = 0.00145; MSPE = 0.00690
+r = 3; sigma2 = 0.00021; IC = -5.65096; PC = 0.00135; MSPE = 0.00600
+
+ r* = 1
+    family         test          role      est     p     N n_states status
+    <char>       <char>        <char>    <num> <num> <int>    <int> <char>
+ 1:  F13-F   F1-fect_P1          main       NA    NA    NA       NA FAILED
+ 2:  F13-F   F1-fect_P2          main       NA    NA    NA       NA FAILED
+ 3:  F13-F   F1-fect_P3          main       NA    NA    NA       NA FAILED
+ 4:  F13-F F1-fect_H_ec          main -0.00597 0.818   484       44     ok
+ 5:  F13-F F1-fect_H_ec  leadrule-lag -0.00597 0.818   484       44     ok
+ 6:  F13-F F1-fect_H_ec leadrule-lead  0.01140 0.477   484       44     ok
+ 7:  F13-F F1-fect_H_ee          main -0.00138 0.945   484       44     ok
+ 8:  F13-F F1-fect_H_ee  leadrule-lag -0.00138 0.945   484       44     ok
+ 9:  F13-F F1-fect_H_ee leadrule-lead -0.01490 0.368   484       44     ok
+10:  F13-F F1-fect_H_rs          main -0.00461 0.751   484       44     ok
+11:  F13-F F1-fect_H_rs  leadrule-lag -0.00461 0.751   484       44     ok
+12:  F13-F F1-fect_H_rs leadrule-lead  0.04090 0.445   484       44     ok
+done 13c part F1 

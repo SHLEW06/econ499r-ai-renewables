@@ -1,0 +1,122 @@
+Key: <semi, form>
+                  semi        form         err
+                <char>      <char>       <num>
+1: NASDAQNQUSB10102010      excess 0.074777348
+2: NASDAQNQUSB10102010 with_market 0.003363842
+3:           NASDAQSOX      excess 0.103534110
+4:           NASDAQSOX with_market 0.041213528
+audit reproduction: 141 of 166 match; loading spec: NASDAQNQUSB10102010 with_market 
+         event                          label    car     t     q
+        <char>                         <char>  <num> <num> <num>
+ 1: 2022-11-30 Software and Computer Services   1.43  1.90 0.623
+ 2: 2022-11-30                     Technology   1.19  1.89 0.623
+ 3: 2022-11-30          Machinery: Industrial  -0.88 -1.29 0.758
+ 4: 2022-11-30       Conventional Electricity   1.00  0.95 0.758
+ 5: 2023-05-25                 Semiconductors  10.00  8.10 0.000
+ 6: 2023-05-25             PHLX Semiconductor   5.52  4.55 0.000
+ 7: 2023-05-25                     Technology   2.73  4.04 0.001
+ 8: 2023-05-25              Computer Services  -2.62 -3.67 0.002
+ 9: 2024-09-20       Conventional Electricity   2.94  2.80 0.066
+10: 2024-09-20                    Electricity   2.91  2.76 0.066
+11: 2024-09-20                      Utilities   2.05  2.20 0.202
+12: 2024-09-20              Computer Services   0.77  1.11 0.993
+13: 2025-01-27                 Semiconductors -12.36 -6.88 0.000
+14: 2025-01-27                      Pipelines  -5.94 -5.97 0.000
+15: 2025-01-27             PHLX Semiconductor  -6.30 -4.64 0.000
+16: 2025-01-27                     Technology  -2.76 -4.31 0.000
+                             family                               label    pre
+                             <char>                              <char>  <num>
+ 1:                      F13-G-chow             Clean Edge Green Energy  0.542
+ 2: F13-G-chow-withmarket (display)             Clean Edge Green Energy  0.461
+ 3:                      F13-G-chow                          Technology  0.372
+ 4: F13-G-chow-withmarket (display)                          Technology  0.343
+ 5:                      F13-G-chow      Software and Computer Services  0.239
+ 6: F13-G-chow-withmarket (display)      Software and Computer Services  0.206
+ 7:                      F13-G-chow                   Computer Services  0.104
+ 8: F13-G-chow-withmarket (display)                   Computer Services  0.097
+ 9:                      F13-G-chow                Infrastructure REITs -0.228
+10: F13-G-chow-withmarket (display)                Infrastructure REITs -0.136
+11:                      F13-G-chow Electronic and Electrical Equipment  0.070
+12: F13-G-chow-withmarket (display) Electronic and Electrical Equipment  0.045
+13:                      F13-G-chow               Electrical Components  0.072
+14: F13-G-chow-withmarket (display)               Electrical Components -0.009
+15:                      F13-G-chow               Machinery: Industrial -0.038
+16: F13-G-chow-withmarket (display)               Machinery: Industrial -0.093
+17:                      F13-G-chow                              Energy -0.168
+18: F13-G-chow-withmarket (display)                              Energy -0.274
+19:                      F13-G-chow                   Oil, Gas and Coal -0.201
+20: F13-G-chow-withmarket (display)                   Oil, Gas and Coal -0.302
+21:                      F13-G-chow          Oil Equipment and Services -0.122
+22: F13-G-chow-withmarket (display)          Oil Equipment and Services -0.323
+23:                      F13-G-chow                           Pipelines -0.245
+24: F13-G-chow-withmarket (display)                           Pipelines -0.312
+25:                      F13-G-chow                                Coal -0.069
+26: F13-G-chow-withmarket (display)                                Coal -0.128
+27:                      F13-G-chow                           Utilities -0.417
+28: F13-G-chow-withmarket (display)                           Utilities -0.324
+29:                      F13-G-chow                         Electricity -0.405
+30: F13-G-chow-withmarket (display)                         Electricity -0.312
+31:                      F13-G-chow             Alternative Electricity  0.269
+32: F13-G-chow-withmarket (display)             Alternative Electricity  0.229
+33:                      F13-G-chow            Conventional Electricity -0.417
+34: F13-G-chow-withmarket (display)            Conventional Electricity -0.323
+35:                      F13-G-chow      Gas, Water and Multi-utilities -0.453
+36: F13-G-chow-withmarket (display)      Gas, Water and Multi-utilities -0.358
+37:                      F13-G-chow                    Gas Distribution -0.446
+38: F13-G-chow-withmarket (display)                    Gas Distribution -0.380
+39:                      F13-G-chow                  PHLX Semiconductor  0.937
+40: F13-G-chow-withmarket (display)                  PHLX Semiconductor  0.933
+                             family                               label    pre
+                             <char>                              <char>  <num>
+      post      p      q
+     <num>  <num>  <num>
+ 1:  0.288 0.0002 0.0005
+ 2:  0.129 0.0000 0.0000
+ 3:  0.325 0.0136 0.0247
+ 4:  0.293 0.0242 0.0304
+ 5:  0.047 0.0000 0.0000
+ 6:  0.001 0.0000 0.0000
+ 7:  0.001 0.0018 0.0036
+ 8: -0.045 0.0000 0.0001
+ 9: -0.440 0.0004 0.0011
+10: -0.339 0.0010 0.0018
+11:  0.045 0.4019 0.4728
+12: -0.002 0.1584 0.1667
+13:  0.273 0.0001 0.0004
+14:  0.184 0.0016 0.0027
+15: -0.096 0.0335 0.0516
+16: -0.134 0.2521 0.2521
+17: -0.226 0.3092 0.3865
+18: -0.138 0.0410 0.0482
+19: -0.238 0.5381 0.5979
+20: -0.144 0.0243 0.0304
+21: -0.079 0.5774 0.6078
+22: -0.107 0.0196 0.0280
+23: -0.176 0.2363 0.3151
+24: -0.079 0.0004 0.0008
+25: -0.030 0.6293 0.6293
+26:  0.031 0.0895 0.0994
+27: -0.288 0.0004 0.0011
+28: -0.169 0.0001 0.0002
+29: -0.243 0.0000 0.0001
+30: -0.137 0.0000 0.0001
+31: -0.120 0.0000 0.0000
+32: -0.195 0.0000 0.0000
+33: -0.245 0.0000 0.0001
+34: -0.136 0.0000 0.0001
+35: -0.390 0.0808 0.1155
+36: -0.250 0.0060 0.0092
+37: -0.350 0.0233 0.0388
+38: -0.235 0.0002 0.0004
+39:  0.804 0.0013 0.0030
+40:  0.732 0.0000 0.0000
+      post      p      q
+     <num>  <num>  <num>
+Warning message:
+Expecting numeric in A28489 / R28489C1: got 'NOTES:
+Capacity from facilities with a total generator nameplate capacity less than 1 MW are excluded from this report.  This exclusion may represent a significant portion of capacity for some technologies such as solar photovoltaic generation.
+Links to Google Map and Bing Map were set up to connect to these sites at the time of publication of this inventory.  The links may may not properly function if these sites update their protocl for accessing maps.
+
+Sources: U.S. Energy Information Administration, Form EIA-860, 'Annual Electric Generator Report' and Form EIA-860M, 'Monthly Update to the Annual Electric Generator Report.'
+' 
+done 13b part G 

@@ -1,0 +1,108 @@
+Key: <family, test, ai>
+                           family        test       ai       est     p     q
+                           <char>      <char>   <char>     <num> <num> <num>
+ 1:                         F13-B         co2       A1  0.102000 0.002 0.024
+ 2:                         F13-B  coal-share       A1  0.014700 0.137 0.491
+ 3:                         F13-B comsales-pc       A1  0.012300 0.589 0.720
+ 4:                         F13-B   gas-share       A1  0.005470 0.734 0.807
+ 5:                         F13-B      gasgen       A1  0.021400 0.561 0.720
+ 6:                         F13-B  netimports       A1 -0.035900 0.287 0.632
+ 7:                         F13-B   price-com       A1 -0.056200 0.832 0.832
+ 8:                         F13-B   price-ind       A1 -0.260000 0.179 0.491
+ 9:                         F13-B   price-res       A1 -0.186000 0.563 0.720
+10:                         F13-B      totgen       A1  0.047700 0.025 0.140
+11:                         F13-B totsales-pc       A1  0.008090 0.494 0.720
+12:                     F13-B-A2b         co2      A2b  0.117000 0.038 0.105
+13:                     F13-B-A2b  coal-share      A2b  0.009830 0.650 0.795
+14:                     F13-B-A2b comsales-pc      A2b -0.041300 0.265 0.416
+15:                     F13-B-A2b   gas-share      A2b  0.016400 0.403 0.555
+16:                     F13-B-A2b      gasgen      A2b  0.014400 0.848 0.848
+17:                     F13-B-A2b  netimports      A2b -0.104000 0.116 0.212
+18:                     F13-B-A2b   price-com      A2b  1.010000 0.004 0.024
+19:                     F13-B-A2b   price-ind      A2b  0.533000 0.065 0.142
+20:                     F13-B-A2b   price-res      A2b  1.040000 0.004 0.024
+21:                     F13-B-A2b      totgen      A2b  0.111000 0.023 0.083
+22:                     F13-B-A2b totsales-pc      A2b  0.007930 0.732 0.805
+23:                      F13-B-A5         co2       A5 -0.001200 0.788 0.788
+24:                      F13-B-A5  coal-share       A5  0.000878 0.486 0.608
+25:                      F13-B-A5 comsales-pc       A5  0.012800 0.003 0.016
+26:                      F13-B-A5   gas-share       A5 -0.001190 0.364 0.608
+27:                      F13-B-A5      gasgen       A5 -0.000991 0.738 0.788
+28:                      F13-B-A5  netimports       A5  0.010100 0.062 0.169
+29:                      F13-B-A5   price-com       A5 -0.074800 0.001 0.006
+30:                      F13-B-A5   price-ind       A5  0.009690 0.498 0.608
+31:                      F13-B-A5   price-res       A5 -0.018400 0.422 0.608
+32:                      F13-B-A5      totgen       A5 -0.002310 0.410 0.608
+33:                      F13-B-A5 totsales-pc       A5  0.004720 0.012 0.043
+34:                      F13-B-A7         co2       A7  0.019800 0.419 0.512
+35:                      F13-B-A7  coal-share       A7  0.014500 0.181 0.317
+36:                      F13-B-A7 comsales-pc       A7  0.142000 0.000 0.000
+37:                      F13-B-A7   gas-share       A7 -0.014100 0.202 0.317
+38:                      F13-B-A7      gasgen       A7 -0.090300 0.042 0.093
+39:                      F13-B-A7  netimports       A7  0.112000 0.000 0.000
+40:                      F13-B-A7   price-com       A7 -0.788000 0.000 0.000
+41:                      F13-B-A7   price-ind       A7  0.000589 0.997 0.997
+42:                      F13-B-A7   price-res       A7 -0.179000 0.352 0.484
+43:                      F13-B-A7      totgen       A7 -0.003430 0.819 0.901
+44:                      F13-B-A7 totsales-pc       A7  0.064000 0.000 0.000
+45:               F13-B-relevance      pooled jobs1000 -0.003720 0.764 0.764
+46:               F13-B-relevance    slope-GA jobs1000  0.016900 0.005 0.006
+47:               F13-B-relevance    slope-TX jobs1000  0.078000 0.005 0.006
+48:               F13-B-relevance    slope-VA jobs1000  0.233000 0.000 0.000
+49: F13-B-relevance-A2b (display)      pooled      A2b -0.073700 0.086    NA
+                           family        test       ai       est     p     q
+                           <char>      <char>   <char>     <num> <num> <num>
+        N    ns      lead lead_p   pass finding status
+    <int> <int>     <num>  <num> <lgcl>  <lgcl> <char>
+ 1:   288    48  0.092100  0.014  FALSE   FALSE     ok
+ 2:   288    48  0.018900  0.098  FALSE   FALSE     ok
+ 3:   288    48  0.026600  0.232  FALSE   FALSE     ok
+ 4:   288    48 -0.007280  0.695  FALSE   FALSE     ok
+ 5:   288    48 -0.088200  0.140  FALSE   FALSE     ok
+ 6:   288    48 -0.005870  0.855   TRUE   FALSE     ok
+ 7:   288    48  0.025100  0.922   TRUE   FALSE     ok
+ 8:   288    48 -0.095700  0.551   TRUE   FALSE     ok
+ 9:   288    48  0.046600  0.882   TRUE   FALSE     ok
+10:   288    48  0.026300  0.268  FALSE   FALSE     ok
+11:   288    48  0.014300  0.169  FALSE   FALSE     ok
+12:   336    48  0.031300  0.717   TRUE   FALSE     ok
+13:   336    48 -0.011800  0.679  FALSE   FALSE     ok
+14:   336    48 -0.068200  0.158  FALSE   FALSE     ok
+15:   336    48  0.034800  0.079  FALSE   FALSE     ok
+16:   336    48  0.049700  0.452  FALSE   FALSE     ok
+17:   336    48 -0.112000  0.160  FALSE   FALSE     ok
+18:   336    48  0.958000  0.014  FALSE   FALSE     ok
+19:   336    48  0.536000  0.137  FALSE   FALSE     ok
+20:   336    48  0.689000  0.106  FALSE   FALSE     ok
+21:   336    48  0.039700  0.524   TRUE    TRUE     ok
+22:   336    48 -0.028600  0.386  FALSE   FALSE     ok
+23:   331    48 -0.005720  0.090  FALSE   FALSE     ok
+24:   331    48  0.000431  0.727   TRUE   FALSE     ok
+25:   331    48  0.012400  0.000  FALSE   FALSE     ok
+26:   331    48 -0.002630  0.051  FALSE   FALSE     ok
+27:   331    48 -0.008380  0.012  FALSE   FALSE     ok
+28:   331    48  0.009760  0.007  FALSE   FALSE     ok
+29:   331    48 -0.090000  0.003  FALSE   FALSE     ok
+30:   331    48 -0.013000  0.549  FALSE   FALSE     ok
+31:   331    48 -0.106000  0.002  FALSE   FALSE     ok
+32:   331    48 -0.002610  0.247  FALSE   FALSE     ok
+33:   331    48  0.005110  0.001  FALSE   FALSE     ok
+34:   336    48 -0.001480  0.943   TRUE   FALSE     ok
+35:   336    48  0.001290  0.863   TRUE   FALSE     ok
+36:   336    48  0.117000  0.000  FALSE   FALSE     ok
+37:   336    48 -0.008200  0.316   TRUE   FALSE     ok
+38:   336    48 -0.035700  0.331   TRUE    TRUE     ok
+39:   336    48  0.067400  0.000  FALSE   FALSE     ok
+40:   336    48 -0.723000  0.000  FALSE   FALSE     ok
+41:   336    48 -0.213000  0.093  FALSE   FALSE     ok
+42:   336    48 -0.489000  0.021  FALSE   FALSE     ok
+43:   336    48 -0.000384  0.970   TRUE   FALSE     ok
+44:   336    48  0.049900  0.000  FALSE   FALSE     ok
+45:   550    50 -0.002080  0.860  FALSE   FALSE     ok
+46:   550    50  0.008450  0.023  FALSE   FALSE     ok
+47:   550    50  0.099700  0.000  FALSE   FALSE     ok
+48:   550    50  0.196000  0.000  FALSE   FALSE     ok
+49:   357    51 -0.128000  0.047  FALSE   FALSE     ok
+        N    ns      lead lead_p   pass finding status
+    <int> <int>     <num>  <num> <lgcl>  <lgcl> <char>
+done 13b part B 

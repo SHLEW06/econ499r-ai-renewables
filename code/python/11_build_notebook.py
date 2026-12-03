@@ -106,10 +106,22 @@ display(Image(F + 'g5_p1_ladder.png'))"""))
 **What we ran:** P1 and P2 coefficients x Georgia's change in A7(t-1), 2017-2023, against Georgia's actual change in ln wind + solar generation and ln ET, 2018-2024. Profile of A1, A3, A5 and A7: level and rank."""))
     c.append(code("""display(pd.read_csv(T + 'h_georgia_implied_vs_actual.csv').round(4))
 display(pd.read_csv(T + 'h_georgia_profile.csv').round(3))"""))
-    c.append(md("""**Reading:** Georgia's power index barely moved (+0.04 index units), so the implied change is about zero for both outcomes: at most 0.01 log points for wind + solar against an actual +1.53 (Georgia's utility solar build-out), and at most 0.003 against an actual +0.09 for ET. Georgia ranks 9th in postings (2025), 7th in commercial sales and 14th of 44 in EPRI's 2023 data-center share. It is a large-load state whose renewables growth these models don't attribute to AI. Not a forecast."""))
+    c.append(md("""**Reading:** Georgia's power index barely moved (+0.04 index units), so the implied change is about zero for both outcomes: at most 0.01 log points for wind + solar against an actual +1.53 (Georgia's utility solar build-out), and at most 0.003 against an actual +0.09 for ET. Georgia ranks 9th in postings (2025), 7th in commercial sales and 14th of 44 in EPRI's 2023 data-center share. It is a large-load state; these models cannot attribute its renewables growth to AI in either direction. Not a forecast."""))
     c.append(md("""## 8. Is there a real link?
 
 READING_FINAL"""))
+    c.append(md("""## 9. Wording after the December 2026 audit (prompt 13)
+
+These statements replace any stronger wording above; numbers are in `results/2026-12-02/final_tests/13_summary.md`.
+- We **cannot detect a state-level association through 2024**; this replaces "no robust association".
+- Where a Fang-sized effect is "ruled out", it is ruled out for a named outcome (renewable energy use, wind + solar generation, or gas generation), never for "renewables" in general.
+- **Candidates, not ranked:** timing (the build-out is mostly 2023 onward; data end in 2024), measurement (no AI measure both tracks data-center power and varies over time), and a national effect absorbed by the year effects.
+- **Limitations added:** the NAICS 2022 break in data-center jobs (U.S. 518210 jobs jump in 2022), and the gas-price sample loss (EIA withholds the power-plant gas price for many states; the prompt-11 all-controls sample has 33 areas).
+- **Descriptive pattern:** data-center growth goes to states whose renewable share is falling (next year's jobs are associated with this year's share; `results/2026-11-04/robustness/`).
+- **Simultaneity (Wooldridge ch. 16):** siting responds to cheap, available power, and renewable supply responds to load. Identifying the system needs one variable that shifts siting but not renewables and one that does the reverse; none is in hand. This is a candidate reading of why leads match lags, not a proven one.
+- **Trends (Wooldridge 10.5, 18.3):** when AI and renewables both trend upward, a model without year effects can show a positive slope with no link between them. This sits beside the SEDS accounting change as a second reason Fang's +0.0531 does not hold, not as a replacement.
+- **Weak tests:** each null is reported with its MDE divided by the F13-H attenuation factor (postings keep 13% of their within-state variation after year effects and controls; 10% noise gives λ = 0.25), so a null reads "a test this weak could miss an effect of size X".
+- **Georgia:** these models cannot attribute Georgia's renewables growth to AI in either direction."""))
     return c
 
 

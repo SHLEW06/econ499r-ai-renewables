@@ -1,0 +1,21 @@
+    family         test          role      est     p     N n_states status
+    <char>       <char>        <char>    <num> <num> <int>    <int> <char>
+ 1:  F13-F   F3-ccep_P1          main -0.22000 0.077   306       51     ok
+ 2:  F13-F   F3-ccep_P1  leadrule-lag -0.22000 0.077   306       51     ok
+ 3:  F13-F   F3-ccep_P1 leadrule-lead  0.04730 0.685   306       51     ok
+ 4:  F13-F   F3-ccep_P2          main -0.04620 0.080   306       51     ok
+ 5:  F13-F   F3-ccep_P2  leadrule-lag -0.04620 0.080   306       51     ok
+ 6:  F13-F   F3-ccep_P2 leadrule-lead -0.01690 0.390   306       51     ok
+ 7:  F13-F   F3-ccep_P3          main  0.05600 0.444   300       50     ok
+ 8:  F13-F   F3-ccep_P3  leadrule-lag  0.05600 0.444   300       50     ok
+ 9:  F13-F   F3-ccep_P3 leadrule-lead  0.06700 0.406   300       50     ok
+10:  F13-F F3-ccep_H_ec          main -0.00270 0.734   550       50     ok
+11:  F13-F F3-ccep_H_ec  leadrule-lag -0.00355 0.461   496       50     ok
+12:  F13-F F3-ccep_H_ec leadrule-lead -0.00422 0.566   496       50     ok
+13:  F13-F F3-ccep_H_ee          main  0.00313 0.659   550       50     ok
+14:  F13-F F3-ccep_H_ee  leadrule-lag  0.00643 0.296   496       50     ok
+15:  F13-F F3-ccep_H_ee leadrule-lead  0.01550 0.021   496       50     ok
+16:  F13-F F3-ccep_H_rs          main  0.00152 0.788   550       50     ok
+17:  F13-F F3-ccep_H_rs  leadrule-lag  0.00388 0.679   496       50     ok
+18:  F13-F F3-ccep_H_rs leadrule-lead -0.00599 0.271   496       50     ok
+done 13c part F3 

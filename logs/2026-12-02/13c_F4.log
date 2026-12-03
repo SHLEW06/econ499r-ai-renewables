@@ -1,0 +1,69 @@
+                          family                         test          role
+                          <char>                       <char>        <char>
+ 1:                        F13-F                F4-negctrl_P1          main
+ 2: F13-F-negctrl-diff (display)    F4-negctrl_P1_minus_lnPet       display
+ 3: F13-F-negctrl-diff (display)   F4-negctrl_P1_minus_lnDist       display
+ 4:                        F13-F                F4-negctrl_P1  leadrule-lag
+ 5:                        F13-F                F4-negctrl_P1 leadrule-lead
+ 6:                        F13-F                F4-negctrl_P2          main
+ 7: F13-F-negctrl-diff (display)    F4-negctrl_P2_minus_lnPet       display
+ 8: F13-F-negctrl-diff (display)   F4-negctrl_P2_minus_lnDist       display
+ 9:                        F13-F                F4-negctrl_P2  leadrule-lag
+10:                        F13-F                F4-negctrl_P2 leadrule-lead
+11:                        F13-F                F4-negctrl_P3          main
+12: F13-F-negctrl-diff (display)    F4-negctrl_P3_minus_lnPet       display
+13: F13-F-negctrl-diff (display)   F4-negctrl_P3_minus_lnDist       display
+14:                        F13-F                F4-negctrl_P3  leadrule-lag
+15:                        F13-F                F4-negctrl_P3 leadrule-lead
+16:                        F13-F              F4-negctrl_H_ec          main
+17: F13-F-negctrl-diff (display)  F4-negctrl_H_ec_minus_lnPet       display
+18: F13-F-negctrl-diff (display) F4-negctrl_H_ec_minus_lnDist       display
+19:                        F13-F              F4-negctrl_H_ec  leadrule-lag
+20:                        F13-F              F4-negctrl_H_ec leadrule-lead
+21:                        F13-F              F4-negctrl_H_ee          main
+22: F13-F-negctrl-diff (display)  F4-negctrl_H_ee_minus_lnPet       display
+23: F13-F-negctrl-diff (display) F4-negctrl_H_ee_minus_lnDist       display
+24:                        F13-F              F4-negctrl_H_ee  leadrule-lag
+25:                        F13-F              F4-negctrl_H_ee leadrule-lead
+26:                        F13-F              F4-negctrl_H_rs          main
+27: F13-F-negctrl-diff (display)  F4-negctrl_H_rs_minus_lnPet       display
+28: F13-F-negctrl-diff (display) F4-negctrl_H_rs_minus_lnDist       display
+29:                        F13-F              F4-negctrl_H_rs  leadrule-lag
+30:                        F13-F              F4-negctrl_H_rs leadrule-lead
+                          family                         test          role
+                          <char>                       <char>        <char>
+         est     p     N n_states status
+       <num> <num> <int>    <int> <char>
+ 1:  0.23500 0.130   193       38     ok
+ 2: -0.71300 0.295   193       42     ok
+ 3:  0.23900 0.285   193       42     ok
+ 4:  0.23500 0.130   193       38     ok
+ 5:  0.25200 0.112   193       38     ok
+ 6: -0.06790 0.079   193       38     ok
+ 7: -0.30000 0.062   193       42     ok
+ 8: -0.20700 0.003   193       42     ok
+ 9: -0.06790 0.079   193       38     ok
+10: -0.08920 0.089   193       38     ok
+11:  0.12500 0.177   193       38     ok
+12:  0.44600 0.156   193       42     ok
+13:  0.05230 0.594   193       42     ok
+14:  0.12500 0.177   193       38     ok
+15:  0.13800 0.191   193       38     ok
+16: -0.01010 0.126   293       41     ok
+17: -0.06350 0.165   293       45     ok
+18: -0.02170 0.093   293       45     ok
+19: -0.00985 0.133   292       41     ok
+20: -0.00746 0.308   292       41     ok
+21:  0.00928 0.182   293       41     ok
+22:  0.06950 0.136   293       45     ok
+23:  0.02050 0.121   293       45     ok
+24:  0.00906 0.190   292       41     ok
+25:  0.00659 0.396   292       41     ok
+26: -0.01070 0.259   293       41     ok
+27: -0.15700 0.056   293       45     ok
+28: -0.03740 0.061   293       45     ok
+29: -0.01080 0.257   292       41     ok
+30: -0.01790 0.059   292       41     ok
+         est     p     N n_states status
+       <num> <num> <int>    <int> <char>
+done 13c part F4 

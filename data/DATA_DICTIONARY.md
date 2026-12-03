@@ -1,6 +1,6 @@
 # Data dictionary
 
-Generated from `data/variable_registry.csv` by `code/python/build_master_workbook.py`, as of 2026-11-07. Don't edit by hand. The workbook's Variable Finder tab comes from the same registry.
+Generated from `data/variable_registry.csv` by `code/python/build_master_workbook.py`, as of 2026-12-02. Don't edit by hand. The workbook's Variable Finder tab comes from the same registry.
 
 Ratings come from `data/DATA_VALIDATION.md`. "Not rated" means no Part C or Nov 4 rating exists for that table.
 

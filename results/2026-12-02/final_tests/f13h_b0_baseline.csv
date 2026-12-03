@@ -1,0 +1,5 @@
+method,family,ai,outcome,estimate,se,pval,ci_lo.2.5 %,ci_hi.97.5 %,N,n_states,status,note
+f13_H_B0_A1_Y1_lnET_CF_twfe_cl-state,F13-H-B0 (display),A1,Y1_lnET,-0.0495801295147052,0.0289989370724103,0.0935172335040166,-0.107826208812731,0.00866594978332102,306,51,ok,post hoc (13) audit B0 baseline re-run in R
+f13_H_B0_A1_Y3_lnWS_CF_twfe_cl-state,F13-H-B0 (display),A1,Y3_lnWS,0.0580691087814073,0.140848250456732,0.681895574851601,-0.224832928096912,0.340971145659727,306,51,ok,post hoc (13) audit B0 baseline re-run in R
+f13_H_B0_A2_Y1_lnET_CF_twfe_cl-state,F13-H-B0 (display),A2,Y1_lnET,-0.025900934661631,0.059214920586941,0.663700826440744,-0.144837602978854,0.0930357336555923,357,51,ok,post hoc (13) audit B0 baseline re-run in R
+f13_H_B0_A2_Y3_lnWS_CF_twfe_cl-state,F13-H-B0 (display),A2,Y3_lnWS,0.473503565726777,0.210239793495464,0.0287313745093612,0.0512245127752801,0.895782618678273,356,51,ok,post hoc (13) audit B0 baseline re-run in R

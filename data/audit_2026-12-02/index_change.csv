@@ -1,0 +1,23 @@
+series_id,series,pct_since_chatgpt,pct_2018_to_nov2022
+NASDAQNQUSB10102010,Semiconductors,411.8,86.0
+NASDAQSOX,PHLX Semiconductor,249.6,119.5
+NASDAQNQUSB10,Technology,180.4,97.9
+NASDAQNQUSB101010,Software and Computer Services,123.5,75.4
+NASDAQNQUSB60101035,Pipelines,93.0,34.1
+NASDAQNQUSB50202010,Electrical Components,81.4,
+NASDAQNQUSB,Nasdaq US Benchmark (whole market),80.5,47.5
+NASDAQNQUSB10101010,Computer Services,60.7,25.3
+NASDAQNQUSB502020,Electronic and Electrical Equipment,58.9,61.5
+NASDAQNQUSB50204000,Machinery: Industrial,45.7,50.0
+NASDAQNQUSB601010,"Oil, Gas and Coal",37.0,31.5
+NASDAQNQUSB60,Energy,31.8,28.9
+NASDAQNQUSB65102020,Gas Distribution,26.0,19.2
+NASDAQNQUSB65101015,Conventional Electricity,24.3,36.4
+NASDAQNQUSB65,Utilities,24.2,39.5
+NASDAQNQUSB651010,Electricity,22.8,37.6
+NASDAQNQUSB651020,"Gas, Water and Multi-utilities",16.9,36.5
+NASDAQNQUSB60101030,Oil Equipment and Services,12.7,-32.9
+NASDAQNQUSB60101040,Coal,-3.0,29.5
+NASDAQCELS,Clean Edge Green Energy,-25.1,183.8
+NASDAQNQUSB35102025,Infrastructure REITs,-30.2,
+NASDAQNQUSB65101010,Alternative Electricity,-43.2,183.8

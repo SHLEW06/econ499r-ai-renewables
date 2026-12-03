@@ -1,0 +1,41 @@
+      family          test   role       est     p     N n_states status
+      <char>        <char> <char>     <num> <num> <int>    <int> <char>
+ 1: F13-F-LP   F8-lp-h0_P1   main -0.087000 0.038   355       51     ok
+ 2: F13-F-LP   F8-lp-h1_P1   main -0.060400 0.324   355       51     ok
+ 3: F13-F-LP   F8-lp-h2_P1   main -0.048600 0.548   304       51     ok
+ 4: F13-F-LP   F8-lp-h3_P1   main  0.102000 0.324   253       51     ok
+ 5: F13-F-LP   F8-lp-h4_P1   main  0.188000 0.218   202       51     ok
+ 6: F13-F-LP   F8-lp-h5_P1   main  0.140000 0.465   150       50     ok
+ 7: F13-F-LP   F8-lp-h0_P2   main -0.010900 0.294   357       51     ok
+ 8: F13-F-LP   F8-lp-h1_P2   main -0.020200 0.361   306       51     ok
+ 9: F13-F-LP   F8-lp-h2_P2   main  0.016100 0.681   255       51     ok
+10: F13-F-LP   F8-lp-h3_P2   main  0.040400 0.251   204       51     ok
+11: F13-F-LP   F8-lp-h4_P2   main -0.044400 0.143   153       51     ok
+12: F13-F-LP   F8-lp-h5_P2   main -0.022700 0.497   102       51     ok
+13: F13-F-LP   F8-lp-h0_P3   main  0.068500 0.020   350       50     ok
+14: F13-F-LP   F8-lp-h1_P3   main  0.117000 0.040   350       50     ok
+15: F13-F-LP   F8-lp-h2_P3   main  0.083500 0.191   300       50     ok
+16: F13-F-LP   F8-lp-h3_P3   main  0.073300 0.394   250       50     ok
+17: F13-F-LP   F8-lp-h4_P3   main  0.020000 0.872   200       50     ok
+18: F13-F-LP   F8-lp-h5_P3   main -0.127000 0.425   150       50     ok
+19: F13-F-LP F8-lp-h0_H_ec   main  0.001650 0.323   496       50     ok
+20: F13-F-LP F8-lp-h1_H_ec   main  0.002470 0.451   450       50     ok
+21: F13-F-LP F8-lp-h2_H_ec   main  0.001950 0.627   400       50     ok
+22: F13-F-LP F8-lp-h3_H_ec   main  0.001680 0.757   350       50     ok
+23: F13-F-LP F8-lp-h4_H_ec   main  0.004860 0.440   300       50     ok
+24: F13-F-LP F8-lp-h5_H_ec   main  0.000576 0.922   250       50     ok
+25: F13-F-LP F8-lp-h0_H_ee   main -0.006500 0.034   496       50     ok
+26: F13-F-LP F8-lp-h1_H_ee   main -0.011100 0.020   450       50     ok
+27: F13-F-LP F8-lp-h2_H_ee   main -0.013700 0.009   400       50     ok
+28: F13-F-LP F8-lp-h3_H_ee   main -0.011100 0.106   350       50     ok
+29: F13-F-LP F8-lp-h4_H_ee   main -0.011600 0.120   300       50     ok
+30: F13-F-LP F8-lp-h5_H_ee   main -0.008040 0.314   250       50     ok
+31: F13-F-LP F8-lp-h0_H_rs   main  0.002170 0.118   496       50     ok
+32: F13-F-LP F8-lp-h1_H_rs   main  0.004570 0.170   450       50     ok
+33: F13-F-LP F8-lp-h2_H_rs   main  0.008120 0.089   400       50     ok
+34: F13-F-LP F8-lp-h3_H_rs   main  0.011600 0.040   350       50     ok
+35: F13-F-LP F8-lp-h4_H_rs   main  0.010500 0.201   300       50     ok
+36: F13-F-LP F8-lp-h5_H_rs   main  0.010300 0.237   250       50     ok
+      family          test   role       est     p     N n_states status
+      <char>        <char> <char>     <num> <num> <int>    <int> <char>
+done 13c part F8 

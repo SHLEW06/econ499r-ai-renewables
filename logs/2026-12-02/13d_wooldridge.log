@@ -1,0 +1,46 @@
+       ai outcome     est     p     N
+   <char>  <char>   <num> <num> <int>
+1:     A1 Y1_lnET -0.0496 0.094   306
+2:     A1 Y3_lnWS  0.0581 0.682   306
+3:     A2 Y1_lnET -0.0259 0.664   357
+4:     A2 Y3_lnWS  0.4735 0.029   356
+       ai     N share   l10   l25  step
+   <char> <int> <num> <num> <num> <num>
+1:     A1   306 0.134 0.251 0.000    NA
+2:     A2   357 0.510 0.804 0.510 0.894
+3:    A2a   306 0.552 0.819 0.547    NA
+4:    A2b   357 0.410 0.756 0.390    NA
+5:    A2c    79 0.397 0.748 0.370    NA
+6:     A5   350 0.603 0.834 0.585    NA
+7:     A7   357 0.686 0.854 0.636    NA
+                   check expected observed  match stop_item     method
+                  <char>    <num>    <num> <lgcl>    <lgcl>     <char>
+ 1:         row22 A1 est  -0.0496  -0.0496   TRUE      TRUE f13_H_gate
+ 2:           row22 A1 p   0.0940   0.0940   TRUE      TRUE f13_H_gate
+ 3:           row22 A1 N 306.0000 306.0000   TRUE      TRUE f13_H_gate
+ 4:         row26 A2 est  -0.0259  -0.0259   TRUE      TRUE f13_H_gate
+ 5:           row26 A2 p   0.6640   0.6640   TRUE      TRUE f13_H_gate
+ 6:           row26 A2 N 357.0000 357.0000   TRUE      TRUE f13_H_gate
+ 7:       A1 rstar share   0.1340   0.1340   TRUE      TRUE f13_H_gate
+ 8:       A2 rstar share   0.5100   0.5100   TRUE      TRUE f13_H_gate
+ 9:          A2 lambda10   0.8040   0.8040   TRUE      TRUE f13_H_gate
+10: A2 NAICS-step lambda   0.8920   0.8940  FALSE     FALSE f13_H_gate
+STOP POINT B: gate passed
+Key: <ai, tau>
+       ai   tau     est     lo     hi     p     q     N  lead lead_p   pass
+   <char> <num>   <num>  <num>  <num> <num> <num> <int> <num>  <num> <lgcl>
+1:     A1  0.25 -0.0867 -0.181 -0.004 0.064 0.382   255 0.013  0.758   TRUE
+2:     A1  0.50 -0.0720 -0.184  0.039 0.218 0.528   255 0.001  0.984   TRUE
+3:     A1  0.75 -0.0620 -0.175  0.091 0.352 0.528   255 0.011  0.914   TRUE
+4:     A2  0.25 -0.0256 -0.092  0.156 0.713 0.713   355 0.007  0.921   TRUE
+5:     A2  0.50  0.0521 -0.062  0.316 0.609 0.713   355 0.013  0.899   TRUE
+6:     A2  0.75  0.1531 -0.075  0.448 0.301 0.528   355 0.246  0.179  FALSE
+      nc
+   <int>
+1:     0
+2:     0
+3:     0
+4:     0
+5:     0
+6:     0
+done 13d

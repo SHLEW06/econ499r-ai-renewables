@@ -1,0 +1,77 @@
+                     event_study                    method  Mbar    ci_lo
+                          <char>                    <char> <num>    <num>
+ 1:            F13-D epri pooled               original CI   0.0  -0.4590
+ 2:            F13-D epri pooled relative magnitudes, C-LF   0.5  -0.7340
+ 3:            F13-D epri pooled relative magnitudes, C-LF   1.0  -1.0900
+ 4:             F13-D epri solar               original CI   0.0  -0.3220
+ 5:             F13-D epri solar relative magnitudes, C-LF   0.5  -0.6190
+ 6:             F13-D epri solar relative magnitudes, C-LF   1.0  -1.0400
+ 7:              F13-D epri wind               original CI   0.0  -0.9620
+ 8:              F13-D epri wind relative magnitudes, C-LF   0.5  -1.6600
+ 9:              F13-D epri wind relative magnitudes, C-LF   1.0  -2.4500
+10:           F13-D epri battery               original CI   0.0  -0.6300
+11:           F13-D epri battery relative magnitudes, C-LF   0.5  -2.3300
+12:           F13-D epri battery relative magnitudes, C-LF   1.0  -4.3500
+13: F13-E CS add_battery_per1000               original CI   0.0  -2.0200
+14: F13-E CS add_battery_per1000 relative magnitudes, C-LF   0.5  -8.8500
+15: F13-E CS add_battery_per1000 relative magnitudes, C-LF   1.0 -18.9000
+16:     F13-E CS add_gas_per1000               original CI   0.0  -6.8500
+17:     F13-E CS add_gas_per1000 relative magnitudes, C-LF   0.5 -23.7000
+18:     F13-E CS add_gas_per1000 relative magnitudes, C-LF   1.0 -46.4000
+19:   F13-E CS add_solar_per1000               original CI   0.0 -26.6000
+20:   F13-E CS add_solar_per1000 relative magnitudes, C-LF   0.5 -40.4000
+21:   F13-E CS add_solar_per1000 relative magnitudes, C-LF   1.0 -58.1000
+22:    F13-E CS add_wind_per1000               original CI   0.0 -12.7000
+23:    F13-E CS add_wind_per1000 relative magnitudes, C-LF   0.5 -21.2000
+24:    F13-E CS add_wind_per1000 relative magnitudes, C-LF   1.0 -32.1000
+25:              F13-E CS sh_gas               original CI   0.0  -0.0470
+26:              F13-E CS sh_gas relative magnitudes, C-LF   0.5  -0.0867
+27:              F13-E CS sh_gas relative magnitudes, C-LF   1.0  -0.1360
+28:            F13-E CS sh_solar               original CI   0.0  -0.0116
+29:            F13-E CS sh_solar relative magnitudes, C-LF   0.5  -0.0348
+30:            F13-E CS sh_solar relative magnitudes, C-LF   1.0  -0.0667
+31:             F13-E CS sh_wind               original CI   0.0  -0.0249
+32:             F13-E CS sh_wind relative magnitudes, C-LF   0.5  -0.0726
+33:             F13-E CS sh_wind relative magnitudes, C-LF   1.0  -0.1230
+                     event_study                    method  Mbar    ci_lo
+                          <char>                    <char> <num>    <num>
+        ci_hi excludes_zero status
+        <num>        <lgcl> <char>
+ 1:  0.063900         FALSE     ok
+ 2:  0.259000         FALSE     ok
+ 3:  0.622000         FALSE     ok
+ 4:  0.023400         FALSE     ok
+ 5:  0.291000         FALSE     ok
+ 6:  0.711000         FALSE     ok
+ 7:  0.063000         FALSE     ok
+ 8:  0.675000         FALSE     ok
+ 9:  1.470000         FALSE     ok
+10:  0.312000         FALSE     ok
+11:  1.840000         FALSE     ok
+12:  3.860000         FALSE     ok
+13: 24.600000         FALSE     ok
+14: 32.300000         FALSE     ok
+15: 42.600000         FALSE     ok
+16: 20.900000         FALSE     ok
+17: 36.500000         FALSE     ok
+18: 58.300000         FALSE     ok
+19:  8.890000         FALSE     ok
+20: 24.100000         FALSE     ok
+21: 44.400000         FALSE     ok
+22:  5.730000         FALSE     ok
+23: 15.400000         FALSE     ok
+24: 27.800000         FALSE     ok
+25:  0.018500         FALSE     ok
+26:  0.049200         FALSE     ok
+27:  0.103000         FALSE     ok
+28:  0.038800         FALSE     ok
+29:  0.061100         FALSE     ok
+30:  0.092500         FALSE     ok
+31: -0.000728          TRUE     ok
+32:  0.035600         FALSE     ok
+33:  0.084900         FALSE     ok
+        ci_hi excludes_zero status
+        <num>        <lgcl> <char>
+Warning message:
+In .ARP_computeCI(betahat = betahat, sigma = sigma, numPrePeriods = numPrePeriods,  :
+  CI is open at one of the endpoints; CI length may not be accurate

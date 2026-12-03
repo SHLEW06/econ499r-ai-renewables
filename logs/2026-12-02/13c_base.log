@@ -1,0 +1,9 @@
+      family      test     role      est     p     N n_states status
+      <char>    <char>   <char>    <num> <num> <int>    <int> <char>
+1: F13-F-ref   base_P1 main-ref  0.14300 0.156   288       48     ok
+2: F13-F-ref   base_P2 main-ref -0.04690 0.107   288       48     ok
+3: F13-F-ref   base_P3 main-ref  0.11400 0.136   288       48     ok
+4: F13-F-ref base_H_ec main-ref -0.00157 0.795   550       50     ok
+5: F13-F-ref base_H_ee main-ref  0.00221 0.707   550       50     ok
+6: F13-F-ref base_H_rs main-ref -0.01010 0.100   550       50     ok
+done 13c part base 

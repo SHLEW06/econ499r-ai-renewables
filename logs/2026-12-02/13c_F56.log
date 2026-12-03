@@ -1,0 +1,41 @@
+    family            test          role       est     p     N n_states status
+    <char>          <char>        <char>     <num> <num> <int>    <int> <char>
+ 1:  F13-F   F5-divyear_P1          main  0.000772 0.992   288       48     ok
+ 2:  F13-F   F5-divyear_P1  leadrule-lag  0.000772 0.992   288       48     ok
+ 3:  F13-F   F5-divyear_P1 leadrule-lead  0.070900 0.574   288       48     ok
+ 4:  F13-F   F6-rtoyear_P1          main  0.227000 0.066   270       45     ok
+ 5:  F13-F   F6-rtoyear_P1  leadrule-lag  0.227000 0.066   270       45     ok
+ 6:  F13-F   F6-rtoyear_P1 leadrule-lead  0.270000 0.017   270       45     ok
+ 7:  F13-F   F5-divyear_P2          main -0.052000 0.093   288       48     ok
+ 8:  F13-F   F5-divyear_P2  leadrule-lag -0.052000 0.093   288       48     ok
+ 9:  F13-F   F5-divyear_P2 leadrule-lead -0.026300 0.423   288       48     ok
+10:  F13-F   F6-rtoyear_P2          main -0.023300 0.398   270       45     ok
+11:  F13-F   F6-rtoyear_P2  leadrule-lag -0.023300 0.398   270       45     ok
+12:  F13-F   F6-rtoyear_P2 leadrule-lead -0.019200 0.518   270       45     ok
+13:  F13-F   F5-divyear_P3          main  0.142000 0.078   288       48     ok
+14:  F13-F   F5-divyear_P3  leadrule-lag  0.142000 0.078   288       48     ok
+15:  F13-F   F5-divyear_P3 leadrule-lead  0.176000 0.052   288       48     ok
+16:  F13-F   F6-rtoyear_P3          main  0.137000 0.095   270       45     ok
+17:  F13-F   F6-rtoyear_P3  leadrule-lag  0.137000 0.095   270       45     ok
+18:  F13-F   F6-rtoyear_P3 leadrule-lead  0.199000 0.026   270       45     ok
+19:  F13-F F5-divyear_H_ec          main -0.005850 0.295   550       50     ok
+20:  F13-F F5-divyear_H_ec  leadrule-lag -0.005270 0.259   496       50     ok
+21:  F13-F F5-divyear_H_ec leadrule-lead -0.004640 0.447   496       50     ok
+22:  F13-F F6-rtoyear_H_ec          main -0.001420 0.810   517       47     ok
+23:  F13-F F6-rtoyear_H_ec  leadrule-lag -0.000677 0.894   466       47     ok
+24:  F13-F F6-rtoyear_H_ec leadrule-lead  0.000250 0.969   466       47     ok
+25:  F13-F F5-divyear_H_ee          main  0.005600 0.318   550       50     ok
+26:  F13-F F5-divyear_H_ee  leadrule-lag  0.004600 0.325   496       50     ok
+27:  F13-F F5-divyear_H_ee leadrule-lead  0.005440 0.400   496       50     ok
+28:  F13-F F6-rtoyear_H_ee          main  0.003430 0.565   517       47     ok
+29:  F13-F F6-rtoyear_H_ee  leadrule-lag  0.001420 0.774   466       47     ok
+30:  F13-F F6-rtoyear_H_ee leadrule-lead  0.001910 0.789   466       47     ok
+31:  F13-F F5-divyear_H_rs          main -0.005660 0.183   550       50     ok
+32:  F13-F F5-divyear_H_rs  leadrule-lag -0.005350 0.224   496       50     ok
+33:  F13-F F5-divyear_H_rs leadrule-lead -0.011300 0.030   496       50     ok
+34:  F13-F F6-rtoyear_H_rs          main -0.012000 0.054   517       47     ok
+35:  F13-F F6-rtoyear_H_rs  leadrule-lag -0.011700 0.079   466       47     ok
+36:  F13-F F6-rtoyear_H_rs leadrule-lead -0.016300 0.024   466       47     ok
+    family            test          role       est     p     N n_states status
+    <char>          <char>        <char>     <num> <num> <int>    <int> <char>
+done 13c part F56 

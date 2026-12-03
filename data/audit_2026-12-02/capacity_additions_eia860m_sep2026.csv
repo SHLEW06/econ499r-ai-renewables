@@ -1,0 +1,197 @@
+area,year,fuel,status,mw
+GA,2015,Solar,online,146.5
+GA,2016,Solar,online,735.8
+GA,2017,Solar,online,14.0
+GA,2018,Solar,online,41.6
+GA,2019,Solar,online,442.0
+GA,2020,Battery storage,online,1.2
+GA,2020,Natural gas,online,0.6
+GA,2020,Solar,online,731.6
+GA,2021,Battery storage,online,40.0
+GA,2021,Solar,online,869.9
+GA,2022,Battery storage,online,40.0
+GA,2022,Natural gas,online,1.0
+GA,2022,Solar,online,562.9
+GA,2023,Natural gas,online,5.0
+GA,2023,Solar,online,508.5
+GA,2024,Battery storage,online,65.0
+GA,2024,Solar,online,638.0
+GA,2025,Solar,online,650.0
+GA,2026,Battery storage,"online, Jan-Sep",717.5
+GA,2026,Battery storage,planned,57.5
+GA,2026,Solar,"online, Jan-Sep",82.2
+GA,2026,Solar,planned,255.0
+GA,2027,Battery storage,planned,76.0
+GA,2027,Natural gas,planned,1454.4
+GA,2027,Solar,planned,902.0
+GA,2028,Solar,planned,150.0
+GA,2029,Battery storage,planned,400.0
+GA,2029,Natural gas,planned,1066.0
+GA,2029,Solar,planned,2250.0
+GA,2030,Solar,planned,261.0
+TX,2015,Natural gas,online,1784.6
+TX,2015,Solar,online,137.7
+TX,2015,Wind,online,3416.7
+TX,2016,Natural gas,online,1019.4
+TX,2016,Solar,online,266.0
+TX,2016,Wind,online,2517.4
+TX,2017,Battery storage,online,30.0
+TX,2017,Natural gas,online,2713.6
+TX,2017,Solar,online,662.0
+TX,2017,Wind,online,2108.1
+TX,2018,Battery storage,online,21.3
+TX,2018,Natural gas,online,807.1
+TX,2018,Solar,online,660.6
+TX,2018,Wind,online,1887.9
+TX,2019,Battery storage,online,19.9
+TX,2019,Natural gas,online,207.0
+TX,2019,Solar,online,699.2
+TX,2019,Wind,online,3949.7
+TX,2020,Battery storage,online,111.2
+TX,2020,Natural gas,online,241.7
+TX,2020,Solar,online,2273.3
+TX,2020,Wind,online,2100.5
+TX,2021,Battery storage,online,602.5
+TX,2021,Natural gas,online,2172.7
+TX,2021,Solar,online,3972.8
+TX,2021,Wind,online,3953.7
+TX,2022,Battery storage,online,1309.1
+TX,2022,Natural gas,online,1059.0
+TX,2022,Solar,online,2528.1
+TX,2022,Wind,online,4877.3
+TX,2023,Battery storage,online,2043.5
+TX,2023,Natural gas,online,1047.8
+TX,2023,Solar,online,3707.2
+TX,2023,Wind,online,1460.8
+TX,2024,Battery storage,online,4120.3
+TX,2024,Natural gas,online,700.2
+TX,2024,Solar,online,7398.3
+TX,2024,Wind,online,1935.5
+TX,2025,Battery storage,online,5815.5
+TX,2025,Natural gas,online,187.6
+TX,2025,Solar,online,8280.5
+TX,2025,Wind,online,1667.1
+TX,2026,Battery storage,"online, Jan-Sep",5285.3
+TX,2026,Battery storage,planned,4434.0
+TX,2026,Natural gas,"online, Jan-Sep",1173.1
+TX,2026,Natural gas,planned,1315.9
+TX,2026,Solar,"online, Jan-Sep",4212.0
+TX,2026,Solar,planned,9932.5
+TX,2026,Wind,"online, Jan-Sep",569.5
+TX,2026,Wind,planned,1103.2
+TX,2027,Battery storage,planned,10162.3
+TX,2027,Natural gas,planned,3017.3
+TX,2027,Solar,planned,12438.2
+TX,2027,Wind,planned,1372.9
+TX,2028,Battery storage,planned,6818.5
+TX,2028,Natural gas,planned,6139.3
+TX,2028,Solar,planned,10800.4
+TX,2028,Wind,planned,1633.5
+TX,2029,Battery storage,planned,2816.7
+TX,2029,Natural gas,planned,1445.0
+TX,2029,Solar,planned,2910.3
+TX,2029,Wind,planned,476.0
+TX,2030,Battery storage,planned,660.0
+TX,2030,Natural gas,planned,8832.0
+TX,2030,Solar,planned,1217.4
+TX,2030,Wind,planned,246.6
+U.S.,2015,Battery storage,online,92.2
+U.S.,2015,Natural gas,online,7113.6
+U.S.,2015,Solar,online,3548.8
+U.S.,2015,Wind,online,8253.3
+U.S.,2016,Battery storage,online,169.9
+U.S.,2016,Natural gas,online,9376.2
+U.S.,2016,Solar,online,8105.8
+U.S.,2016,Wind,online,8787.8
+U.S.,2017,Battery storage,online,117.6
+U.S.,2017,Natural gas,online,10776.0
+U.S.,2017,Solar,online,5253.2
+U.S.,2017,Wind,online,6605.7
+U.S.,2018,Battery storage,online,220.4
+U.S.,2018,Natural gas,online,21705.6
+U.S.,2018,Solar,online,4952.4
+U.S.,2018,Wind,online,7083.4
+U.S.,2019,Battery storage,online,204.6
+U.S.,2019,Natural gas,online,8752.5
+U.S.,2019,Solar,online,5850.9
+U.S.,2019,Wind,online,8526.5
+U.S.,2020,Battery storage,online,585.0
+U.S.,2020,Natural gas,online,7144.1
+U.S.,2020,Solar,online,10650.7
+U.S.,2020,Wind,online,14894.9
+U.S.,2021,Battery storage,online,3131.8
+U.S.,2021,Natural gas,online,7360.8
+U.S.,2021,Solar,online,13776.2
+U.S.,2021,Wind,online,13848.2
+U.S.,2022,Battery storage,online,4307.0
+U.S.,2022,Natural gas,online,7052.3
+U.S.,2022,Solar,online,11301.5
+U.S.,2022,Wind,online,9478.5
+U.S.,2023,Battery storage,online,7234.5
+U.S.,2023,Natural gas,online,9871.5
+U.S.,2023,Solar,online,19819.8
+U.S.,2023,Wind,online,6635.2
+U.S.,2024,Battery storage,online,11064.8
+U.S.,2024,Natural gas,online,2438.0
+U.S.,2024,Solar,online,31167.9
+U.S.,2024,Wind,online,5155.9
+U.S.,2025,Battery storage,online,16372.5
+U.S.,2025,Natural gas,online,5258.3
+U.S.,2025,Solar,online,29709.2
+U.S.,2025,Wind,online,6272.2
+U.S.,2026,Battery storage,"online, Jan-Sep",12452.4
+U.S.,2026,Battery storage,planned,9649.8
+U.S.,2026,Natural gas,"online, Jan-Sep",3724.9
+U.S.,2026,Natural gas,planned,2677.3
+U.S.,2026,Solar,"online, Jan-Sep",17645.6
+U.S.,2026,Solar,planned,23693.1
+U.S.,2026,Wind,"online, Jan-Sep",7197.5
+U.S.,2026,Wind,planned,3194.2
+U.S.,2027,Battery storage,planned,26847.5
+U.S.,2027,Natural gas,planned,10725.7
+U.S.,2027,Solar,planned,44052.2
+U.S.,2027,Wind,planned,9898.6
+U.S.,2028,Battery storage,planned,15235.3
+U.S.,2028,Natural gas,planned,19699.2
+U.S.,2028,Solar,planned,32218.9
+U.S.,2028,Wind,planned,3656.1
+U.S.,2029,Battery storage,planned,9100.9
+U.S.,2029,Natural gas,planned,15747.6
+U.S.,2029,Solar,planned,16191.7
+U.S.,2029,Wind,planned,2167.1
+U.S.,2030,Battery storage,planned,2182.5
+U.S.,2030,Natural gas,planned,18134.0
+U.S.,2030,Solar,planned,4769.3
+U.S.,2030,Wind,planned,246.6
+VA,2015,Natural gas,online,15.0
+VA,2016,Natural gas,online,1472.2
+VA,2016,Solar,online,139.0
+VA,2017,Natural gas,online,812.0
+VA,2017,Solar,online,285.0
+VA,2018,Natural gas,online,2147.3
+VA,2018,Solar,online,58.0
+VA,2019,Solar,online,163.2
+VA,2020,Solar,online,679.4
+VA,2021,Natural gas,online,2.4
+VA,2021,Solar,online,888.1
+VA,2021,Wind,online,12.0
+VA,2022,Battery storage,online,60.6
+VA,2022,Solar,online,647.8
+VA,2023,Battery storage,online,20.0
+VA,2023,Solar,online,829.8
+VA,2024,Natural gas,online,2.0
+VA,2024,Solar,online,1000.4
+VA,2025,Natural gas,online,2.0
+VA,2025,Solar,online,492.6
+VA,2026,Battery storage,"online, Jan-Sep",150.0
+VA,2026,Battery storage,planned,157.0
+VA,2026,Solar,"online, Jan-Sep",125.0
+VA,2026,Solar,planned,325.2
+VA,2026,Wind,"online, Jan-Sep",78.0
+VA,2027,Battery storage,planned,80.0
+VA,2027,Solar,planned,650.3
+VA,2027,Wind,planned,2640.0
+VA,2028,Solar,planned,1071.4
+VA,2029,Natural gas,planned,1000.0
+VA,2029,Solar,planned,389.2
+VA,2030,Solar,planned,1051.9
