@@ -5,7 +5,7 @@ Shunji Lewandowski (modeling) and Alexander Hendricks (data and finance) · Advi
 
 > Every result here is an **association**. Nothing in this repository shows that AI causes a change in energy use or renewable energy.
 
-**Status: final (v1.0, 2026-12-02).** The last round of changes answers an external replication review (prompt 12; [`results/2026-12-02/finalize/12_summary.md`](results/2026-12-02/finalize/12_summary.md)).
+**Status: final (release `v1.1-final`, 2026-12-03).** `v1.0-final` (2026-12-02) answers an external replication review (prompt 12; [`results/2026-12-02/finalize/12_summary.md`](results/2026-12-02/finalize/12_summary.md)). `v1.1-final` adds the post hoc tests that answer the Dec 2 audit (prompt 13; [`results/2026-12-02/final_tests/13_summary.md`](results/2026-12-02/final_tests/13_summary.md)); they change no conclusion.
 
 ## The question
 
@@ -13,7 +13,7 @@ Do U.S. states where AI-related activity grows faster use more renewable energy?
 
 ## The answer, in three sentences
 
-Fang et al.'s positive association needs both the 2018–2021 window on EIA's June 2023 SEDS release and the absence of year effects: on current SEDS the same model gives −0.019 (p 0.317), and extended to 2018–2024 it gives −0.025 (p 0.048). No AI measure we tried (job postings, data-center jobs, EPRI's data-center electricity share, a commercial-load index) shows a robust association with wind and solar, total renewables or gas once year effects and timing are handled; leads predict as well as lags, and unrelated industries (pet care, distilleries) "predict" renewables in the same models. We read this as a null for 2015–2024 with weak AI proxies and a short post-boom window, not as proof that AI has no effect.
+Fang et al.'s positive association needs both the 2018–2021 window on EIA's June 2023 SEDS release and the absence of year effects: on current SEDS the same model gives −0.019 (p 0.317), and extended to 2018–2024 it gives −0.025 (p 0.048). No AI measure we tried (job postings, data-center jobs, EPRI's data-center electricity share, a commercial-load index) shows a robust association with wind and solar, total renewables or gas once year effects and timing are handled; leads predict as well as lags, and unrelated industries (pet care, distilleries) "predict" renewables in the same models. We read this as a null for 2015–2024 with weak AI proxies and a short post-boom window, not as proof that AI has no effect. The post hoc tests of prompt 13 (299 tests across new outcomes and designs) leave 6 family-level findings; none is a shift toward renewables that is specific to the AI period.
 
 ## Where things are
 
@@ -23,6 +23,9 @@ Fang et al.'s positive association needs both the 2018–2021 window on EIA's Ju
 | [`outputs/ECON499R_FangFocus_Report_2026-12-02.pdf`](outputs/ECON499R_FangFocus_Report_2026-12-02.pdf) | The Fang-focused retest (prompts 11 and 11b) |
 | [`results/2026-12-02/finalize/paper_numbers.md`](results/2026-12-02/finalize/paper_numbers.md) | Every estimate the paper cites, with source file and row |
 | [`results/2026-11-25/fang_focus/11_summary.md`](results/2026-11-25/fang_focus/11_summary.md) | Summary of the Fang-focused retest, with corrections |
+| [`results/2026-12-02/final_tests/13_summary.md`](results/2026-12-02/final_tests/13_summary.md) | Post hoc tests answering the Dec 2 audit (prompt 13 and 13b) |
+| `final_report/` | Presentation figures; `make_figures.py` draws them from `paper_numbers.md` only |
+| `data/audit_2026-12-02/` | Files from the Dec 2 investor/Wooldridge audit that prompt 13 answers |
 | [`EXPERIMENTS.md`](EXPERIMENTS.md) | Pre-registered specifications and every deviation (post hoc rows labeled) |
 | `code/R/` | Model drivers; each takes `--date YYYY-MM-DD` and writes to `results/<date>/` |
 | `code/python/` | Tables, reports, notebook builders, data checks |
@@ -55,7 +58,7 @@ D=$(date +%F)
 # 1. Panel and side tables
 python3 -I econ499r_starter/scripts/build_panel.py data/raw data/out
 # 2. Zhang test (H1-H3) and robustness
-Rscript code/R/04b_step1_twfe_ctrl4.R --date $D     # H1 baseline (ctrl4)
+Rscript code/R/04b_step1_twfe.R --date $D && Rscript code/R/04b_step1_twfe_ctrl4.R --date $D   # H1; ctrl4 is the baseline and needs the first script's h1_core.csv
 Rscript code/R/04c_step2_mediation.R --date $D
 Rscript code/R/04d_step3_spatial.R --date $D && Rscript code/R/04d2_sdm_mainspec.R --date $D
 Rscript code/R/04e_robustness.R --date $D && Rscript code/R/04e2_spillover_placebo.R --date $D
@@ -70,14 +73,38 @@ Rscript code/R/11c_followup.R --date $D
 # 5. Finalize (prompt 12): post hoc checks, reporting tables, paper numbers
 Rscript code/R/12_finalize.R --date $D
 python3 code/python/12_part3_tables.py $D
+# 6. Post hoc tests (prompt 13 and 13b); run 13d first: it must reproduce the audit's numbers
+python3 -I econ499r_starter/scripts/build_final_tests_data.py data/raw data
+python3 -I econ499r_starter/scripts/build_f13_epoch_treatment.py data/raw data
+Rscript code/R/13a_fixes.R --date $D                       # verify.csv: stop on any mismatch
+Rscript code/R/13d_wooldridge.R --date $D
+for P in A B C D E G; do Rscript code/R/13b_final_tests.R --date $D --part $P; done
+Rscript code/R/13b_final_tests.R --date $D --part C-timing
+for P in base F1 F2 F3 F4 F56 F7 F8 F9 F10 collect; do Rscript code/R/13c_advanced.R --date $D --part $P; done
+python3 code/python/13b_global_bh.py $D && python3 code/python/13_report.py $D
 python3 code/python/paper_numbers.py results/$D/finalize/paper_numbers.md
-# 6. Notebooks and reports
+python3 final_report/make_figures.py . final_report/figures
+# 7. Notebooks and reports
 python3 code/python/build_explained_notebook.py $D
 python3 code/python/11_build_notebook.py <date_11> <date_11b>
 python3 code/python/11b_pdf_report.py <date_11> <date_11b> $D
 ```
 
 Some later scripts read earlier results by their original dates (for example `results/2026-11-07/`); the dates are set at the top of each script. The full side-table order and the master workbook are in [`data/receipts/README.md`](data/receipts/README.md) and [`data/receipts/master_workbook.md`](data/receipts/master_workbook.md).
+
+## Auditing
+
+Each check below reads only files in this repository plus the data bundle, and was rerun on 2026-12-03.
+
+| Check | Command | Expected |
+|---|---|---|
+| Data bundle matches the manifest (size and SHA-256) | `python3 -I code/python/verify_data.py` | `RESULT: PASS` (341 of 341 files) |
+| Fang's column 6 and our three starting numbers reproduce | `Rscript code/R/11a_step0.R --date <scratch date>` | `STEP0 OK` (+0.0348, −0.0188, −0.0419, +0.298) |
+| Every number the paper cites comes from a committed result file | `python3 code/python/paper_numbers.py /tmp/pn.md && diff /tmp/pn.md results/2026-12-02/finalize/paper_numbers.md` | no difference (584 rows) |
+| Panel cells match the raw QCEW and EIA files | `results/2026-12-02/final_tests/verify.csv` (from `13a_fixes.R`) | 91 of 91 `match` |
+| H1 reruns exactly | `04b_step1_twfe.R` then `04b_step1_twfe_ctrl4.R` with a scratch date; compare `h1/h1_core.csv` | identical estimates, SEs and p-values |
+
+Rows with `status = FAILED` (67, in SDM impacts, PPML families and the prompt 13 F-family) are models that did not converge or lacked support; each is listed with its reason in the summary for its date. A scratch date writes to `results/<scratch date>/`; delete that folder afterwards, since `results/` is append-only.
 
 ## Data sources
 

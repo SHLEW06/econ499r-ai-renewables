@@ -178,7 +178,7 @@ ax.axhline(0, color="#cfcfcf", lw=1)
 save(fig, "03_scatter_dc_power_vs_wind_solar_gain.png")
 
 # =====================================================================
-# 04 Fang ladder (paper_numbers rows 13, 16, 17, 20, 14)
+# 04 Fang ladder (paper_numbers rows 13, 145, 150, 20, 14; 145/150 = rows 16/17 with their CIs)
 # =====================================================================
 ladder = [
     ("Fang et al. (2025), as published\n2018–2021, older EIA data", 0.0531, None, None, "p < 0.01"),
@@ -189,7 +189,7 @@ ladder = [
 ]
 fig = frame("Fang et al.'s positive result fades with current data or a longer window",
             "Estimated effect of AI job postings on total renewable energy use. Dots = estimate; bars = 95% confidence interval.",
-            "Sources: Fang, Lee & Li (2025) Table 2 col. 6; our estimates, paper_numbers.md rows 13, 16, 17, 20, 14. "
+            "Sources: Fang, Lee & Li (2025) Table 2 col. 6; our estimates, paper_numbers.md rows 13, 145, 150, 20, 14. "
             "N = 204 (rows 1–3), 357 (row 4), 300 (row 5). Fang et al. report no interval.")
 ax = fig.add_axes([0.36, 0.13, 0.60, 0.68])
 ys = np.arange(len(ladder))[::-1]

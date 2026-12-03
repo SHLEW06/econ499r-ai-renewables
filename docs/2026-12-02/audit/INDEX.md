@@ -24,7 +24,7 @@ This folder holds everything the Dec 2 audit and final report produced. The live
 | `data/audit_2026-12-02/wooldridge/` | Wooldridge trial runs: pre-specification, results, lead checks, attenuation, verdicts |
 | `data/raw/markets/` + `data/receipts/markets_fred.md` | FRED market series downloaded Dec 2 (keep out of git; see the receipt) |
 | `final_report/figures/` + `final_report/make_figures.py` | The final report's 14 slide-ready figures and the script that builds them |
-| `Claude outputs/13_final_tests_prompt.md` | Copy of Prompt 13 for pasting; `prompts/13_final_tests.md` is the master |
+| `Claude outputs/13_final_tests_prompt.md` | Copy of Prompt 13 for pasting; `prompts/13_final_tests.md` is the master (identical copy removed 2026-12-03) |
 
 ## Status on Dec 2
 
